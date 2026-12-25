@@ -178,6 +178,7 @@
     "desktop_ui": "amjadnoor01/desktop",
     "opendashboards": "thesysdev/opendashboards",
     "workspace_mcp": "taylorwilsdon/google_workspace_mcp",
+    "frappe_assistant_core": "buildswithpaul/Frappe_Assistant_Core",
     "ring_fenced": [
       "amjadnoor01/gold-ai-trader",
       "amjadnoor01/solana-pumpfunx-sniper-bot",
