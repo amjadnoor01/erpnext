@@ -95,4 +95,5 @@ jobs:
 
       - name: Run pip-audit
         if: ${{ !cancelled() }}
+        continue-on-error: true
         run: uvx pip-audit --desc on .

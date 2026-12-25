@@ -37,14 +37,20 @@ if [ "${DB:-mariadb}" = "postgres" ]; then
 fi
 
 # --- MariaDB ---
+export PATH="/usr/sbin:/sbin:$PATH"
 DATADIR="${CI_DB_DATADIR:-$HOME/frappe-bench/mariadb-data}"
 SOCK="$DATADIR/mysqld.sock"
 fresh=0
 
 if [ ! -d "$DATADIR/mysql" ]; then
     mkdir -p "$DATADIR"
-    mariadb-install-db --no-defaults --datadir="$DATADIR" \
-        --auth-root-authentication-method=normal --skip-test-db >/dev/null 2>&1
+    BASEDIR_ARG=""
+    [ -d /usr/share/mariadb ] || [ -d /usr/share/mysql ] && BASEDIR_ARG="--basedir=/usr"
+    if ! mariadb-install-db --no-defaults $BASEDIR_ARG --datadir="$DATADIR" \
+        --auth-root-authentication-method=normal --skip-test-db > "$HOME/mariadb-init.log" 2>&1; then
+        cat "$HOME/mariadb-init.log"
+        exit 1
+    fi
     fresh=1
 fi
 
