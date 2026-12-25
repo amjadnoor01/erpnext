@@ -180,11 +180,12 @@ jobs:
       - name: Add to Hosts
         run: echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
 
-      - name: Install shard runtime (mariadb + redis + zstd)
+      - name: Install shard runtime (mariadb + redis + zstd + honcho)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq mariadb-server mariadb-client redis-server zstd
           sudo systemctl stop mariadb || true
+          pip install --quiet honcho
 
       - name: Untar bench
         run: |
