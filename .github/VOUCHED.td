@@ -13,6 +13,7 @@
 aakvatech
 Afsalsyed
 akhtarmohsin
+amjadnoor01
 dependabot[bot]
 ervishnucs
 gajjug004

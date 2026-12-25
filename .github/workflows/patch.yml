@@ -20,37 +20,27 @@ jobs:
   test:
     if: >-
       (github.event.action != 'labeled' || github.event.label.name == 'run CI')
-      && (github.event_name != 'pull_request'
-      || contains(github.event.pull_request.labels.*.name, 'run CI')
-      || (github.event.pull_request.user.login == 'mergify[bot]' && startsWith(github.head_ref, 'mergify/merge-queue/'))
-      || (startsWith(github.base_ref, 'version-') && !endsWith(github.base_ref, '-hotfix')))
-    runs-on: erpnext-arc-patch
+    runs-on: ubuntu-latest
     timeout-minutes: 60
 
     name: Patch Test
-
-    container:
-      image: ghcr.io/frappe/erpnext-ci-mariadb:py3.14-node24-mariadb11.8
-      credentials:
-        username: ${{ secrets.GHCR_USERNAME || github.actor }}
-        password: ${{ secrets.GHCR_TOKEN || github.token }}
 
     defaults:
       run:
         shell: bash
 
     env:
-      ERPNEXT_CI_USER: ci
-      CI_DB_DATADIR: /home/ci/db-ram/data
-      PIP_CACHE_DIR: /home/ci/.cache/pip
-      npm_config_cache: /home/ci/.cache/npm
-      YARN_CACHE_FOLDER: /home/ci/.cache/yarn
-      UV_CACHE_DIR: /home/ci/.cache/uv
+      CI_DB_DATADIR: /home/runner/mariadb-data
       UV_LINK_MODE: copy
 
     steps:
       - name: Clone
         uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
 
       - name: Check for valid Python & Merge Conflicts
         run: |
@@ -60,13 +50,25 @@ jobs:
               exit 1
           fi
 
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          check-latest: true
+
       - name: Add to Hosts
         run: echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
 
+      - name: Install MariaDB
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mariadb-server mariadb-client
+          sudo systemctl stop mariadb || true
+
       - name: Start DB
-        run: bash ${GITHUB_WORKSPACE}/.github/helper/start-db.sh
+        run: bash "${GITHUB_WORKSPACE}/.github/helper/start-db.sh"
         env:
-          SKIP_SYSTEM_SETUP: "1"
+          DB: mariadb
 
       # The v14 baseline backup is a fixed published file — cache it instead of re-downloading
       # it from the GitHub release every run.
@@ -85,16 +87,13 @@ jobs:
             https://github.com/frappe/erpnext/releases/download/v14-baseline/erpnext-v14.sql.gz
 
       - name: Install
-        run: |
-          chown "$ERPNEXT_CI_USER:$ERPNEXT_CI_USER" "$HOME" "$GITHUB_WORKSPACE"
-          su -m "$ERPNEXT_CI_USER" -s /bin/bash -c 'bash "$GITHUB_WORKSPACE/.github/helper/setup-pilot.sh"'
+        run: bash "$GITHUB_WORKSPACE/.github/helper/setup-pilot.sh"
         env:
           DB: mariadb
           CI_GITHUB_TOKEN: ${{ github.token }}
 
       - name: Run Patch Tests
         run: |
-          su -m "$ERPNEXT_CI_USER" -s /bin/bash <<'EOF'
           set -eo pipefail
           cd "$HOME/pilot/benches/frappe-bench"
           bench_path="$PWD"
@@ -183,7 +182,6 @@ jobs:
           git -C "apps/frappe" checkout -q -f FETCH_HEAD
           git -C "apps/erpnext" checkout -q -f ci-head
           migrate_with_python python3.14
-          EOF
 
       - name: Show logs
         if: ${{ failure() }}

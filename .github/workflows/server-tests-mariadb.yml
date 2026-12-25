@@ -3,11 +3,16 @@ name: Server (Mariadb)
 on:
   repository_dispatch:
     types: [frappe-framework-change]
+  push:
+    branches: [develop]
+    paths-ignore:
+      - '**/locale/main.pot'
+      - '**.md'
   pull_request:
-    # 'labeled' so adding the 'run CI' label to an open PR triggers a run.
     types: [opened, reopened, synchronize, labeled]
     paths-ignore:
       - '**/locale/main.pot'
+      - '**.md'
   workflow_dispatch:
     inputs:
       user:
@@ -26,54 +31,44 @@ permissions:
   packages: read
 
 concurrency:
-  group: server-mariadb-develop-${{ github.event_name }}-${{ github.event.number || github.event_name == 'workflow_dispatch' && github.run_id || '' }}${{ github.event.action == 'labeled' && github.event.label.name != 'run CI' && format('-{0}', github.run_id) || '' }}
+  group: server-mariadb-develop-${{ github.event_name }}-${{ github.event.number || github.ref }}
   cancel-in-progress: true
 
 env:
-  BENCH_PATH: /home/ci/pilot/benches/frappe-bench
+  BENCH_PATH: /home/runner/pilot/benches/frappe-bench
   TZ: 'Asia/Kolkata'
   DEBIAN_FRONTEND: noninteractive
   NODE_ENV: "production"
+  PYTHON_VERSION: '3.14'
   WITH_COVERAGE: ${{ github.event_name != 'pull_request' }}
-  ERPNEXT_CI_USER: ci
-  PIP_CACHE_DIR: /home/ci/.cache/pip
-  npm_config_cache: /home/ci/.cache/npm
-  YARN_CACHE_FOLDER: /home/ci/.cache/yarn
-  UV_CACHE_DIR: /home/ci/.cache/uv
   UV_LINK_MODE: copy
 
 jobs:
-  # Build the bench (clone + pip + yarn + assets) and reinstall test_site ONCE, on a free
-  # GitHub-hosted runner, then publish the whole bench (with a DB dump baked in) as an artifact.
-  # The expensive, non-parallelisable work happens here exactly once instead of on every shard.
+  # Build the bench (clone + pip + yarn + assets) and reinstall test_site ONCE on a
+  # GitHub-hosted runner, then upload the bench (with a pre-loaded MariaDB datadir baked in)
+  # as a workflow artifact for parallel test shards.
   setup:
     name: Build & reinstall (setup)
     if: >-
       (github.event.action != 'labeled' || github.event.label.name == 'run CI')
-      && (github.event_name != 'pull_request'
-      || contains(github.event.pull_request.labels.*.name, 'run CI')
-      || (github.event.pull_request.user.login == 'mergify[bot]' && startsWith(github.head_ref, 'mergify/merge-queue/'))
-      || (startsWith(github.base_ref, 'version-') && !endsWith(github.base_ref, '-hotfix')))
     outputs:
-      bench_sha256: ${{ steps.stage.outputs.sha256 }}
-    # Dedicated scale set (fat cpu request) so the build+reinstall runs at full speed, uncontended
-    # by the many thin test shards. Same CI image + /home/ci path + 127.0.0.1 DB as the shards,
-    # so the packaged bench (and its venv) transplants cleanly.
-    runs-on: erpnext-arc-setup
-    timeout-minutes: 40
+      python-version: ${{ steps.setup-python.outputs.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
-      CI_DB_DATADIR: /home/ci/db-ram/data
-    container:
-      image: ghcr.io/frappe/erpnext-ci-mariadb:py3.14-node24-mariadb11.8
-      credentials:
-        username: ${{ secrets.GHCR_USERNAME || github.actor }}
-        password: ${{ secrets.GHCR_TOKEN || github.token }}
+      CI_DB_DATADIR: /home/runner/mariadb-data
     defaults:
       run:
         shell: bash
     steps:
       - name: Clone
         uses: actions/checkout@v6
+
+      - name: Setup Python
+        id: setup-python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Check for valid Python & Merge Conflicts
         run: |
@@ -83,53 +78,59 @@ jobs:
               exit 1
           fi
 
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          check-latest: true
+
       - name: Add to Hosts
         run: echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
 
-      # MariaDB runs in-container on a datadir OUTSIDE the bench, which does not exist yet. After
-      # the reinstall, the datadir is moved into the bench so it
-      # ships in the artifact — test shards then start an already-loaded server (no restore).
+      - name: Install MariaDB and zstd
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mariadb-server mariadb-client zstd
+          sudo systemctl stop mariadb || true
+
+      - name: Cache deps (uv/pip/npm/yarn)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+            ~/.npm
+            ~/.cache/yarn
+          key: ${{ runner.os }}-mariadb-deps-${{ hashFiles('**/*requirements.txt', '**/pyproject.toml', '**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-mariadb-deps-
+
       - name: Start DB
-        run: bash ${GITHUB_WORKSPACE}/.github/helper/start-db.sh
+        run: bash "${GITHUB_WORKSPACE}/.github/helper/start-db.sh"
         env:
-          SKIP_SYSTEM_SETUP: "1"
+          DB: mariadb
 
       - name: Install
-        run: |
-          chown "$ERPNEXT_CI_USER:$ERPNEXT_CI_USER" "$HOME" "$GITHUB_WORKSPACE"
-          su -m "$ERPNEXT_CI_USER" -s /bin/bash -c 'bash "$GITHUB_WORKSPACE/.github/helper/setup-pilot.sh"'
+        run: bash "${GITHUB_WORKSPACE}/.github/helper/setup-pilot.sh"
         env:
           DB: mariadb
           TYPE: server
-          FRAPPE_USER: ${{ github.event.inputs.user }}
-          FRAPPE_BRANCH: ${{ github.event.client_payload.sha || github.event.inputs.branch }}
+          FRAPPE_USER: ${{ github.event.inputs.user || 'frappe' }}
+          FRAPPE_BRANCH: ${{ github.event.client_payload.sha || github.event.inputs.branch || 'develop' }}
           CI_GITHUB_TOKEN: ${{ github.token }}
 
       - name: Warm up test data
         run: |
-          su -m "${ERPNEXT_CI_USER:-frappe}" -s /bin/bash <<'EOF'
           cd "$BENCH_PATH"
           "$HOME/pilot/bin/pilot" -b frappe-bench frappe --site test_site run-tests --lightmode --module erpnext.tests.bootstrap_test_data
-          EOF
 
-      # Clean shutdown (consistent InnoDB datadir), then stage it inside the bench for packaging.
       - name: Stop DB and stage datadir
         run: |
           mariadb-admin -h 127.0.0.1 -P 3306 -u root -proot shutdown || true
           for _ in $(seq 1 30); do [ -f "${CI_DB_DATADIR}/mysqld.pid" ] || break; sleep 1; done
-          # Don't bake a dirty datadir — fail if mariadbd didn't finish stopping, rather than ship
-          # an inconsistent datadir the shards would have to crash-recover.
           [ -f "${CI_DB_DATADIR}/mysqld.pid" ] && { echo "mariadbd did not shut down cleanly"; exit 1; }
           mv "${CI_DB_DATADIR}" "$BENCH_PATH/mariadb-data"
 
-      # Package the whole bench (apps, venv, sites, the MariaDB datadir, and hydrate.sh)
-      # into one artifact for the test shards to consume.
-      # Single-node hand-off: stage the bench on a node-local hostPath instead of round-tripping
-      # through GitHub artifact storage (~60s/shard). Setup and shards share the same disk, so
-      # the shards just untar it locally. NOTE: this assumes one node — a shard on a different
-      # node could not read this path (then you'd need GitHub artifacts or an NFS/RWX volume).
-      - name: Stage bench on node (hostPath)
-        id: stage
+      - name: Package bench for test shards
         run: |
           cat > "$BENCH_PATH/Procfile" <<'EOF'
           redis_cache: redis-server config/redis_cache.conf
@@ -139,28 +140,23 @@ jobs:
           EOF
           cp "${GITHUB_WORKSPACE}/.github/helper/hydrate.sh" "$BENCH_PATH/hydrate.sh"
           cp "${GITHUB_WORKSPACE}/.github/helper/start-db.sh" "$BENCH_PATH/start-db.sh"
-          mkdir -p /opt/ci-bench-staging
-          # self-clean: drop bench tars from runs older than 24h
-          find /opt/ci-bench-staging -maxdepth 1 -name '*.tar.*' -mmin +1440 -delete 2>/dev/null || true
-          # Exclude .git/node_modules; the mariadb-data datadir IS included (the pre-loaded DB).
-          sha256=$(tar -I 'zstd -T0' -cpf - -C /home/ci \
-            --exclude='.git' --exclude='node_modules' pilot/benches/frappe-bench \
-            | tee "/opt/ci-bench-staging/${GITHUB_RUN_ID}.tar.zst" | sha256sum | cut -d' ' -f1)
-          ls -lh "/opt/ci-bench-staging/${GITHUB_RUN_ID}.tar.zst"
-          echo "sha256=${sha256}" >> "$GITHUB_OUTPUT"
+          tar -I "zstd -T0 -3" -cpf "${GITHUB_WORKSPACE}/bench-mariadb.tar.zst" -C /home/runner \
+            --exclude='.git' --exclude='node_modules' pilot/benches/frappe-bench
+          ls -lh "${GITHUB_WORKSPACE}/bench-mariadb.tar.zst"
 
-  # Fan-out: each shard downloads the bench, untars it, starts MariaDB on the baked datadir, and
-  # runs its slice of the suite. No clone, no build, no reinstall, no DB dump restore on the shards.
+      - name: Upload bench artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-mariadb
+          path: bench-mariadb.tar.zst
+          retention-days: 1
+          compression-level: 0
+
   test:
     name: Python Unit Tests
     needs: setup
-    runs-on: erpnext-arc
+    runs-on: ubuntu-latest
     timeout-minutes: 60
-    container:
-      image: ghcr.io/frappe/erpnext-ci-mariadb:py3.14-node24-mariadb11.8
-      credentials:
-        username: ${{ secrets.GHCR_USERNAME || github.actor }}
-        password: ${{ secrets.GHCR_TOKEN || github.token }}
     defaults:
       run:
         shell: bash
@@ -171,35 +167,40 @@ jobs:
         container: [1, 2, 3, 4]
 
     steps:
+      - name: Download bench artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: bench-mariadb
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ needs.setup.outputs.python-version }}
+
       - name: Add to Hosts
         run: echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
 
-      # Read the bench straight from the node-local hostPath the setup job staged it on — no
-      # GitHub download. -p preserves the ci (uid 1001) ownership so bench runs as ci cleanly.
-      - name: Untar bench from node (hostPath)
+      - name: Install shard runtime (mariadb + redis + zstd)
         run: |
-          if [ ! -f "/opt/ci-bench-staging/${GITHUB_RUN_ID}.tar.zst" ]; then
-            echo "::error::Bench from the setup job has expired. Re-run all jobs, not only the failed ones."
-            exit 1
-          fi
-          cp "/opt/ci-bench-staging/${GITHUB_RUN_ID}.tar.zst" /tmp/bench.tar.zst
-          echo "${BENCH_SHA256}  /tmp/bench.tar.zst" | sha256sum --check --strict -
-          tar -I zstd -xpf /tmp/bench.tar.zst -C /home/ci
-          rm /tmp/bench.tar.zst
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mariadb-server mariadb-client redis-server zstd
+          sudo systemctl stop mariadb || true
+
+      - name: Untar bench
+        run: |
+          tar -I zstd -xpf "${GITHUB_WORKSPACE}/bench-mariadb.tar.zst" -C /home/runner
           ls -ld "$BENCH_PATH"
-        env:
-          BENCH_SHA256: ${{ needs.setup.outputs.bench_sha256 }}
 
       - name: Hydrate staged MariaDB and Frappe
         run: bash "$BENCH_PATH/hydrate.sh"
         env:
-          CI_DB_DATADIR: /home/ci/pilot/benches/frappe-bench/mariadb-data
+          DB: mariadb
+          CI_DB_DATADIR: /home/runner/pilot/benches/frappe-bench/mariadb-data
           DB_HOST: 127.0.0.1
-          SKIP_SYSTEM_SETUP: "1"
+          BENCH_PATH: /home/runner/pilot/benches/frappe-bench
 
       - name: Run Tests
         run: |
-          su -m "${ERPNEXT_CI_USER:-frappe}" -s /bin/bash <<'EOF'
           cd "$BENCH_PATH/sites"
           coverage_flag=""
           if [ "$WITH_COVERAGE" = "true" ]; then coverage_flag="--with-coverage"; fi
@@ -207,7 +208,6 @@ jobs:
             --total-builds ${{ strategy.job-total }} \
             --build-number ${{ matrix.container }} \
             $coverage_flag
-          EOF
         env:
           TYPE: server
 
@@ -220,12 +220,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: coverage-${{ matrix.container }}
-          path: /home/ci/pilot/benches/frappe-bench/sites/coverage.xml
+          path: /home/runner/pilot/benches/frappe-bench/sites/coverage.xml
+          if-no-files-found: ignore
 
   coverage:
     name: Coverage Wrap Up
     needs: [test]
-    if: ${{ github.event_name != 'pull_request' }}
+    if: ${{ github.event_name != 'pull_request' && secrets.CODECOV_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Clone
@@ -239,5 +240,5 @@ jobs:
         with:
           name: MariaDB
           token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: true
+          fail_ci_if_error: false
           verbose: true
