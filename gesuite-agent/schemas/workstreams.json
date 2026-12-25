@@ -22,7 +22,12 @@
     "CC-CORE-ENG": {
       "label": "cc:core-eng",
       "description": "Core EPC structural, tower fabrication, and industrial engineering",
-      "active_projects": ["PROJ-9TOWERS"],
+      "active_projects": [
+        "PROJ-0031", "PROJ-0032", "PROJ-0033", "PROJ-0034", "PROJ-0002",
+        "PROJ-OOMCO-01", "PROJ-0008", "PROJ-9TOWERS", "PROJ-AQT-001",
+        "PROJ-VELOSI-01", "PROJ-CYGNAS-01", "PROJ-RIA-01", "PROJ-MOD-01",
+        "PROJ-OXY-01", "PROJ-CRUISE-01", "PROJ-RAWABI-01"
+      ],
       "price_list": "GS-SELLING-OMR-EPC-VOL",
       "firewall": "R31",
       "qa_holds": ["T-03", "T-06"]
@@ -30,6 +35,7 @@
     "CC-INSULATED-TUNA": {
       "label": "cc:insulated-tuna",
       "description": "Ring-fenced commodity and maritime cold-chain operations",
+      "active_projects": ["SD-01-TUNA"],
       "ring_fenced": true,
       "isolated_from_epc_books": true
     },

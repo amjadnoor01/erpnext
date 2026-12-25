@@ -113,44 +113,91 @@
       }
     ]
   },
+  "portfolio_1_to_17": [
+    {"idx": 1, "id": "PROJ-0031", "cost_center": "CC-CORE-ENG", "stage": "CONFIRMED_ORDER", "pct": 15},
+    {"idx": 2, "id": "PROJ-0032", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 20},
+    {"idx": 3, "id": "PROJ-0033", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 10},
+    {"idx": 4, "id": "PROJ-0034", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 15},
+    {"idx": 5, "id": "PROJ-0002", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 25},
+    {"idx": 6, "id": "PROJ-OOMCO-01", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 20},
+    {"idx": 7, "id": "PROJ-0008", "cost_center": "CC-CORE-ENG", "stage": "AWAITING_QUOTE", "pct": 35},
+    {"idx": 8, "id": "SD-01-TUNA", "cost_center": "CC-INSULATED-TUNA", "stage": "INSULATED_GATE", "pct": 30},
+    {"idx": 9, "id": "PROJ-9TOWERS", "cost_center": "CC-CORE-ENG", "stage": "CONFIRMED_ORDER", "pct": 48},
+    {"idx": 10, "id": "PROJ-AQT-001", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 10},
+    {"idx": 11, "id": "PROJ-VELOSI-01", "cost_center": "CC-CORE-ENG", "stage": "RFQ_WORKFLOW", "pct": 0},
+    {"idx": 12, "id": "PROJ-CYGNAS-01", "cost_center": "CC-CORE-ENG", "stage": "RFQ_WORKFLOW", "pct": 0},
+    {"idx": 13, "id": "PROJ-RIA-01", "cost_center": "CC-CORE-ENG", "stage": "RFQ_WORKFLOW", "pct": 0},
+    {"idx": 14, "id": "PROJ-MOD-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 0},
+    {"idx": 15, "id": "PROJ-OXY-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 0},
+    {"idx": 16, "id": "PROJ-CRUISE-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 0},
+    {"idx": 17, "id": "PROJ-RAWABI-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 0}
+  ],
+  "project_mappings": [
+    {"project_number": 9, "title": "GESuite-GH-ControlPlane", "erpnext_doctype": "Project", "projection": "control_plane_queue"},
+    {"project_number": 7, "title": "GESuite", "erpnext_doctype": "Company", "projection": "release_gates"},
+    {"project_number": 6, "title": "@Gateway", "erpnext_doctype": "Integration Request", "projection": "ingress_health"},
+    {"project_number": 5, "title": "Business- Telemetery-Main Interface", "erpnext_doctype": "Dashboard", "projection": "aggregate_telemetry"}
+  ],
+  "print_bridge": {
+    "device": "Canon_TS3600_Archive",
+    "mode": "outbound_https_no_netbird",
+    "required_receipt_fields": ["sha256", "cups_job_id"],
+    "control_plane_issue": 6,
+    "status": "PENDING_VERIFICATION"
+  },
+  "firebase_preview": {
+    "project_id": "gesuiteforward",
+    "workflow": "amjadnoor01/GESuite-GH-ControlPlane/.github/workflows/ecosystem-bridge.yml",
+    "open_prs": [7, 8]
+  },
   "repositories": {
     "core_erp": "amjadnoor01/erpnext",
     "control_plane": "amjadnoor01/GESuite-GH-ControlPlane",
+    "command_kit": "amjadnoor01/gesuite-command-kit",
+    "coin_proposal": "amjadnoor01/gesuite-coin-proposal",
+    "oci_openclaw": "amjadnoor01/OCIERPNextOpenclaw",
+    "brand_site": "amjadnoor01/greensol.tech",
+    "businesses_hub": "amjadnoor01/Businesses",
+    "profile_repo": "amjadnoor01/amjadnoor01",
     "gateway": "amjadnoor01/GatewayX",
     "regional_data": "amjadnoor01/oman-data",
     "desktop_ui": "amjadnoor01/desktop",
-    "ring_fenced": ["amjadnoor01/gold-ai-trader", "amjadnoor01/solana-pumpfunx-sniper-bot", "amjadnoor01/SmartAgrifood", "amjadnoor01/awesome-agriculture"]
+    "ring_fenced": [
+      "amjadnoor01/gold-ai-trader",
+      "amjadnoor01/solana-pumpfunx-sniper-bot",
+      "amjadnoor01/SmartAgrifood",
+      "amjadnoor01/awesome-agriculture",
+      "amjadnoor01/FONGreen_GACP_EU_GMP_Package",
+      "amjadnoor01/NullState-Capabilities",
+      "amjadnoor01/nullstate",
+      "amjadnoor01/metafresh",
+      "amjadnoor01/LPGPK"
+    ]
   },
   "scope_gaps": [
     {
-      "target": "amjadnoor01/GESuite-GH-ControlPlane",
-      "kind": "github_repo_access",
+      "target": "Green-Energy-Solutions-LLC/*",
+      "kind": "org_pat_lifetime_policy",
       "blocking": false,
-      "detail": "Private repository not yet granted to Antigravity for GitHub app installation / project resources"
+      "detail": "Org policy returns HTTP 403 for fine-grained PATs with lifetime > 366 days; rotate PAT to <=365 days and grant org approval (and revoke chat-exposed PAT)"
     },
     {
       "target": "amjadnoor01/projects/9",
       "kind": "github_project_v2_scope",
       "blocking": false,
-      "detail": "GitHub Projects v2 (user.projectV2) scope not granted to integration token"
+      "detail": "Fine-grained PAT and integration token lack user.projectV2 read/write permission"
     },
     {
       "target": "amjadnoor01/amjadnoor01",
-      "kind": "github_repo_access",
+      "kind": "repo_visibility",
       "blocking": false,
-      "detail": "Profile repository not yet accessible via integration token; template staged in docs/gesuite/branding/amjadnoor01-profile-README.md"
-    },
-    {
-      "target": "Green-Energy-Solutions-LLC/.github",
-      "kind": "github_org_repo_access",
-      "blocking": false,
-      "detail": "Org profile repo not yet accessible via integration token; template + crest staged in docs/gesuite/branding/"
+      "detail": "Profile repo exists but is currently private; GitHub requires public visibility for profile README display (template staged in docs/gesuite/branding/amjadnoor01-profile-README.md)"
     },
     {
       "target": "Green-Energy-Solutions-LLC/GESuite",
-      "kind": "github_org_repo_access",
+      "kind": "github_org_repo_gated",
       "blocking": false,
-      "detail": "Live org repo remains gated pending CEO sign-off and org app grant"
+      "detail": "Live org repo remains gated pending <=365d org-approved PAT, QA clearance (T-03/T-06), and CEO sign-off"
     },
     {
       "target": "notebooks/188ccc09-3543-45e4-bdb2-57fea1b05737",
