@@ -119,7 +119,9 @@ class BuyingSwarm:
 	) -> dict[str, Any]:
 		if track not in {"TRACK_A_RAW_WORKSHOP", "TRACK_B_UAE_YARDS"}:
 			raise ValueError(f"Unsupported BOQ track: {track}")
-		enforce_r31_blinding({"rfq_ref": rfq_ref, "line_items": line_items, "delivery_location": delivery_location})
+		enforce_r31_blinding(
+			{"rfq_ref": rfq_ref, "line_items": line_items, "delivery_location": delivery_location}
+		)
 		lines = [
 			f"*GES RFQ {rfq_ref}* ({track}) — NDA & R31 Blinded Sourcing",
 			f"Delivery: {delivery_location} | Cost Center: {cost_center}",
@@ -148,7 +150,7 @@ class EngineeringSwarm:
 	"""Handles drawings, BOQ explosion, PROJ-9TOWERS QA holds (T-03, T-06), and standards traceability."""
 
 	SWARM_NAME = "engineering_swarm"
-	ALLOWED_STANDARDS = {"EN 10204 3.1", "EN 10204 3.2", "API", "NACE", "IACS"}
+	ALLOWED_STANDARDS = frozenset({"EN 10204 3.1", "EN 10204 3.2", "API", "NACE", "IACS"})
 
 	def register_drawing(
 		self,
@@ -203,7 +205,12 @@ class EngineeringSwarm:
 			action="explode_boq_line_items",
 			cost_center="CC-CORE-ENG",
 			role_firewall_tag="ENGINEERING_CORE",
-			payload={"bom_id": bom_id, "towers": towers, "sets_per_tower": sets_per_tower, "exploded_items": exploded},
+			payload={
+				"bom_id": bom_id,
+				"towers": towers,
+				"sets_per_tower": sets_per_tower,
+				"exploded_items": exploded,
+			},
 		)
 
 	def check_qa_holds(self) -> dict[str, Any]:
@@ -220,7 +227,9 @@ class EngineeringSwarm:
 
 	def verify_traceability(self, *, heat_number: str, certificates: list[str]) -> dict[str, Any]:
 		matched = sorted(set(certificates) & self.ALLOWED_STANDARDS)
-		missing_core = [] if ("EN 10204 3.1" in matched or "EN 10204 3.2" in matched) else ["EN 10204 3.1/3.2"]
+		missing_core = (
+			[] if ("EN 10204 3.1" in matched or "EN 10204 3.2" in matched) else ["EN 10204 3.1/3.2"]
+		)
 		return {
 			"heat_number": heat_number,
 			"verified_standards": matched,
@@ -292,7 +301,11 @@ class SellingCRMSwarm:
 				"client_reference": rev1["client_reference"],
 				"price_list": rev1["price_list"],
 				"routing_mode": rev1["routing_mode"],
-				"towers_breakdown": {"phase_a": towers_phase_a, "phase_b": towers_phase_b, "total": towers_phase_a + towers_phase_b},
+				"towers_breakdown": {
+					"phase_a": towers_phase_a,
+					"phase_b": towers_phase_b,
+					"total": towers_phase_a + towers_phase_b,
+				},
 				"default_nda_required": rev1["default_nda_required"],
 				"source_blinding_rule": rev1["source_blinding_rule"],
 				"notes": notes,
@@ -309,7 +322,9 @@ class SellingCRMSwarm:
 		auto_send: bool = False,
 	) -> dict[str, Any]:
 		if auto_send:
-			raise FirewallViolationError("External email auto-send is strictly forbidden (staged_only: true).")
+			raise FirewallViolationError(
+				"External email auto-send is strictly forbidden (staged_only: true)."
+			)
 		enforce_closed_licence_exclusion({"to": to, "subject": subject, "body": body})
 		return {
 			"schema_version": "4.4.0",
@@ -400,7 +415,11 @@ class PlatformCISwarm:
 	def sync_hq_state_json(self, *, pr_number: int = 1, head_sha: str = "HEAD") -> dict[str, Any]:
 		state = load_dashboard_state()
 		holds = state["qa_holds"]
-		hard_blockers = [f"QA hold {h['id']} ({h['description']}) is {h['status']}" for h in holds if h["status"] != "CLEARED"]
+		hard_blockers = [
+			f"QA hold {h['id']} ({h['description']}) is {h['status']}"
+			for h in holds
+			if h["status"] != "CLEARED"
+		]
 		return {
 			"schema_version": "4.4.0",
 			"source_repo": "amjadnoor01/erpnext",
@@ -438,7 +457,9 @@ class PlatformCISwarm:
 			"emitted_at": utc_now_iso(),
 		}
 
-	def emit_n8n_payload(self, *, event_type: str = "sla_24h_triage", triage_priority: str = "P1") -> dict[str, Any]:
+	def emit_n8n_payload(
+		self, *, event_type: str = "sla_24h_triage", triage_priority: str = "P1"
+	) -> dict[str, Any]:
 		state = load_dashboard_state()
 		return {
 			"schema_version": "4.4.0",
@@ -459,7 +480,9 @@ class PlatformCISwarm:
 			"emitted_at": utc_now_iso(),
 		}
 
-	def poll_gh_actions(self, *, repo: str = "amjadnoor01/erpnext", branch: str = "ci/unlock-actions-deployment") -> dict[str, Any]:
+	def poll_gh_actions(
+		self, *, repo: str = "amjadnoor01/erpnext", branch: str = "ci/unlock-actions-deployment"
+	) -> dict[str, Any]:
 		try:
 			out = subprocess.check_output(
 				[
@@ -502,7 +525,13 @@ class PlatformCISwarm:
 	def validate_oman_data_schema(self, *, schema_name: str = "datasets.schema.json") -> dict[str, Any]:
 		try:
 			out = subprocess.check_output(
-				["gh", "api", f"repos/amjadnoor01/oman-data/contents/schemas/{schema_name}", "--jq", ".content"],
+				[
+					"gh",
+					"api",
+					f"repos/amjadnoor01/oman-data/contents/schemas/{schema_name}",
+					"--jq",
+					".content",
+				],
 				stderr=subprocess.STDOUT,
 				text=True,
 				timeout=15,
@@ -510,6 +539,15 @@ class PlatformCISwarm:
 			import base64
 
 			parsed = json.loads(base64.b64decode(out.strip()).decode("utf-8"))
-			return {"repo": "amjadnoor01/oman-data", "schema": schema_name, "valid_json": isinstance(parsed, dict)}
+			return {
+				"repo": "amjadnoor01/oman-data",
+				"schema": schema_name,
+				"valid_json": isinstance(parsed, dict),
+			}
 		except Exception as exc:
-			return {"repo": "amjadnoor01/oman-data", "schema": schema_name, "valid_json": False, "error": str(exc)}
+			return {
+				"repo": "amjadnoor01/oman-data",
+				"schema": schema_name,
+				"valid_json": False,
+				"error": str(exc),
+			}
