@@ -1,0 +1,75 @@
+name: RFQ Regional Index & Benchmark Chart Sync
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Every Monday 08:00 GST (04:00 UTC)
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: "Open or update automated PR with refreshed SVG/Markdown"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rfq-index-chart-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-benchmark-charts:
+    name: Build R31-Blinded Benchmark SVG & Mermaid Docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate helper-agent & regional index JSON schemas
+        run: |
+          python3 -m json.tool config/helper-agent.rfq-to-cash.json > /dev/null
+          python3 -m json.tool config/regional-index-bands.json > /dev/null
+
+      - name: Generate R31-blinded Oman/GCC benchmark SVG & INDEX.md
+        run: python3 scripts/gen_benchmark_svg.py
+
+      - name: Enforce R31 Source-Blinding Firewall on generated docs
+        run: |
+          if grep -Eirn "(line-?x|oem_cost|supplier_cost|supplier_name|channel_margin|raw_gl|journal_entry|raw_ledger|/path/to/frappe-bench)" docs/rfq-pipeline/ config/regional-index-bands.json; then
+            echo "::error::R31 source-blinding violation detected in generated RFQ pipeline artifacts."
+            exit 1
+          fi
+          echo "R31 firewall passed (0 hits)."
+
+      - name: Upload benchmark SVG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: oman-gcc-benchmark-svg
+          path: docs/rfq-pipeline/benchmark-bands.svg
+
+      - name: Open or update automated PR (zero manual Mac push)
+        if: ${{ github.event_name == 'schedule' || inputs.open_pr == 'true' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/rfq-benchmark-bands
+          commit-message: "chore(rfq-pipeline): refresh R31-blinded Oman/GCC benchmark SVG & INDEX.md"
+          title: "chore(rfq-pipeline): refresh R31-blinded Oman/GCC benchmark bands"
+          body: |
+            Automated weekly/dispatched refresh of R31-blinded Oman/GCC regional benchmark bands (`OMR` 3 dp, `VAT 5.0%`).
+
+            - Generated `docs/rfq-pipeline/benchmark-bands.svg` and `docs/rfq-pipeline/INDEX.md`
+            - Verified R31 source-blinding firewall (`0` hits)
+            - Zero live ERPNext DB mutations
+          add-paths: |
+            docs/rfq-pipeline/benchmark-bands.svg
+            docs/rfq-pipeline/INDEX.md

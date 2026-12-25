@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "agent_id": "gesuite-rfq-to-cash-helper",
+  "entity": {
+    "legal_name": "Green Energy Solutions LLC",
+    "legal_name_ar": "حلول الطاقة الخضراء ش.م.م",
+    "cr_number": "1488383",
+    "vatin": "OM1100351063",
+    "jsrs": "OM114450",
+    "occi": "1175205",
+    "location": "P.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman",
+    "outbound_email": "ceo@greensol.me",
+    "client_desk_cc": "clientmanagement@greensol.me"
+  },
+  "commercial_rules": {
+    "currency": "OMR",
+    "decimal_precision": 3,
+    "number_format": "#,###.###",
+    "vat_rate_percent": 5.0,
+    "vat_legal_basis": "Royal Decree 121/2020",
+    "timezone": "Asia/Muscat"
+  },
+  "brand_tokens": {
+    "navy_primary": "#0b2545",
+    "navy_deep": "#071324",
+    "gold_primary": "#c59b27",
+    "gold_accent": "#d4af37"
+  },
+  "plane_segregation": {
+    "read_only_frontends": ["GES", "EMC", "LYNX", "OTTOCORE"],
+    "preview_plane": {
+      "app": "gesuiteforward",
+      "tier": "Spark",
+      "blaze_upgrade_allowed": false,
+      "direct_erpnext_db_access": false
+    },
+    "erpnext_runtime": "https://erp.greensol.me",
+    "mutation_gate": "RECEIPT_AND_EXPLICIT_GO_REQUIRED"
+  },
+  "r31_blinding": {
+    "enabled": true,
+    "approved_solution_phrase": "our Solution",
+    "suppress_categories": [
+      "upstream_oem_brands",
+      "third_party_coating_trade_names",
+      "supplier_and_channel_margins",
+      "personal_phone_numbers_in_departmental_signatures",
+      "raw_general_ledger_and_journal_dumps"
+    ],
+    "forbidden_regex": "(line-?x|oem_cost|supplier_cost|supplier_name|channel_margin|raw_gl|journal_entry|raw_ledger)"
+  },
+  "rfq_to_cash_pipeline": [
+    {
+      "stage": 1,
+      "key": "rfq_registration",
+      "name": "RFQ Registration",
+      "erpnext_doctypes": ["Opportunity", "Request for Quotation", "Project"],
+      "portal_route": "/client-rfq-intake/new",
+      "gate": "Customer/Project linked; CC clientmanagement@greensol.me"
+    },
+    {
+      "stage": 2,
+      "key": "drawing_control",
+      "name": "Drawing Read / Save / Create",
+      "erpnext_doctypes": ["File", "Item", "BOM"],
+      "gate": "Internal SKU mapping; zero upstream manufacturer markings"
+    },
+    {
+      "stage": 3,
+      "key": "sow_timelines_tcs",
+      "name": "SOW, Timelines & T&Cs",
+      "erpnext_doctypes": ["Terms and Conditions", "Project", "Task"],
+      "gate": "Delivery schedule, payment/PDC milestones, and validity locked"
+    },
+    {
+      "stage": 4,
+      "key": "r31_blinded_quotation",
+      "name": "R31-Blinded Quotation",
+      "erpnext_doctypes": ["Quotation"],
+      "print_format": "Quote Summary (Navy/Gold)",
+      "benchmark_binding": "docs/rfq-pipeline/benchmark-bands.svg",
+      "gate": "OMR 3dp, VAT 5.0%, R31 0 hits, live DOM print check"
+    },
+    {
+      "stage": 5,
+      "key": "sales_order_qc_dispatch",
+      "name": "Sales Order -> QC / Dispatch",
+      "erpnext_doctypes": ["Sales Order", "Work Order", "Quality Inspection", "Delivery Note"],
+      "print_format": "Dispatch Note / COC Summary / MAS",
+      "gate": "Quality Inspection pass; three-block MAS compliance verified"
+    },
+    {
+      "stage": 6,
+      "key": "sales_invoice_realized_cash",
+      "name": "Sales Invoice & Realized Cash",
+      "erpnext_doctypes": ["Sales Invoice", "Payment Entry"],
+      "print_format": "Statement Summary (EN/AR)",
+      "gate": "Statutory Oman VAT invoice (OM1100351063); Payment Entry reconciled"
+    }
+  ],
+  "ecosystem_dataset_bindings": {
+    "regional_index_input": "config/regional-index-bands.json",
+    "chart_generator": "scripts/gen_benchmark_svg.py",
+    "generated_svg": "docs/rfq-pipeline/benchmark-bands.svg",
+    "generated_markdown": "docs/rfq-pipeline/INDEX.md",
+    "workflow": ".github/workflows/rfq-index-chart.yml",
+    "target_control_plane_repo": "amjadnoor01/GESuite-GH-ControlPlane",
+    "guardrail_repo": "amjadnoor01/erpnext",
+    "org_repo": "Green-Energy-Solutions-LLC/GESuite",
+    "hs_scope_groups": [
+      "7318 — Structural Anchor Bolts (MT)",
+      "7308 — Substation Stubs & Templates (MT)",
+      "7326 — SS316L Marine Fabrication (MT)",
+      "3208 — Industrial Coating System (sqm)"
+    ]
+  }
+}

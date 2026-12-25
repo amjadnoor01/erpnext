@@ -1,0 +1,38 @@
+{
+  "entity": "Green Energy Solutions LLC",
+  "currency": "OMR",
+  "decimals": 3,
+  "vat_rate_pct": 5.0,
+  "as_of": "2026-12-26",
+  "r31_blinded": true,
+  "categories": [
+    {
+      "name": "Structural Anchor Bolts (MT)",
+      "low": 410.0,
+      "mid": 465.0,
+      "high": 520.0,
+      "target": 480.0
+    },
+    {
+      "name": "Substation Stubs & Templates (MT)",
+      "low": 450.0,
+      "mid": 510.0,
+      "high": 575.0,
+      "target": 525.0
+    },
+    {
+      "name": "SS316L Marine Fabrication (MT)",
+      "low": 1650.0,
+      "mid": 1820.0,
+      "high": 2050.0,
+      "target": 1890.0
+    },
+    {
+      "name": "Industrial Coating System (sqm)",
+      "low": 18.5,
+      "mid": 22.0,
+      "high": 26.5,
+      "target": 23.0
+    }
+  ]
+}
