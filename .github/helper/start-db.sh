@@ -38,10 +38,13 @@ fi
 
 # --- MariaDB ---
 export PATH="/usr/sbin:/sbin:$PATH"
-# Ubuntu 24.04 ships an AppArmor profile for /usr/sbin/mariadbd that blocks custom datadirs under /home/runner.
-if [ -f /etc/apparmor.d/usr.sbin.mariadbd ] && command -v apparmor_parser >/dev/null 2>&1; then
-    sudo -n apparmor_parser -R /etc/apparmor.d/usr.sbin.mariadbd 2>/dev/null || true
+# Ubuntu ships AppArmor profiles (usr.sbin.mysqld / usr.sbin.mariadbd) that block custom datadirs under /home/runner.
+if command -v apparmor_parser >/dev/null 2>&1; then
+    for profile in /etc/apparmor.d/*mysql* /etc/apparmor.d/*mariadb*; do
+        [ -f "$profile" ] && sudo -n apparmor_parser -R "$profile" 2>/dev/null || true
+    done
 fi
+RUN_USER="$(whoami)"
 DATADIR="${CI_DB_DATADIR:-$HOME/frappe-bench/mariadb-data}"
 SOCK="$DATADIR/mysqld.sock"
 fresh=0
@@ -50,7 +53,7 @@ if [ ! -d "$DATADIR/mysql" ]; then
     mkdir -p "$DATADIR"
     BASEDIR_ARG=""
     [ -d /usr/share/mariadb ] || [ -d /usr/share/mysql ] && BASEDIR_ARG="--basedir=/usr"
-    if ! mariadb-install-db --no-defaults $BASEDIR_ARG --datadir="$DATADIR" \
+    if ! mariadb-install-db --no-defaults $BASEDIR_ARG --user="$RUN_USER" --datadir="$DATADIR" \
         --auth-root-authentication-method=normal --skip-test-db > "$HOME/mariadb-init.log" 2>&1; then
         cat "$HOME/mariadb-init.log"
         exit 1
@@ -59,7 +62,7 @@ if [ ! -d "$DATADIR/mysql" ]; then
 fi
 
 # Throwaway-CI durability off; bind TCP 127.0.0.1:3306 so the bench connects as usual.
-mariadbd --no-defaults --datadir="$DATADIR" --socket="$SOCK" --pid-file="$DATADIR/mysqld.pid" \
+mariadbd --no-defaults --user="$RUN_USER" --datadir="$DATADIR" --socket="$SOCK" --pid-file="$DATADIR/mysqld.pid" \
     --port=3306 --bind-address=127.0.0.1 \
     --innodb-flush-log-at-trx-commit=0 --sync-binlog=0 --skip-log-bin \
     > "$HOME/mariadb.log" 2>&1 &
