@@ -176,6 +176,7 @@
     "gateway": "amjadnoor01/GatewayX",
     "regional_data": "amjadnoor01/oman-data",
     "desktop_ui": "amjadnoor01/desktop",
+    "opendashboards": "thesysdev/opendashboards",
     "ring_fenced": [
       "amjadnoor01/gold-ai-trader",
       "amjadnoor01/solana-pumpfunx-sniper-bot",
