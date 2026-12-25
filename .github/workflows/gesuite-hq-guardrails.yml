@@ -162,6 +162,31 @@ jobs:
           t03 = next(h["status"] for h in holds if h["id"] == "T-03")
           t06 = next(h["status"] for h in holds if h["id"] == "T-06")
           gated = "GATED (CEO Sign-Off Required)" if s["ssot"]["promote_to_live_gated"] else "OPEN"
+          scope_gaps = s.get("scope_gaps", [])
+
+          snapshot_json = {
+              "schema_version": s["schema_version"],
+              "entity": s["statutory_profile"]["legal_name"],
+              "cr_number": s["statutory_profile"]["cr_number"],
+              "vatin": s["statutory_profile"]["vatin"],
+              "oab_net_omr": s["financial_books"]["reconciled_net_omr"],
+              "oab_variance_omr": s["financial_books"]["reconciliation_variance_omr"],
+              "rev0_status": s["commercial_governance"]["rev0"]["status"],
+              "rev1_status": s["commercial_governance"]["rev1"]["status"],
+              "qa_holds": {"T-03": t03, "T-06": t06},
+              "promote_to_live_gated": s["ssot"]["promote_to_live_gated"],
+              "hard_blockers": [
+                  f"QA hold {h['id']} ({h['description']}) is {h['status']}"
+                  for h in holds if h["status"] != "CLEARED"
+              ],
+              "scope_gaps": scope_gaps,
+          }
+          Path("hq-status-snapshot.json").write_text(json.dumps(snapshot_json, indent=2) + "\n")
+
+          gap_lines = "\n".join(
+              f"- `{g['target']}` (`{g['kind']}`, non-blocking): {g['detail']}"
+              for g in scope_gaps
+          ) or "- None"
 
           md = f"""# GESuite v4.4 — Read-Only HQ Status Snapshot
 
@@ -172,6 +197,9 @@ jobs:
           - **QA Holds:** `T-03` MTC = **{t03}** | `T-06` Weld NDT = **{t06}**
           - **Cloud Spend Guardrail:** `${s['cost_guardrails']['out_of_pocket_usd']:.2f}` out-of-pocket (`{s['cost_guardrails']['idle_cloud_run_instances']}` idle Cloud Run / `{s['cost_guardrails']['idle_cloud_sql_instances']}` idle Cloud SQL)
           - **PROMOTE_TO_LIVE Gate:** **{gated}**
+
+          ## Non-Blocking Scope Gaps (`scope_gaps[]`)
+          {gap_lines}
 
           ```mermaid
           flowchart LR
@@ -189,7 +217,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gesuite-hq-status-snapshot-${{ github.sha }}
-          path: hq-status-snapshot.md
+          path: |
+            hq-status-snapshot.md
+            hq-status-snapshot.json
           retention-days: 14
 
       - name: Dispatch Read-Only Snapshot to Control Plane (if token configured)
