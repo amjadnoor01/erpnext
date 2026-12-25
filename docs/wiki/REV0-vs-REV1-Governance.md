@@ -7,8 +7,11 @@
 - **Locked Value:** `OMR 7,900.000` (inclusive of 5% VAT under RD 121/2020)
 - **Rule:** Immutable baseline. No retroactive edits to `REV0` quantities, unit rates, or terms.
 
-## REV1 — Routed-PO Deviation (`rev:1-deviation`)
-- **Project:** `PROJ-9TOWERS` — China Energy (9 towers: `3 + 6`)
+## REV1 — Commercial Lock & Routed-PO Deviation (`rev:1-deviation`)
+- **Project:** `PROJ-9TOWERS` — Dhofar II Wind IPP, CEEC / SEPEC (9 towers: Wave 1 `T#1–T#3` 64 sets + Wave 2 `T#4–T#8, T#7A` 144 sets = **208 complete sets**, `13,960.64 kg`)
+- **Quotation / Offer / MAS / PO:** `SAL-QTN-2026-00037` (`QTN-2026-SEPEC-9T-R0`, `MAS-2026-SEPEC-9T-R0`, `PUR-ORD-2026-00037`, Drawing `DH-CE-TL-DW-001-03 Rev A`)
+- **Commercial Lock (Strictly Lump-Sum):** **`OMR 18,900.000`** incl. 5% VAT (`OMR 18,000.000` net + `OMR 900.000` VAT; no individual unit/per-tower rates)
+- **Payment Terms & Exclusions:** 90-Day PDC post KYC Onboarding & Credit Approval; zero LDs/penalties/back-charges; excludes `GS-EXCL-STIRRUP` and `GS-EXCL-CIVIL`.
 - **Commercial Structure:** Routed-PO deviation under price list `GS-SELLING-OMR-EPC-VOL`
 - **Cost Center:** `CC-CORE-ENG` (`cc:core-eng`)
 - **Controls:**
