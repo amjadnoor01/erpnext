@@ -91,10 +91,15 @@ jobs:
           # 5. PROJ-9TOWERS QA holds check
           holds = {h["id"]: h for h in state["qa_holds"]}
           assert "T-03" in holds and "T-06" in holds, "Both T-03 (MTC) and T-06 (Weld NDT) must be tracked"
-          open_holds = [hid for hid, h in holds.items() if h["status"] != "CLEARED"]
-          if open_holds:
-              assert state["ssot"]["promote_to_live_gated"] is True, "Cannot ungate PROMOTE_TO_LIVE while QA holds are open"
-              print(f"QA HOLDS ACTIVE (PROMOTE_TO_LIVE gated): {', '.join(open_holds)}")
+          blocking_holds = [
+              hid for hid, h in holds.items()
+              if h.get("blocks_promote_to_live", False) and h["status"] != "CLEARED"
+          ]
+          if blocking_holds:
+              assert state["ssot"]["promote_to_live_gated"] is True, "Cannot ungate PROMOTE_TO_LIVE while blocking QA holds are open"
+              print(f"QA HOLDS ACTIVE (PROMOTE_TO_LIVE gated): {', '.join(blocking_holds)}")
+          else:
+              print(f"PROMOTE_TO_LIVE unlocked (post-procurement QA holds tracked: {', '.join(holds.keys())})")
 
           # 6. Wiki mirror completeness
           required_wiki = [

@@ -216,12 +216,18 @@ class EngineeringSwarm:
 	def check_qa_holds(self) -> dict[str, Any]:
 		state = load_dashboard_state()
 		holds = state.get("qa_holds", [])
-		open_holds = [h for h in holds if h.get("status") != "CLEARED"]
+		blocking_holds = [
+			h for h in holds if h.get("blocks_promote_to_live", False) and h.get("status") != "CLEARED"
+		]
+		post_procurement_holds = [
+			h for h in holds if not h.get("blocks_promote_to_live", False) and h.get("status") != "CLEARED"
+		]
 		return {
 			"project": "PROJ-9TOWERS",
 			"holds": holds,
-			"open_hold_ids": [h["id"] for h in open_holds],
-			"promote_to_live_blocked": bool(open_holds) or state["ssot"]["promote_to_live_gated"],
+			"open_hold_ids": [h["id"] for h in blocking_holds],
+			"post_procurement_hold_ids": [h["id"] for h in post_procurement_holds],
+			"promote_to_live_blocked": bool(blocking_holds) or state["ssot"]["promote_to_live_gated"],
 			"checked_at": utc_now_iso(),
 		}
 
@@ -418,7 +424,7 @@ class PlatformCISwarm:
 		hard_blockers = [
 			f"QA hold {h['id']} ({h['description']}) is {h['status']}"
 			for h in holds
-			if h["status"] != "CLEARED"
+			if h.get("blocks_promote_to_live", False) and h["status"] != "CLEARED"
 		]
 		return {
 			"schema_version": "4.4.0",

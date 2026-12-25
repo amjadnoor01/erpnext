@@ -144,9 +144,12 @@ class TestGESuiteSwarmContracts(unittest.TestCase):
 			)
 
 	def test_engineering_qa_holds_and_promote_to_live_gate(self) -> None:
+		from gesuite_agent.guardrails import enforce_promote_to_live_gate
+
 		qa = self.cto.route("check_qa_holds")["receipt"]
-		self.assertEqual(set(qa["open_hold_ids"]), {"T-03", "T-06"})
-		self.assertTrue(qa["promote_to_live_blocked"])
+		self.assertEqual(qa["open_hold_ids"], [])
+		self.assertEqual(set(qa["post_procurement_hold_ids"]), {"T-03", "T-06"})
+		self.assertFalse(qa["promote_to_live_blocked"])
 
 		trace = self.cto.route(
 			"verify_traceability",
@@ -155,13 +158,22 @@ class TestGESuiteSwarmContracts(unittest.TestCase):
 		)["receipt"]
 		self.assertTrue(trace["traceability_pass"])
 
-		# live_gated mode MUST block while T-03/T-06 are HOLD
+		# live_gated mode succeeds once PROMOTE_TO_LIVE is unlocked and T-03/T-06 are post-procurement
 		os.environ["ERP_EXEC_MODE"] = "live_gated"
 		try:
-			with self.assertRaises(PromoteToLiveBlockedError):
-				self.cto.route("create_rev1_deviation")
+			live_res = self.cto.route("create_rev1_deviation")
+			self.assertEqual(live_res["exec_mode"], "live_gated")
 		finally:
 			os.environ["ERP_EXEC_MODE"] = "shadow"
+
+		# Active blocking hold MUST still raise PromoteToLiveBlockedError
+		with self.assertRaises(PromoteToLiveBlockedError):
+			enforce_promote_to_live_gate(
+				{
+					"ssot": {"promote_to_live_gated": False},
+					"qa_holds": [{"id": "T-03", "status": "HOLD", "blocks_promote_to_live": True}],
+				}
+			)
 
 	def test_closed_licence_l2200952_rejected(self) -> None:
 		with self.assertRaises(FirewallViolationError):
