@@ -116,6 +116,38 @@
   ],
   "partners_and_ringfencing": {
     "engineering_partners": ["Cygnas UK", "Velosi AIMS", "Pak Marine", "ByteForge"],
+    "manufacturing_units": [
+      {
+        "unit_code": "MFG-UNIT-UAE-MMW-01",
+        "name": "Mian Maqsood UAE Workshop",
+        "country": "UAE",
+        "track": "Track B (Heavy Machining & Threading)",
+        "warehouse": "UAE-MMW-WIP",
+        "firewall_rule": "R31_BLINDED",
+        "allocated_sets": 144,
+        "allocated_mass_kg": 9665.06,
+        "daily_capacity_kg": 500,
+        "utilization_pct": 78,
+        "sla": "20 working days",
+        "qa_gate": "T-06",
+        "status": "ACTIVE"
+      },
+      {
+        "unit_code": "MFG-UNIT-OMN-BRK-01",
+        "name": "Barka Workshop (L2182618)",
+        "country": "Oman",
+        "track": "Track A (Kitting, Oiling & QC Hub)",
+        "warehouse": "OMN-BARKA-HUB",
+        "firewall_rule": "R31_BLINDED",
+        "allocated_sets": 64,
+        "allocated_mass_kg": 4295.58,
+        "daily_capacity_kg": 450,
+        "utilization_pct": 62,
+        "sla": "10-12 working days",
+        "qa_gate": "T-03",
+        "status": "QA_HOLD"
+      }
+    ],
     "ring_fenced_domains": [
       {
         "label": "cc:insulated-tuna",
