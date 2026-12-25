@@ -111,7 +111,9 @@ def build_antigravity_agent(api_key: str | None = None) -> Any:
 		"""Reconciles OAB account 3119-739733-500 against OMR 77,336.950 net (0.000 variance)."""
 		return cto.accounting.reconcile_oab_books()
 
-	def export_blinded_whatsapp_boq(track: str, rfq_ref: str, item_code: str, description: str, qty: float) -> dict[str, Any]:
+	def export_blinded_whatsapp_boq(
+		track: str, rfq_ref: str, item_code: str, description: str, qty: float
+	) -> dict[str, Any]:
 		"""Exports an R31-blinded Track A/B WhatsApp BOQ sourcing message with client & selling price redacted."""
 		return cto.buying.export_whatsapp_boq_blinded(
 			track=track,
