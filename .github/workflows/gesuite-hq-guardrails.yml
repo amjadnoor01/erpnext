@@ -218,13 +218,19 @@ jobs:
           PY
           cat hq-status-snapshot.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload Read-Only HQ Snapshot Artifact
+      - name: Build Unified HQ HTML Dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 gesuite-agent/build_dashboard.py
+
+      - name: Upload Read-Only HQ Snapshot & Unified Dashboard Artifact
         uses: actions/upload-artifact@v4
         with:
           name: gesuite-hq-status-snapshot-${{ github.sha }}
           path: |
             hq-status-snapshot.md
             hq-status-snapshot.json
+            docs/gesuite/dashboard/index.html
           retention-days: 14
 
       - name: Dispatch Read-Only Snapshot to Control Plane (if token configured)
