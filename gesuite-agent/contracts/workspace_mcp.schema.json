@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greensol.me/schemas/gesuite/workspace_mcp.schema.json",
+  "title": "GESuite Unified Google Workspace MCP Config (taylorwilsdon/google_workspace_mcp)",
+  "type": "object",
+  "required": ["server_name", "source_repo", "transport", "staged_only", "enabled_services", "replaces_redundant"],
+  "properties": {
+    "server_name": {"type": "string", "const": "workspace-mcp"},
+    "source_repo": {"type": "string", "const": "taylorwilsdon/google_workspace_mcp"},
+    "transport": {"type": "string", "enum": ["stdio", "streamable-http"]},
+    "staged_only": {"type": "boolean", "const": true},
+    "enabled_services": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["gmail", "drive", "docs", "sheets", "slides", "calendar", "tasks", "forms", "chat", "search"]}
+    },
+    "replaces_redundant": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}
