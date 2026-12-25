@@ -120,5 +120,43 @@
     "regional_data": "amjadnoor01/oman-data",
     "desktop_ui": "amjadnoor01/desktop",
     "ring_fenced": ["amjadnoor01/gold-ai-trader", "amjadnoor01/solana-pumpfunx-sniper-bot", "amjadnoor01/SmartAgrifood", "amjadnoor01/awesome-agriculture"]
-  }
+  },
+  "scope_gaps": [
+    {
+      "target": "amjadnoor01/GESuite-GH-ControlPlane",
+      "kind": "github_repo_access",
+      "blocking": false,
+      "detail": "Private repository not yet granted to Antigravity for GitHub app installation / project resources"
+    },
+    {
+      "target": "amjadnoor01/projects/9",
+      "kind": "github_project_v2_scope",
+      "blocking": false,
+      "detail": "GitHub Projects v2 (user.projectV2) scope not granted to integration token"
+    },
+    {
+      "target": "amjadnoor01/amjadnoor01",
+      "kind": "github_repo_access",
+      "blocking": false,
+      "detail": "Profile repository not yet accessible via integration token; template staged in docs/gesuite/branding/amjadnoor01-profile-README.md"
+    },
+    {
+      "target": "Green-Energy-Solutions-LLC/.github",
+      "kind": "github_org_repo_access",
+      "blocking": false,
+      "detail": "Org profile repo not yet accessible via integration token; template + crest staged in docs/gesuite/branding/"
+    },
+    {
+      "target": "Green-Energy-Solutions-LLC/GESuite",
+      "kind": "github_org_repo_access",
+      "blocking": false,
+      "detail": "Live org repo remains gated pending CEO sign-off and org app grant"
+    },
+    {
+      "target": "notebooks/188ccc09-3543-45e4-bdb2-57fea1b05737",
+      "kind": "notebooklm_connector",
+      "blocking": false,
+      "detail": "No NotebookLM MCP connected in VM; statutory & ledger parameters ingested directly into dashboard_state.json"
+    }
+  ]
 }
