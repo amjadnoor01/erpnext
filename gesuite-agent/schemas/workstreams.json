@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "4.4.0",
+  "entity": {
+    "legal_name": "Green Energy Solutions LLC",
+    "cr_number": "1488383",
+    "vatin": "OM1100351063",
+    "occi_number": "1175205",
+    "mod_id": "20298",
+    "barka_licence": "L2182618",
+    "excluded_closed_licences": ["L2200952"],
+    "hq": "Muscat / Boshar, Sultanate of Oman",
+    "domain": "greensol.me"
+  },
+  "partners": [
+    {"name": "Cygnas UK", "discipline": "Engineering & QA Advisory"},
+    {"name": "Velosi AIMS", "discipline": "Asset Integrity & NDT/Inspection"},
+    {"name": "Pak Marine", "discipline": "Marine & Naval Fabrication"},
+    {"name": "ByteForge", "discipline": "Digital & Systems Engineering"}
+  ],
+  "workstreams": {
+    "CC-CORE-ENG": {
+      "label": "cc:core-eng",
+      "description": "Core EPC structural, tower fabrication, and industrial engineering",
+      "active_projects": ["PROJ-9TOWERS"],
+      "price_list": "GS-SELLING-OMR-EPC-VOL",
+      "firewall": "R31",
+      "qa_holds": ["T-03", "T-06"]
+    },
+    "CC-INSULATED-TUNA": {
+      "label": "cc:insulated-tuna",
+      "description": "Ring-fenced commodity and maritime cold-chain operations",
+      "ring_fenced": true,
+      "isolated_from_epc_books": true
+    },
+    "CC-NAVAL-MARINE": {
+      "label": "cc:core-eng",
+      "description": "Naval, HVAC, fire-pump, and IACS marine survey workstreams",
+      "standards": ["EN 10204 3.1", "EN 10204 3.2", "API", "NACE", "IACS"]
+    }
+  },
+  "doctype_command_map": {
+    "Material Request": {
+      "swarm": "buying_swarm",
+      "commands": ["create_material_request"],
+      "erpnext_endpoint": "/api/resource/Material Request",
+      "role_firewall": "BUYING_ONLY",
+      "blinding_required": true
+    },
+    "Supplier Quotation": {
+      "swarm": "buying_swarm",
+      "commands": ["create_supplier_rfq"],
+      "erpnext_endpoint": "/api/resource/Supplier Quotation",
+      "role_firewall": "BUYING_ONLY",
+      "blinding_required": true
+    },
+    "Purchase Order": {
+      "swarm": "buying_swarm",
+      "commands": ["create_purchase_order"],
+      "erpnext_endpoint": "/api/resource/Purchase Order",
+      "role_firewall": "BUYING_ONLY",
+      "blinding_required": true
+    },
+    "Quotation": {
+      "swarm": "selling_crm_swarm",
+      "commands": ["create_quotation_rev0_locked", "create_rev1_deviation"],
+      "erpnext_endpoint": "/api/resource/Quotation",
+      "role_firewall": "SELLING_EXECUTIVE_ONLY",
+      "blinding_required": false
+    },
+    "BOM": {
+      "swarm": "engineering_swarm",
+      "commands": ["register_drawing", "explode_boq_line_items"],
+      "erpnext_endpoint": "/api/resource/BOM",
+      "role_firewall": "ENGINEERING_CORE",
+      "blinding_required": true
+    },
+    "Quality Inspection": {
+      "swarm": "engineering_swarm",
+      "commands": ["check_qa_holds", "verify_traceability"],
+      "erpnext_endpoint": "/api/resource/Quality Inspection",
+      "role_firewall": "QA_GATE",
+      "blinding_required": false
+    },
+    "Delivery Note": {
+      "swarm": "selling_crm_swarm",
+      "commands": ["stage_delivery_note"],
+      "erpnext_endpoint": "/api/resource/Delivery Note",
+      "role_firewall": "SELLING_EXECUTIVE_ONLY",
+      "blinding_required": false
+    },
+    "Sales Invoice": {
+      "swarm": "accounting_ops_swarm",
+      "commands": ["run_erpnext_report_query", "check_vat_sme_threshold"],
+      "erpnext_endpoint": "/api/resource/Sales Invoice",
+      "role_firewall": "FINANCE_ISOLATED",
+      "blinding_required": false
+    },
+    "Payment Entry": {
+      "swarm": "accounting_ops_swarm",
+      "commands": ["reconcile_oab_books"],
+      "erpnext_endpoint": "/api/resource/Payment Entry",
+      "role_firewall": "FINANCE_ISOLATED",
+      "blinding_required": false
+    },
+    "Project": {
+      "swarm": "accounting_ops_swarm",
+      "commands": ["sync_workstreams"],
+      "erpnext_endpoint": "/api/resource/Project",
+      "role_firewall": "CTO_ORCHESTRATOR",
+      "blinding_required": false
+    }
+  }
+}

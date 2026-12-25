@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greensol.me/schemas/gesuite/whatsapp_boq_blinded.schema.json",
+  "title": "GESuite Dual-Track Blinded WhatsApp BOQ Sourcing Payload",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "track",
+    "firewall_rule",
+    "nda_required",
+    "rfq_ref",
+    "cost_center",
+    "delivery_location",
+    "client_redacted",
+    "selling_price_redacted",
+    "line_items",
+    "whatsapp_message"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "4.4.0"},
+    "track": {"type": "string", "enum": ["TRACK_A_RAW_WORKSHOP", "TRACK_B_UAE_YARDS"]},
+    "firewall_rule": {"type": "string", "const": "R31"},
+    "nda_required": {"type": "boolean", "const": true},
+    "rfq_ref": {"type": "string"},
+    "cost_center": {"type": "string"},
+    "delivery_location": {"type": "string"},
+    "client_redacted": {"type": "boolean", "const": true},
+    "selling_price_redacted": {"type": "boolean", "const": true},
+    "line_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["item_code", "description", "qty", "uom", "spec_standard"],
+        "properties": {
+          "item_code": {"type": "string"},
+          "description": {"type": "string"},
+          "qty": {"type": "number", "exclusiveMinimum": 0},
+          "uom": {"type": "string"},
+          "spec_standard": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "whatsapp_message": {"type": "string", "minLength": 10}
+  },
+  "additionalProperties": false
+}

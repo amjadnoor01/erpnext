@@ -6,11 +6,13 @@ on:
     paths:
       - 'docs/gesuite/**'
       - 'docs/wiki/**'
+      - 'gesuite-agent/**'
       - '.github/workflows/gesuite-hq-guardrails.yml'
   pull_request:
     paths:
       - 'docs/gesuite/**'
       - 'docs/wiki/**'
+      - 'gesuite-agent/**'
       - '.github/workflows/gesuite-hq-guardrails.yml'
   workflow_dispatch:
 
@@ -108,9 +110,12 @@ jobs:
           print("GESuite v4.4 dashboard_state.json, firewall R31, OAB books, and QA holds verified.")
           PY
 
-      - name: Secret & Token Leak Guard (docs/ and .github/)
+      - name: Run gesuite-agent Swarm & Contract Tests
+        run: python3 -m unittest discover -s gesuite-agent/tests -p "test_*.py" -v
+
+      - name: Secret & Token Leak Guard (docs/, gesuite-agent/, and .github/)
         run: |
-          if grep -rnE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)' docs/ .github/; then
+          if grep -rnE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)' docs/ gesuite-agent/ .github/; then
             echo "::error::Potential secret/token detected in version-controlled files!"
             exit 1
           fi

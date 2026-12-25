@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greensol.me/schemas/gesuite/n8n_webhook.schema.json",
+  "title": "GESuite n8n Master Workflow Webhook Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "event_type",
+    "sla_hours",
+    "triage_priority",
+    "staged_only",
+    "dashboard_state_snapshot",
+    "emitted_at"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "4.4.0"},
+    "workflow_id": {"type": "string", "const": "n8n/gesuite_master_workflow.json"},
+    "event_type": {"type": "string", "enum": ["sla_24h_triage", "hq_state_sync", "qa_hold_alert", "email_draft_staged"]},
+    "sla_hours": {"type": "integer", "const": 24},
+    "triage_priority": {"type": "string", "enum": ["P0", "P1", "P2", "P3"]},
+    "staged_only": {"type": "boolean", "const": true},
+    "dashboard_state_snapshot": {
+      "type": "object",
+      "required": ["oab_net_omr", "oab_variance_omr", "rev0_status", "rev1_status", "qa_holds", "promote_to_live_gated", "scope_gaps"],
+      "properties": {
+        "oab_net_omr": {"type": "number"},
+        "oab_variance_omr": {"type": "number"},
+        "rev0_status": {"type": "string"},
+        "rev1_status": {"type": "string"},
+        "qa_holds": {"type": "object"},
+        "promote_to_live_gated": {"type": "boolean"},
+        "scope_gaps": {"type": "array"}
+      }
+    },
+    "emitted_at": {"type": "string"}
+  },
+  "additionalProperties": false
+}

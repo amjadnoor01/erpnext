@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greensol.me/schemas/gesuite/erpnext_cmd.schema.json",
+  "title": "GESuite ERPNext Command Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "idempotency_key",
+    "exec_mode",
+    "actor",
+    "swarm",
+    "doctype",
+    "action",
+    "cost_center",
+    "role_firewall_tag",
+    "payload",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "4.4.0"},
+    "idempotency_key": {"type": "string", "minLength": 16},
+    "exec_mode": {"type": "string", "enum": ["shadow", "dry_run", "live_gated"]},
+    "actor": {"type": "string", "format": "email"},
+    "swarm": {
+      "type": "string",
+      "enum": [
+        "buying_swarm",
+        "engineering_swarm",
+        "selling_crm_swarm",
+        "accounting_ops_swarm",
+        "platform_ci_swarm"
+      ]
+    },
+    "doctype": {
+      "type": "string",
+      "enum": [
+        "Material Request",
+        "Supplier Quotation",
+        "Purchase Order",
+        "Quotation",
+        "BOM",
+        "Quality Inspection",
+        "Delivery Note",
+        "Sales Invoice",
+        "Payment Entry",
+        "Project"
+      ]
+    },
+    "action": {"type": "string", "minLength": 3},
+    "cost_center": {"type": "string", "enum": ["CC-CORE-ENG", "CC-INSULATED-TUNA", "CC-NAVAL-MARINE"]},
+    "role_firewall_tag": {
+      "type": "string",
+      "enum": ["R31_BLINDED", "BUYING_ONLY", "SELLING_EXECUTIVE_ONLY", "ENGINEERING_CORE", "QA_GATE", "FINANCE_ISOLATED", "STAGED_ONLY"]
+    },
+    "payload": {"type": "object"},
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": false
+}
