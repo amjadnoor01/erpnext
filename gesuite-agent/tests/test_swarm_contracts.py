@@ -29,9 +29,9 @@ def _load_gesuite_pkg():
 
 
 _load_gesuite_pkg()
-from gesuite_agent.agent import GESuiteCTOAgent  # noqa: E402
-from gesuite_agent.cli import main as cli_main  # noqa: E402
-from gesuite_agent.guardrails import (  # noqa: E402
+from gesuite_agent.agent import GESuiteCTOAgent
+from gesuite_agent.cli import main as cli_main
+from gesuite_agent.guardrails import (
 	CONTRACTS_DIR,
 	WORKSTREAMS_PATH,
 	FirewallViolationError,
