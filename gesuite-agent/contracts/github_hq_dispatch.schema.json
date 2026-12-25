@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greensol.me/schemas/gesuite/github_hq_dispatch.schema.json",
+  "title": "GESuite GitHub HQ Dispatch Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_repo",
+    "control_plane_repo",
+    "project_number",
+    "pr_number",
+    "head_sha",
+    "milestones",
+    "labels",
+    "wiki_pages",
+    "scope_gaps",
+    "hard_blockers",
+    "emitted_at"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "4.4.0"},
+    "source_repo": {"type": "string"},
+    "control_plane_repo": {"type": "string", "const": "amjadnoor01/GESuite-GH-ControlPlane"},
+    "project_number": {"type": "integer", "const": 9},
+    "pr_number": {"type": "integer"},
+    "head_sha": {"type": "string"},
+    "milestones": {"type": "array", "items": {"type": "string"}},
+    "labels": {"type": "array", "items": {"type": "string"}},
+    "wiki_pages": {"type": "array", "items": {"type": "string"}},
+    "scope_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target", "kind", "blocking", "detail"],
+        "properties": {
+          "target": {"type": "string"},
+          "kind": {"type": "string"},
+          "blocking": {"type": "boolean", "const": false},
+          "detail": {"type": "string"}
+        }
+      }
+    },
+    "hard_blockers": {"type": "array", "items": {"type": "string"}},
+    "emitted_at": {"type": "string"}
+  },
+  "additionalProperties": false
+}
