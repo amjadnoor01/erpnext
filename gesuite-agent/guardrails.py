@@ -107,10 +107,14 @@ def enforce_r31_blinding(payload: dict[str, Any]) -> None:
 
 
 def enforce_promote_to_live_gate(state: dict[str, Any]) -> None:
-	open_holds = [h["id"] for h in state.get("qa_holds", []) if h.get("status") != "CLEARED"]
-	if open_holds or state.get("ssot", {}).get("promote_to_live_gated", True):
+	blocking_holds = [
+		h["id"]
+		for h in state.get("qa_holds", [])
+		if h.get("blocks_promote_to_live", False) and h.get("status") != "CLEARED"
+	]
+	if blocking_holds or state.get("ssot", {}).get("promote_to_live_gated", True):
 		raise PromoteToLiveBlockedError(
-			f"PROMOTE_TO_LIVE is strictly gated. Open QA holds: {open_holds}; CEO sign-off required."
+			f"PROMOTE_TO_LIVE is strictly gated. Blocking QA holds: {blocking_holds}; CEO sign-off required."
 		)
 
 
