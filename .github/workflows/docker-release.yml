@@ -7,10 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       frappe_branch:
-        description: 'Frappe Framework branch for image build'
-        default: 'develop'
+        description: 'Frappe Framework branch for image build (use version-15 or version-16 for Frappe_Assistant_Core)'
+        default: 'version-15'
         required: false
         type: string
+      include_fac:
+        description: 'Bundle buildswithpaul/Frappe_Assistant_Core (requires frappe >=15.0.0,<17.0.0)'
+        default: true
+        required: false
+        type: boolean
 
 permissions:
   contents: read
@@ -25,20 +30,28 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Prepare Apps JSON for Frappe Docker
+        env:
+          FRAPPE_BRANCH: ${{ inputs.frappe_branch || 'version-15' }}
+          INCLUDE_FAC: ${{ inputs.include_fac }}
         run: |
-          cat <<EOF > apps.json
-          [
-            {
-              "url": "https://github.com/${GITHUB_REPOSITORY}.git",
-              "branch": "${GITHUB_REF_NAME}"
-            },
-            {
-              "url": "https://github.com/frappe/payments.git",
-              "branch": "${{ inputs.frappe_branch || 'develop' }}"
-            }
+          python3 - <<'PY'
+          import base64, json, os
+          branch = os.environ["FRAPPE_BRANCH"]
+          include_fac = os.environ.get("INCLUDE_FAC", "true").lower() == "true"
+          apps = [
+              {"url": f"https://github.com/{os.environ['GITHUB_REPOSITORY']}.git", "branch": os.environ["GITHUB_REF_NAME"]},
+              {"url": "https://github.com/frappe/payments.git", "branch": branch},
           ]
-          EOF
-          echo "APPS_JSON_BASE64=$(base64 -w 0 apps.json)" >> "$GITHUB_ENV"
+          # FAC requires frappe >=15.0.0,<17.0.0 — skip on develop (v17-dev)
+          if include_fac and branch in ("version-15", "version-16"):
+              apps.append({"url": "https://github.com/buildswithpaul/Frappe_Assistant_Core.git", "branch": "main"})
+          raw = json.dumps(apps, indent=2)
+          open("apps.json", "w").write(raw + "\n")
+          b64 = base64.b64encode(raw.encode()).decode()
+          with open(os.environ["GITHUB_ENV"], "a") as fh:
+              fh.write(f"APPS_JSON_BASE64={b64}\n")
+          print("apps.json:", raw)
+          PY
 
       - name: Checkout frappe_docker build templates
         uses: actions/checkout@v6

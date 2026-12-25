@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greensol.me/schemas/gesuite/fac_mcp.schema.json",
+  "title": "GESuite Frappe Assistant Core (FAC) MCP Bridge Contract",
+  "type": "object",
+  "required": ["app_name", "source_repo", "frappe_compat", "mode", "oauth2_user_scoped", "audit_log_enabled", "fac_chat_saas_enabled", "built_in_tool_count"],
+  "properties": {
+    "app_name": {"type": "string", "const": "frappe_assistant_core"},
+    "source_repo": {"type": "string", "const": "buildswithpaul/Frappe_Assistant_Core"},
+    "frappe_compat": {"type": "string", "const": ">=15.0.0,<17.0.0"},
+    "mode": {"type": "string", "const": "BYO_LLM_MCP_FREE"},
+    "oauth2_user_scoped": {"type": "boolean", "const": true},
+    "audit_log_enabled": {"type": "boolean", "const": true},
+    "fac_chat_saas_enabled": {"type": "boolean", "const": false},
+    "built_in_tool_count": {"type": "integer", "const": 24}
+  },
+  "additionalProperties": false
+}
