@@ -1,0 +1,351 @@
+name: Deploy & Verify (Frontend + Backend)
+
+on:
+  push:
+    branches: [develop]
+    paths-ignore:
+      - '**.md'
+      - '**/locale/main.pot'
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target deployment environment'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+          - staging
+          - production
+      frappe_branch:
+        description: 'Frappe Framework branch'
+        required: false
+        default: 'develop'
+        type: string
+      run_backend_smoke:
+        description: 'Run live MariaDB backend & connector smoke tests before deploy'
+        required: false
+        default: true
+        type: boolean
+      skip_docker_push:
+        description: 'Skip pushing image to GHCR (dry-run)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  packages: write
+  deployments: write
+
+concurrency:
+  group: deploy-verify-${{ inputs.environment || (github.event_name == 'release' && 'production' || 'staging') }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  frontend-test-and-build:
+    name: Frontend Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: yarn
+          cache-dependency-path: banking/yarn.lock
+
+      - name: Run ERPNext JS Unit Tests
+        run: yarn test:js
+
+      - name: Build & Verify Banking SPA (React 19 + Vite 8)
+        working-directory: banking
+        run: |
+          yarn install --frozen-lockfile
+          yarn lint
+          npx tsc --noEmit
+          yarn build
+
+      - name: Verify Islands Frontend Manifest
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("islands/package.json", "utf8"));
+            if (!pkg.name || !pkg.scripts?.build) throw new Error("Invalid islands/package.json");
+            console.log("Verified islands package:", pkg.name);
+          '
+
+      - name: Upload Frontend Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-bundle-${{ github.sha }}
+          path: |
+            erpnext/public/banking
+            erpnext/www/banking.html
+          retention-days: 7
+
+  backend-static-and-connectors:
+    name: Backend Validation & Connector Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Bytecode Compile & Merge Conflict Check
+        run: |
+          python -m compileall -fq erpnext
+          if grep -lr --exclude-dir=node_modules "^<<<<<<< " erpnext; then
+            echo "::error::Unresolved merge conflict markers found"
+            exit 1
+          fi
+
+      - name: Verify ERPNext Hooks & Connector Modules
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+
+          hooks_path = Path("erpnext/hooks.py")
+          tree = ast.parse(hooks_path.read_text())
+          assigned = {
+              t.id for node in tree.body
+              if isinstance(node, ast.Assign)
+              for t in node.targets if isinstance(t, ast.Name)
+          }
+          required_hooks = [
+              "doc_events",
+              "scheduler_events",
+              "payment_gateway_enabled",
+              "regional_overrides",
+              "data_import_providers",
+              "override_whitelisted_methods",
+          ]
+          missing = [h for h in required_hooks if h not in assigned]
+          if missing:
+              raise SystemExit(f"Missing expected hooks in erpnext/hooks.py: {missing}")
+
+          connector_paths = [
+              "erpnext/erpnext_integrations/doctype/plaid_settings/plaid_connector.py",
+              "erpnext/accounts/doctype/payment_request/payment_request.py",
+              "erpnext/telephony/doctype/call_log/call_log.py",
+              "erpnext/edi/doctype/code_list/code_list.py",
+              "erpnext/regional/united_arab_emirates/utils.py",
+          ]
+          for p in connector_paths:
+              if not Path(p).exists():
+                  raise SystemExit(f"Missing connector module: {p}")
+          print("All core hooks and connector modules verified.")
+          PY
+
+      - name: Check PostgreSQL Compatibility Helper
+        run: |
+          if [ -f .github/helper/postgres_compat.py ]; then
+            python -m py_compile .github/helper/postgres_compat.py
+          fi
+
+  backend-smoke-mariadb:
+    name: Backend & Connector Smoke Tests (MariaDB)
+    needs: [backend-static-and-connectors]
+    if: ${{ inputs.run_backend_smoke != false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BENCH_PATH: /home/runner/pilot/benches/frappe-bench
+      CI_DB_DATADIR: /home/runner/mariadb-data
+      NODE_ENV: production
+      UV_LINK_MODE: copy
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Add test_site to /etc/hosts
+        run: echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts
+
+      - name: Install MariaDB & Redis
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mariadb-server mariadb-client redis-server
+          sudo systemctl stop mariadb || true
+
+      - name: Cache Python & Node dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/uv
+            ~/.cache/pip
+            ~/.npm
+            ~/.cache/yarn
+          key: ${{ runner.os }}-deploy-smoke-${{ hashFiles('**/pyproject.toml', '**/yarn.lock') }}
+          restore-keys: ${{ runner.os }}-deploy-smoke-
+
+      - name: Start MariaDB
+        run: bash "${GITHUB_WORKSPACE}/.github/helper/start-db.sh"
+        env:
+          DB: mariadb
+
+      - name: Bootstrap Frappe + Payments + ERPNext Bench
+        run: bash "${GITHUB_WORKSPACE}/.github/helper/setup-pilot.sh"
+        env:
+          DB: mariadb
+          TYPE: server
+          FRAPPE_USER: frappe
+          FRAPPE_BRANCH: ${{ inputs.frappe_branch || 'develop' }}
+          CI_GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Run Bootstrap & Connector Smoke Suite
+        run: |
+          cd "$BENCH_PATH"
+          "$HOME/pilot/bin/pilot" -b frappe-bench frappe --site test_site run-tests --lightmode \
+            --module erpnext.tests.bootstrap_test_data
+          "$HOME/pilot/bin/pilot" -b frappe-bench frappe --site test_site run-tests --lightmode \
+            --module erpnext.erpnext_integrations.doctype.plaid_settings.test_plaid_settings
+
+  package-container:
+    name: Build & Push Production Container
+    needs: [frontend-test-and-build, backend-static-and-connectors, backend-smoke-mariadb]
+    if: ${{ always() && needs.frontend-test-and-build.result == 'success' && needs.backend-static-and-connectors.result == 'success' && (needs.backend-smoke-mariadb.result == 'success' || needs.backend-smoke-mariadb.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.image.outputs.tag }}
+    steps:
+      - name: Checkout ERPNext
+        uses: actions/checkout@v6
+
+      - name: Compute Image Tag
+        id: image
+        run: |
+          SHORT_SHA="${GITHUB_SHA::12}"
+          echo "tag=ghcr.io/${GITHUB_REPOSITORY,,}:sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare Apps Manifest
+        run: |
+          cat <<EOF > apps.json
+          [
+            {
+              "url": "https://github.com/${GITHUB_REPOSITORY}.git",
+              "branch": "${GITHUB_REF_NAME}"
+            },
+            {
+              "url": "https://github.com/frappe/payments.git",
+              "branch": "${{ inputs.frappe_branch || 'develop' }}"
+            }
+          ]
+          EOF
+          echo "APPS_JSON_BASE64=$(base64 -w 0 apps.json)" >> "$GITHUB_ENV"
+
+      - name: Checkout frappe_docker
+        uses: actions/checkout@v6
+        with:
+          repository: frappe/frappe_docker
+          ref: main
+          path: frappe_docker
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: ${{ inputs.skip_docker_push != true }}
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push ERPNext Container
+        uses: docker/build-push-action@v6
+        with:
+          context: frappe_docker
+          file: frappe_docker/images/custom/Containerfile
+          push: ${{ inputs.skip_docker_push != true }}
+          tags: |
+            ${{ steps.image.outputs.tag }}
+            ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+          build-args: |
+            FRAPPE_PATH=https://github.com/frappe/frappe
+            FRAPPE_BRANCH=${{ inputs.frappe_branch || 'develop' }}
+            APPS_JSON_BASE64=${{ env.APPS_JSON_BASE64 }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to Target Environment
+    needs: [package-container]
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment || (github.event_name == 'release' && 'production' || 'staging') }}
+      url: ${{ vars.DEPLOY_APP_URL || '' }}
+    steps:
+      - name: Deploy via SSH + Docker Compose (if configured)
+        if: ${{ secrets.DEPLOY_SSH_HOST != '' && secrets.DEPLOY_SSH_KEY != '' }}
+        env:
+          IMAGE_TAG: ${{ needs.package-container.outputs.image_tag }}
+          SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER || 'deploy' }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/erpnext' }}
+          SITE_NAME: ${{ vars.ERPNEXT_SITE_NAME || 'erp.local' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_deploy "${SSH_USER}@${SSH_HOST}" bash -s <<EOF
+            set -euo pipefail
+            cd "${DEPLOY_PATH}"
+            export ERPNEXT_IMAGE="${IMAGE_TAG}"
+            docker compose pull
+            docker compose up -d --remove-orphans
+            docker compose exec -T backend bench --site "${SITE_NAME}" migrate
+            docker compose exec -T backend bench --site "${SITE_NAME}" clear-cache
+          EOF
+
+      - name: Trigger Deploy Webhook (Render / Frappe Cloud / Coolify)
+        if: ${{ secrets.DEPLOY_WEBHOOK_URL != '' }}
+        run: |
+          AUTH_HEADER=()
+          if [ -n "${{ secrets.DEPLOY_WEBHOOK_TOKEN }}" ]; then
+            AUTH_HEADER=(-H "Authorization: Bearer ${{ secrets.DEPLOY_WEBHOOK_TOKEN }}")
+          fi
+          curl -fSL -X POST "${AUTH_HEADER[@]}" \
+            -H "Content-Type: application/json" \
+            -d "{\"image\":\"${{ needs.package-container.outputs.image_tag }}\",\"sha\":\"${GITHUB_SHA}\",\"ref\":\"${GITHUB_REF_NAME}\"}" \
+            "${{ secrets.DEPLOY_WEBHOOK_URL }}"
+
+      - name: Report Configuration Checklist (when no deploy target secret is set)
+        if: ${{ secrets.DEPLOY_SSH_HOST == '' && secrets.DEPLOY_WEBHOOK_URL == '' }}
+        run: |
+          echo "::notice::Container published as ${{ needs.package-container.outputs.image_tag }}."
+          echo "Configure either (DEPLOY_SSH_HOST + DEPLOY_SSH_KEY) or DEPLOY_WEBHOOK_URL in GitHub Environment secrets to automate live rollout."
+
+      - name: Post-Deploy Health & Frontend/Backend Verification
+        if: ${{ vars.DEPLOY_APP_URL != '' }}
+        env:
+          APP_URL: ${{ vars.DEPLOY_APP_URL }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS "${APP_URL}/api/method/ping" | grep -q "pong"; then
+              echo "Backend /api/method/ping healthy."
+              break
+            fi
+            echo "Waiting for backend (attempt $attempt)..."
+            sleep 10
+            [ "$attempt" -eq 5 ] && { echo "::error::Backend ping failed"; exit 1; }
+          done
+          curl -fsS -o /dev/null -w "Frontend /banking HTTP %{http_code}\n" "${APP_URL}/banking"

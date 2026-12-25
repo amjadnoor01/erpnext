@@ -2,6 +2,14 @@ name: Pre-build assets
 on:
   push:
     branches: [develop, version-15, version-16]
+  pull_request:
+    paths:
+      - 'banking/**'
+      - 'islands/**'
+      - 'erpnext/public/**'
+      - 'erpnext/tests/js/**'
+      - 'package.json'
+  workflow_dispatch:
 
 concurrency:
   group: assets-${{ github.ref }}
@@ -11,9 +19,42 @@ permissions:
   contents: read
 
 jobs:
+  frontend-assets:
+    name: Build & verify frontend assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: yarn
+          cache-dependency-path: banking/yarn.lock
+
+      - name: Run ERPNext JS unit tests
+        run: yarn test:js
+
+      - name: Install & build Banking SPA (React + Vite)
+        working-directory: banking
+        run: |
+          yarn install --frozen-lockfile
+          yarn lint
+          npx tsc --noEmit
+          yarn build
+
+      - name: Upload built frontend assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: erpnext-frontend-assets-${{ github.sha }}
+          path: |
+            erpnext/public/banking
+            erpnext/www/banking.html
+          retention-days: 14
+
   assets:
-    name: Pre-build assets
-    if: github.repository == 'frappe/erpnext'
+    name: Pre-build assets (upstream Pilot)
+    if: github.repository == 'frappe/erpnext' && github.event_name == 'push'
     uses: frappe/pilot/.github/workflows/app-assets.yml@develop
     permissions:
       contents: write
@@ -21,7 +62,7 @@ jobs:
   marketplace:
     name: Open the marketplace release PR
     needs: assets
-    if: github.ref_name == 'develop' || startsWith(github.event.head_commit.message, 'chore(release):')
+    if: github.repository == 'frappe/erpnext' && (github.ref_name == 'develop' || startsWith(github.event.head_commit.message, 'chore(release):'))
     uses: frappe/marketplace/.github/workflows/publish-release.yml@main
     with:
       app: erpnext
