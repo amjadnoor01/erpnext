@@ -38,6 +38,10 @@ fi
 
 # --- MariaDB ---
 export PATH="/usr/sbin:/sbin:$PATH"
+# Ubuntu 24.04 ships an AppArmor profile for /usr/sbin/mariadbd that blocks custom datadirs under /home/runner.
+if [ -f /etc/apparmor.d/usr.sbin.mariadbd ] && command -v apparmor_parser >/dev/null 2>&1; then
+    sudo -n apparmor_parser -R /etc/apparmor.d/usr.sbin.mariadbd 2>/dev/null || true
+fi
 DATADIR="${CI_DB_DATADIR:-$HOME/frappe-bench/mariadb-data}"
 SOCK="$DATADIR/mysqld.sock"
 fresh=0
