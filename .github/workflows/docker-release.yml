@@ -84,13 +84,19 @@ jobs:
 
   upstream-dispatch:
     name: Dispatch upstream frappe_docker (if CI_PAT configured)
-    if: github.event_name == 'release' && secrets.CI_PAT != ''
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
       - name: Trigger frappe_docker core-build-stable
+        env:
+          CI_PAT: ${{ secrets.CI_PAT }}
         run: |
+          if [ -z "$CI_PAT" ]; then
+            echo "CI_PAT not configured; skipping upstream frappe_docker dispatch."
+            exit 0
+          fi
           curl -fSL -X POST \
             -H "Accept: application/vnd.github.v3+json" \
-            -H "Authorization: Bearer ${{ secrets.CI_PAT }}" \
+            -H "Authorization: Bearer ${CI_PAT}" \
             https://api.github.com/repos/frappe/frappe_docker/actions/workflows/core-build-stable.yml/dispatches \
             -d '{"ref":"main"}'
