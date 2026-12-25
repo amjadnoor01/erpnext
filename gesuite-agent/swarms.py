@@ -283,6 +283,12 @@ class SellingCRMSwarm:
 			role_firewall_tag="SELLING_EXECUTIVE_ONLY",
 			payload={
 				"project_code": rev1["project_code"],
+				"quotation_id": rev1["quotation_id"],
+				"offer_ref": rev1["offer_ref"],
+				"purchase_order_ref": rev1["purchase_order_ref"],
+				"grand_total_omr_incl_vat": rev1["grand_total_omr_incl_vat"],
+				"net_lump_sum_omr_excl_vat": rev1["net_lump_sum_omr_excl_vat"],
+				"vat_omr": rev1["vat_omr"],
 				"client_reference": rev1["client_reference"],
 				"price_list": rev1["price_list"],
 				"routing_mode": rev1["routing_mode"],
