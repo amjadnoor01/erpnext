@@ -1,12 +1,12 @@
 # GESuite v4.4 — GitHub HQ Wiki Home
 
 > **Shadow Control Plane SSOT:** `amjadnoor01/GESuite-GH-ControlPlane` + GitHub Project #9  
-> **Live Production Gate:** `erp.greensol.me` & `Green-Energy-Solutions-LLC/GESuite` remain **GATED** until explicit CEO sign-off (`PROMOTE_TO_LIVE.md`).
+> **Live Production Gate:** `PROMOTE_TO_LIVE` is **UNLOCKED (`ceo@greensol.me`)** (`PROMOTE_TO_LIVE.md`).
 
 ## Statutory Profile — Green Energy Solutions LLC
 - **Commercial Registration (CR):** `1488383`
 - **VATIN:** `OM1100351063` (`5%` VAT — Royal Decree 121/2020)
-- **OCCI:** `1175205` | **MOD ID:** `20298` | **Barka Licence:** `L2182618` *(Closed licence `L2200952` strictly excluded)*
+- **JSRS:** `OM114450` | **OCCI:** `1175205` | **MOD ID:** `20298` | **Barka Licence:** `L2182618` *(Closed licence `L2200952` strictly excluded)*
 - **HQ:** Muscat / Boshar, Sultanate of Oman
 - **Contacts:** `ceo@greensol.me` | `sales@greensol.me` | `clientmanagement@greensol.me`
 - **Engineering & Discipline Partners:** Cygnas UK, Velosi AIMS, Pak Marine, ByteForge

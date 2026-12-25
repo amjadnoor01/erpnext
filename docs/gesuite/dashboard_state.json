@@ -339,7 +339,7 @@
       "target": "Green-Energy-Solutions-LLC/GESuite",
       "kind": "github_org_repo_gated",
       "blocking": false,
-      "detail": "Live org repo remains gated pending <=365d org-approved PAT, QA clearance (T-03/T-06), and CEO sign-off"
+      "detail": "PROMOTE_TO_LIVE unlocked by ceo@greensol.me (promote_to_live_gated: false); live org repo access requires <=365d org-approved PAT / SSH secrets in Org settings"
     },
     {
       "target": "notebooks/188ccc09-3543-45e4-bdb2-57fea1b05737",
