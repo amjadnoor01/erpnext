@@ -60,6 +60,18 @@ def render_dashboard_html(state: dict[str, Any], pr_checks: list[dict[str, str]]
 	rev1 = state["commercial_governance"]["rev1"]
 	fb = state["financial_books"]
 	sp = state["statutory_profile"]
+	ssot = state.get("ssot", {})
+	promote_gated = bool(ssot.get("promote_to_live_gated", True))
+	promote_badge_text = (
+		"PROMOTE_TO_LIVE: GATED"
+		if promote_gated
+		else f"PROMOTE_TO_LIVE: UNLOCKED ({ssot.get('ceo_signoff_by', 'CEO')})"
+	)
+	promote_badge_style = (
+		"background:rgba(239,68,68,0.14);color:var(--ges-error);border:1px solid var(--ges-error);"
+		if promote_gated
+		else "background:rgba(16,185,129,0.14);color:var(--ges-ok);border:1px solid var(--ges-ok);"
+	)
 	portfolio = state.get("portfolio_1_to_17", [])
 	stage_counts: dict[str, int] = {}
 	for p in portfolio:
@@ -177,8 +189,8 @@ def render_dashboard_html(state: dict[str, Any], pr_checks: list[dict[str, str]]
             <h1 class="text-lg sm:text-xl font-bold tracking-tight">GESuite v4.4 Command Cockpit</h1>
             <span class="ges-code">ERP_EXEC_MODE=shadow</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold"
-                  style="background:rgba(239,68,68,0.14);color:var(--ges-error);border:1px solid var(--ges-error);">
-              PROMOTE_TO_LIVE: GATED
+                  style="{promote_badge_style}">
+              {promote_badge_text}
             </span>
           </div>
           <p class="text-xs ges-muted mt-1.5 leading-relaxed">

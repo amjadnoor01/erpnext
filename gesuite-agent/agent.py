@@ -22,7 +22,7 @@ GESUITE_SYSTEM_IDENTITY = (
 	"(CC-CORE-ENG) with R31 NDA & source-blinding; sourcing.lead@greensol.me Buying-only isolation; "
 	"OAB 3119-739733-500 reconciled at OMR 77,336.950 (0.000 variance); closed licence L2200952 excluded; "
 	"staged_only external emails (auto_send_allowed=false); $0.00 zero-container GCP guardrails; "
-	"and PROMOTE_TO_LIVE gated until T-03 (MTC), T-06 (Weld NDT), and CEO sign-off clear."
+	"and PROMOTE_TO_LIVE governed dynamically by dashboard_state.json (CEO sign-off recorded; T-03 MTC & T-06 Weld NDT enforced post-procurement)."
 )
 
 

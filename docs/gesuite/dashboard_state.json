@@ -164,6 +164,94 @@
       }
     ]
   },
+  "subcontracting_strategy": {
+    "mode": "GES_SUPPLIED_FREE_ISSUE_RODS_AND_PLATES",
+    "is_subcontracted": true,
+    "rfq_scope": "Manufacturing / conversion works only (cutting, CNC threading, welding, oiling, crating) on Green Energy Solutions supplied raw steel rods & plates",
+    "raw_material_store": "OMN-RM-STORE",
+    "firewall_rule": "R31_BLINDED",
+    "cells": [
+      {
+        "subcontract_bom": "SBOM-9T-W1-M48",
+        "service_item": "SVC-FAB-AB-M48",
+        "finished_good": "AB-M48-2006-G56",
+        "qty_sets": 64,
+        "mass_kg": 4295.58,
+        "ges_supplied_rm": ["GES-RM-ROD-M48", "GES-RM-PLATE-TMPL"],
+        "subcontractor_unit": "MFG-UNIT-OMN-BRK-01",
+        "supplier_warehouse": "OMN-BARKA-HUB",
+        "rfq_ref": "PUR-RFQ-2026-SUB-01",
+        "sco_ref": "SC-ORD-2026-0001",
+        "stock_transfer_type": "Send to Subcontractor",
+        "qa_gate": "T-03"
+      },
+      {
+        "subcontract_bom": "SBOM-9T-W2-M56",
+        "service_item": "SVC-FAB-AB-M56",
+        "finished_good": "AB-M56-2349-G56",
+        "qty_sets": 64,
+        "mass_kg": 4112.4,
+        "ges_supplied_rm": ["GES-RM-ROD-M56", "GES-RM-PLATE-BASE"],
+        "subcontractor_unit": "MFG-UNIT-UAE-MMW-01",
+        "supplier_warehouse": "UAE-MMW-WIP",
+        "rfq_ref": "PUR-RFQ-2026-SUB-02",
+        "sco_ref": "SC-ORD-2026-0002",
+        "stock_transfer_type": "Send to Subcontractor",
+        "qa_gate": "T-06"
+      },
+      {
+        "subcontract_bom": "SBOM-9T-W2-M64",
+        "service_item": "SVC-FAB-AB-M64",
+        "finished_good": "AB-M64-2677-G56",
+        "qty_sets": 80,
+        "mass_kg": 5552.66,
+        "ges_supplied_rm": ["GES-RM-ROD-M64", "GES-RM-PLATE-BASE"],
+        "subcontractor_unit": "MFG-UNIT-UAE-MMW-01",
+        "supplier_warehouse": "UAE-MMW-WIP",
+        "rfq_ref": "PUR-RFQ-2026-SUB-03",
+        "sco_ref": "SC-ORD-2026-0003",
+        "stock_transfer_type": "Send to Subcontractor",
+        "qa_gate": "T-06"
+      }
+    ]
+  },
+  "proj_9towers_wbs": [
+    {"wbs": "1.1", "task_id": "TASK-9T-1.1", "phase": "Commercial & KYC", "doctype": "Quotation", "pct": 100, "status": "COMPLETED"},
+    {"wbs": "1.2", "task_id": "TASK-9T-1.2", "phase": "Commercial & KYC", "doctype": "Customer", "pct": 40, "status": "OPEN"},
+    {"wbs": "1.3", "task_id": "TASK-9T-1.3", "phase": "Commercial & KYC", "doctype": "BOM", "pct": 100, "status": "COMPLETED"},
+    {"wbs": "2.1", "task_id": "TASK-9T-2.1", "phase": "GES Free-Issue RM", "doctype": "Material Request", "pct": 70, "status": "WORKING"},
+    {"wbs": "2.2", "task_id": "TASK-9T-2.2", "phase": "GES Free-Issue RM", "doctype": "Quality Inspection", "pct": 30, "status": "PENDING_PROCUREMENT"},
+    {"wbs": "3.1", "task_id": "TASK-9T-3.1", "phase": "Subcontracting", "doctype": "Request for Quotation", "pct": 85, "status": "WORKING"},
+    {"wbs": "3.2", "task_id": "TASK-9T-3.2", "phase": "Subcontracting", "doctype": "Subcontracting Order", "pct": 55, "status": "WORKING"},
+    {"wbs": "3.3", "task_id": "TASK-9T-3.3", "phase": "Subcontracting", "doctype": "Subcontracting Order", "pct": 65, "status": "WORKING"},
+    {"wbs": "4.1", "task_id": "TASK-9T-4.1", "phase": "Fabrication & QA", "doctype": "Work Order", "pct": 62, "status": "WORKING"},
+    {"wbs": "4.2", "task_id": "TASK-9T-4.2", "phase": "Fabrication & QA", "doctype": "Work Order", "pct": 38, "status": "WORKING"},
+    {"wbs": "4.3", "task_id": "TASK-9T-4.3", "phase": "Fabrication & QA", "doctype": "Quality Inspection", "pct": 20, "status": "PENDING_PROCUREMENT"},
+    {"wbs": "5.1", "task_id": "TASK-9T-5.1", "phase": "Logistics & Billing", "doctype": "Subcontracting Receipt", "pct": 0, "status": "PENDING"},
+    {"wbs": "5.2", "task_id": "TASK-9T-5.2", "phase": "Logistics & Billing", "doctype": "Delivery Note", "pct": 0, "status": "PENDING"},
+    {"wbs": "5.3", "task_id": "TASK-9T-5.3", "phase": "Logistics & Billing", "doctype": "Sales Invoice", "pct": 0, "status": "PENDING"}
+  ],
+  "deduplicated_projects": [
+    {"id": "PROJ-9TOWERS", "cost_center": "CC-CORE-ENG", "stage": "CONFIRMED_ORDER", "pct": 48},
+    {"id": "PROJ-OOMCO-01", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 20},
+    {"id": "PROJ-0008", "cost_center": "CC-CORE-ENG", "stage": "AWAITING_QUOTE", "pct": 35},
+    {"id": "SD-01-TUNA", "cost_center": "CC-INSULATED-TUNA", "stage": "INSULATED_GATE", "pct": 30},
+    {"id": "PROJ-VELOSI-01", "cost_center": "CC-CORE-ENG", "stage": "RFQ_WORKFLOW", "pct": 15},
+    {"id": "PROJ-CYGNAS-01", "cost_center": "CC-CORE-ENG", "stage": "RFQ_WORKFLOW", "pct": 10},
+    {"id": "PROJ-RIA-01", "cost_center": "CC-CORE-ENG", "stage": "RFQ_WORKFLOW", "pct": 10},
+    {"id": "PROJ-MOD-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 5},
+    {"id": "PROJ-OXY-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 5},
+    {"id": "PROJ-CRUISE-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 5},
+    {"id": "PROJ-RAWABI-01", "cost_center": "CC-CORE-ENG", "stage": "REQ_OPEN", "pct": 5}
+  ],
+  "archived_duplicate_projects": [
+    {"duplicate_id": "PROJ-AQT-001", "merged_into": "PROJ-9TOWERS", "reason": "REV0 frozen baseline superseded by REV1 SAL-QTN-2026-00037"},
+    {"duplicate_id": "PROJ-0031", "merged_into": "PROJ-9TOWERS", "reason": "Duplicate confirmed EPC order stub"},
+    {"duplicate_id": "PROJ-0032", "merged_into": "PROJ-9TOWERS", "reason": "Duplicate quotation stub"},
+    {"duplicate_id": "PROJ-0033", "merged_into": "PROJ-9TOWERS", "reason": "Duplicate quotation stub"},
+    {"duplicate_id": "PROJ-0034", "merged_into": "PROJ-9TOWERS", "reason": "Duplicate quotation stub"},
+    {"duplicate_id": "PROJ-0002", "merged_into": "PROJ-9TOWERS", "reason": "Legacy duplicate quotation stub"}
+  ],
   "portfolio_1_to_17": [
     {"idx": 1, "id": "PROJ-0031", "cost_center": "CC-CORE-ENG", "stage": "CONFIRMED_ORDER", "pct": 15},
     {"idx": 2, "id": "PROJ-0032", "cost_center": "CC-CORE-ENG", "stage": "QUOTE_READY", "pct": 20},
