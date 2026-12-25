@@ -1,0 +1,204 @@
+name: GESuite v4.4 HQ Guardrails & Cross-Repo Verification
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'docs/gesuite/**'
+      - 'docs/wiki/**'
+      - '.github/workflows/gesuite-hq-guardrails.yml'
+  pull_request:
+    paths:
+      - 'docs/gesuite/**'
+      - 'docs/wiki/**'
+      - '.github/workflows/gesuite-hq-guardrails.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gesuite-hq-guardrails-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-state-and-firewall:
+    name: Validate dashboard_state.json, R31 Firewall & QA Holds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Validate GESuite v4.4 Invariants, Source-Blinding & QA Holds
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          state = json.loads(Path("docs/gesuite/dashboard_state.json").read_text())
+
+          # 1. Statutory & closed licence guardrail
+          sp = state["statutory_profile"]
+          assert sp["cr_number"] == "1488383"
+          assert sp["vatin"] == "OM1100351063"
+          assert sp["barka_licence"] == "L2182618"
+          assert "L2200952" in sp["excluded_closed_licences"], "Closed licence L2200952 must be excluded"
+
+          # 2. OAB reconciled books & zero-spend guardrails
+          fb = state["financial_books"]
+          assert fb["account_number"] == "3119-739733-500"
+          assert abs(fb["reconciled_net_omr"] - 77336.950) < 1e-6
+          assert abs(fb["reconciliation_variance_omr"]) < 1e-6
+
+          cg = state["cost_guardrails"]
+          assert cg["out_of_pocket_usd"] == 0.0
+          assert cg["idle_cloud_run_instances"] == 0
+          assert cg["idle_cloud_sql_instances"] == 0
+
+          # 3. REV0 frozen & REV1 routed-PO deviation
+          rev0 = state["commercial_governance"]["rev0"]
+          assert rev0["status"] == "FROZEN"
+          assert rev0["quotation_id"] == "GES-QTN-2026-AQT-001"
+          assert abs(rev0["grand_total_omr_incl_vat"] - 7900.000) < 1e-6
+
+          rev1 = state["commercial_governance"]["rev1"]
+          assert rev1["price_list"] == "GS-SELLING-OMR-EPC-VOL"
+          assert rev1["cost_center"] == "CC-CORE-ENG"
+          assert rev1["source_blinding_rule"] == "R31"
+          assert rev1["default_nda_required"] is True
+
+          # 4. Firewall R31, email staging, sourcing.lead blinding
+          fw = state["firewall_rules"]
+          assert fw["gate_m1"] == "ENFORCED"
+          assert fw["mc_tsc_r32"] == "ENFORCED"
+          assert fw["r31_source_blinding"] is True
+          assert fw["external_email_policy"]["auto_send_allowed"] is False
+          assert fw["external_email_policy"]["staged_only"] is True
+
+          sl = fw["sourcing_lead_restrictions"]
+          assert sl["user"] == "sourcing.lead@greensol.me"
+          assert sl["can_access_selling"] is False
+          assert sl["can_view_client_names"] is False
+          assert sl["can_view_selling_prices"] is False
+
+          # 5. PROJ-9TOWERS QA holds check
+          holds = {h["id"]: h for h in state["qa_holds"]}
+          assert "T-03" in holds and "T-06" in holds, "Both T-03 (MTC) and T-06 (Weld NDT) must be tracked"
+          open_holds = [hid for hid, h in holds.items() if h["status"] != "CLEARED"]
+          if open_holds:
+              assert state["ssot"]["promote_to_live_gated"] is True, "Cannot ungate PROMOTE_TO_LIVE while QA holds are open"
+              print(f"QA HOLDS ACTIVE (PROMOTE_TO_LIVE gated): {', '.join(open_holds)}")
+
+          # 6. Wiki mirror completeness
+          required_wiki = [
+              "docs/wiki/Home.md",
+              "docs/wiki/REV0-vs-REV1-Governance.md",
+              "docs/wiki/ERPNext-11-Modules-Map.md",
+              "docs/wiki/OAB-Books-and-Firewall-Rules.md",
+              "docs/wiki/Runbook-Promote-to-Live.md",
+          ]
+          for w in required_wiki:
+              assert Path(w).exists(), f"Missing versioned wiki page: {w}"
+
+          print("GESuite v4.4 dashboard_state.json, firewall R31, OAB books, and QA holds verified.")
+          PY
+
+      - name: Secret & Token Leak Guard (docs/ and .github/)
+        run: |
+          if grep -rnE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)' docs/ .github/; then
+            echo "::error::Potential secret/token detected in version-controlled files!"
+            exit 1
+          fi
+          echo "Zero secrets/tokens detected."
+
+  verify-gatewayx-and-oman-data:
+    name: Verify GatewayX & oman-data Schemas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify oman-data JSON Schemas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for schema in datasets.schema.json latest.schema.json; do
+            echo "Checking amjadnoor01/oman-data/schemas/${schema}..."
+            gh api "repos/amjadnoor01/oman-data/contents/schemas/${schema}" --jq .content | base64 -d | python3 -m json.tool > /dev/null
+          done
+          echo "oman-data schemas validated."
+
+      - name: Verify GatewayX Health Contract
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GATEWAYX_HEALTH_URL: ${{ vars.GATEWAYX_HEALTH_URL || '' }}
+        run: |
+          RENDER_CFG=$(gh api "repos/amjadnoor01/GatewayX/contents/render.yaml" --jq .content | base64 -d)
+          echo "$RENDER_CFG" | grep -q "/api/health" || { echo "::error::GatewayX render.yaml missing /api/health"; exit 1; }
+          echo "GatewayX render.yaml /api/health contract verified."
+          if [ -n "$GATEWAYX_HEALTH_URL" ]; then
+            curl -fsS --retry 3 --retry-delay 5 "$GATEWAYX_HEALTH_URL"
+            echo "Live GatewayX /api/health responded OK."
+          fi
+
+  publish-hq-snapshot:
+    name: Publish Read-Only HQ Status Snapshot
+    needs: [validate-state-and-firewall, verify-gatewayx-and-oman-data]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate Read-Only HQ Status Snapshot & Mermaid Diagram
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          s = json.loads(Path("docs/gesuite/dashboard_state.json").read_text())
+          holds = s["qa_holds"]
+          t03 = next(h["status"] for h in holds if h["id"] == "T-03")
+          t06 = next(h["status"] for h in holds if h["id"] == "T-06")
+          gated = "GATED (CEO Sign-Off Required)" if s["ssot"]["promote_to_live_gated"] else "OPEN"
+
+          md = f"""# GESuite v4.4 — Read-Only HQ Status Snapshot
+
+          - **Entity:** {s['statutory_profile']['legal_name']} (`CR {s['statutory_profile']['cr_number']}`, `VATIN {s['statutory_profile']['vatin']}`)
+          - **OAB Books (`{s['financial_books']['account_number']}`):** `OMR {s['financial_books']['reconciled_net_omr']:,.3f}` net (`{s['financial_books']['reconciliation_variance_omr']:.3f}` variance)
+          - **REV0 (`{s['commercial_governance']['rev0']['quotation_id']}`):** `{s['commercial_governance']['rev0']['status']}` at `OMR {s['commercial_governance']['rev0']['grand_total_omr_incl_vat']:,.3f}` incl. 5% VAT
+          - **REV1 (`{s['commercial_governance']['rev1']['project_code']}`):** `{s['commercial_governance']['rev1']['status']}` (`{s['commercial_governance']['rev1']['price_list']}`, `{s['commercial_governance']['rev1']['cost_center']}`, `R31` enforced)
+          - **QA Holds:** `T-03` MTC = **{t03}** | `T-06` Weld NDT = **{t06}**
+          - **Cloud Spend Guardrail:** `${s['cost_guardrails']['out_of_pocket_usd']:.2f}` out-of-pocket (`{s['cost_guardrails']['idle_cloud_run_instances']}` idle Cloud Run / `{s['cost_guardrails']['idle_cloud_sql_instances']}` idle Cloud SQL)
+          - **PROMOTE_TO_LIVE Gate:** **{gated}**
+
+          ```mermaid
+          flowchart LR
+            M1["M1 Shadow SSOT\\nOK"] --> M2["M2 REV0/REV1 Lock\\nOK"]
+            M2 --> M3["M3 QA Holds\\nT-03: {t03} | T-06: {t06}"]
+            M3 --> M4["M4 OAB Books\\nOMR 77,336.950 (0.000 var)"]
+            M4 --> M5["M5 PROMOTE_TO_LIVE\\n{gated}"]
+          ```
+          """
+          Path("hq-status-snapshot.md").write_text("\n".join(line.lstrip() for line in md.splitlines()) + "\n")
+          PY
+          cat hq-status-snapshot.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Read-Only HQ Snapshot Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gesuite-hq-status-snapshot-${{ github.sha }}
+          path: hq-status-snapshot.md
+          retention-days: 14
+
+      - name: Dispatch Read-Only Snapshot to Control Plane (if token configured)
+        if: ${{ secrets.CONTROL_PLANE_DISPATCH_TOKEN != '' }}
+        env:
+          DISPATCH_TOKEN: ${{ secrets.CONTROL_PLANE_DISPATCH_TOKEN }}
+        run: |
+          curl -fSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+            "https://api.github.com/repos/amjadnoor01/GESuite-GH-ControlPlane/dispatches" \
+            -d "{\"event_type\":\"gesuite-hq-snapshot\",\"client_payload\":{\"source_repo\":\"${GITHUB_REPOSITORY}\",\"sha\":\"${GITHUB_SHA}\",\"ref\":\"${GITHUB_REF_NAME}\"}}"

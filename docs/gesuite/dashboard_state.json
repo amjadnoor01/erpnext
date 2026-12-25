@@ -1,0 +1,124 @@
+{
+  "schema_version": "4.4.0",
+  "ssot": {
+    "control_plane_repo": "amjadnoor01/GESuite-GH-ControlPlane",
+    "github_project_number": 9,
+    "live_domain": "erp.greensol.me",
+    "org_repo": "Green-Energy-Solutions-LLC/GESuite",
+    "promote_to_live_gated": true,
+    "ceo_signoff_required": true
+  },
+  "statutory_profile": {
+    "legal_name": "Green Energy Solutions LLC",
+    "cr_number": "1488383",
+    "vatin": "OM1100351063",
+    "occi_number": "1175205",
+    "mod_id": "20298",
+    "barka_licence": "L2182618",
+    "excluded_closed_licences": ["L2200952"],
+    "hq_location": "Muscat / Boshar, Sultanate of Oman",
+    "vat_rate_percent": 5.0,
+    "vat_legal_basis": "Royal Decree 121/2020",
+    "cit_policy": "SME vs. standard CIT boundary tracked per Oman Tax Authority thresholds",
+    "contacts": {
+      "ceo": "ceo@greensol.me",
+      "sales": "sales@greensol.me",
+      "client_management": "clientmanagement@greensol.me",
+      "sourcing_lead": "sourcing.lead@greensol.me"
+    }
+  },
+  "financial_books": {
+    "bank": "Oman Arab Bank (OAB)",
+    "account_number": "3119-739733-500",
+    "iban": "OM580020003119739733500",
+    "isolated_books": true,
+    "currency": "OMR",
+    "reconciled_net_omr": 77336.95,
+    "reconciliation_variance_omr": 0.0,
+    "books_reconciled_up_to": "2026-12-25"
+  },
+  "cost_guardrails": {
+    "zero_container_idle_policy": true,
+    "out_of_pocket_usd": 0.0,
+    "gcp_region": "us-central1",
+    "gcp_tier": "Always Free",
+    "credit_buffer_usd": 10.24,
+    "idle_cloud_run_instances": 0,
+    "idle_cloud_sql_instances": 0
+  },
+  "commercial_governance": {
+    "rev0": {
+      "status": "FROZEN",
+      "customer_code": "CUST-AQT-001",
+      "customer_name": "AQT",
+      "quotation_id": "GES-QTN-2026-AQT-001",
+      "scope": "3 towers / 80 sets",
+      "grand_total_omr_incl_vat": 7900.0,
+      "vat_included": true,
+      "vat_rate_percent": 5.0
+    },
+    "rev1": {
+      "status": "DEVIATION_ACTIVE",
+      "project_code": "PROJ-9TOWERS",
+      "client_reference": "China Energy (9 towers: 3+6)",
+      "routing_mode": "routed-PO deviation",
+      "price_list": "GS-SELLING-OMR-EPC-VOL",
+      "cost_center": "CC-CORE-ENG",
+      "default_nda_required": true,
+      "source_blinding_rule": "R31"
+    }
+  },
+  "firewall_rules": {
+    "gate_m1": "ENFORCED",
+    "mc_tsc_r32": "ENFORCED",
+    "r31_source_blinding": true,
+    "external_email_policy": {
+      "auto_send_allowed": false,
+      "staged_only": true,
+      "draft_reviewers": ["ceo@greensol.me", "clientmanagement@greensol.me"]
+    },
+    "sourcing_lead_restrictions": {
+      "user": "sourcing.lead@greensol.me",
+      "can_access_selling": false,
+      "can_view_client_names": false,
+      "can_view_selling_prices": false
+    }
+  },
+  "qa_holds": [
+    {
+      "id": "T-03",
+      "project": "PROJ-9TOWERS",
+      "description": "Material Test Certificate (MTC) verification",
+      "status": "HOLD",
+      "blocks_promote_to_live": true
+    },
+    {
+      "id": "T-06",
+      "project": "PROJ-9TOWERS",
+      "description": "Weld NDT inspection clearance",
+      "status": "HOLD",
+      "blocks_promote_to_live": true
+    }
+  ],
+  "partners_and_ringfencing": {
+    "engineering_partners": ["Cygnas UK", "Velosi AIMS", "Pak Marine", "ByteForge"],
+    "ring_fenced_domains": [
+      {
+        "label": "cc:insulated-tuna",
+        "scope": "Commodity / maritime ring-fenced cost center"
+      },
+      {
+        "repo": "amjadnoor01/gold-ai-trader",
+        "scope": "Ring-fenced DRL trading research (isolated from ERP books)"
+      }
+    ]
+  },
+  "repositories": {
+    "core_erp": "amjadnoor01/erpnext",
+    "control_plane": "amjadnoor01/GESuite-GH-ControlPlane",
+    "gateway": "amjadnoor01/GatewayX",
+    "regional_data": "amjadnoor01/oman-data",
+    "desktop_ui": "amjadnoor01/desktop",
+    "ring_fenced": ["amjadnoor01/gold-ai-trader", "amjadnoor01/solana-pumpfunx-sniper-bot", "amjadnoor01/SmartAgrifood", "amjadnoor01/awesome-agriculture"]
+  }
+}
