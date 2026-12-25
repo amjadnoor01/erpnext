@@ -293,46 +293,52 @@ jobs:
       name: ${{ inputs.environment || (github.event_name == 'release' && 'production' || 'staging') }}
       url: ${{ vars.DEPLOY_APP_URL || '' }}
     steps:
-      - name: Deploy via SSH + Docker Compose (if configured)
-        if: ${{ secrets.DEPLOY_SSH_HOST != '' && secrets.DEPLOY_SSH_KEY != '' }}
+      - name: Deploy via SSH + Docker Compose or Deploy Webhook
         env:
           IMAGE_TAG: ${{ needs.package-container.outputs.image_tag }}
           SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
-          SSH_USER: ${{ secrets.DEPLOY_SSH_USER || 'deploy' }}
+          SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/erpnext' }}
           SITE_NAME: ${{ vars.ERPNEXT_SITE_NAME || 'erp.local' }}
+          WEBHOOK_URL: ${{ secrets.DEPLOY_WEBHOOK_URL }}
+          WEBHOOK_TOKEN: ${{ secrets.DEPLOY_WEBHOOK_TOKEN }}
         run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/id_deploy "${SSH_USER}@${SSH_HOST}" bash -s <<EOF
-            set -euo pipefail
-            cd "${DEPLOY_PATH}"
-            export ERPNEXT_IMAGE="${IMAGE_TAG}"
-            docker compose pull
-            docker compose up -d --remove-orphans
-            docker compose exec -T backend bench --site "${SITE_NAME}" migrate
-            docker compose exec -T backend bench --site "${SITE_NAME}" clear-cache
+          DEPLOYED=false
+          if [ -n "$SSH_HOST" ] && [ -n "$SSH_KEY" ]; then
+            SSH_USER="${SSH_USER:-deploy}"
+            mkdir -p ~/.ssh
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+            chmod 600 ~/.ssh/id_deploy
+            ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+            ssh -i ~/.ssh/id_deploy "${SSH_USER}@${SSH_HOST}" bash -s <<EOF
+              set -euo pipefail
+              cd "${DEPLOY_PATH}"
+              export ERPNEXT_IMAGE="${IMAGE_TAG}"
+              docker compose pull
+              docker compose up -d --remove-orphans
+              docker compose exec -T backend bench --site "${SITE_NAME}" migrate
+              docker compose exec -T backend bench --site "${SITE_NAME}" clear-cache
           EOF
-
-      - name: Trigger Deploy Webhook (Render / Frappe Cloud / Coolify)
-        if: ${{ secrets.DEPLOY_WEBHOOK_URL != '' }}
-        run: |
-          AUTH_HEADER=()
-          if [ -n "${{ secrets.DEPLOY_WEBHOOK_TOKEN }}" ]; then
-            AUTH_HEADER=(-H "Authorization: Bearer ${{ secrets.DEPLOY_WEBHOOK_TOKEN }}")
+            DEPLOYED=true
           fi
-          curl -fSL -X POST "${AUTH_HEADER[@]}" \
-            -H "Content-Type: application/json" \
-            -d "{\"image\":\"${{ needs.package-container.outputs.image_tag }}\",\"sha\":\"${GITHUB_SHA}\",\"ref\":\"${GITHUB_REF_NAME}\"}" \
-            "${{ secrets.DEPLOY_WEBHOOK_URL }}"
 
-      - name: Report Configuration Checklist (when no deploy target secret is set)
-        if: ${{ secrets.DEPLOY_SSH_HOST == '' && secrets.DEPLOY_WEBHOOK_URL == '' }}
-        run: |
-          echo "::notice::Container published as ${{ needs.package-container.outputs.image_tag }}."
-          echo "Configure either (DEPLOY_SSH_HOST + DEPLOY_SSH_KEY) or DEPLOY_WEBHOOK_URL in GitHub Environment secrets to automate live rollout."
+          if [ -n "$WEBHOOK_URL" ]; then
+            AUTH_HEADER=()
+            if [ -n "$WEBHOOK_TOKEN" ]; then
+              AUTH_HEADER=(-H "Authorization: Bearer ${WEBHOOK_TOKEN}")
+            fi
+            curl -fSL -X POST "${AUTH_HEADER[@]}" \
+              -H "Content-Type: application/json" \
+              -d "{\"image\":\"${IMAGE_TAG}\",\"sha\":\"${GITHUB_SHA}\",\"ref\":\"${GITHUB_REF_NAME}\"}" \
+              "${WEBHOOK_URL}"
+            DEPLOYED=true
+          fi
+
+          if [ "$DEPLOYED" = "false" ]; then
+            echo "::notice::Container published as ${IMAGE_TAG}."
+            echo "Configure either (DEPLOY_SSH_HOST + DEPLOY_SSH_KEY) or DEPLOY_WEBHOOK_URL in GitHub Environment secrets to automate live rollout."
+          fi
 
       - name: Post-Deploy Health & Frontend/Backend Verification
         if: ${{ vars.DEPLOY_APP_URL != '' }}
