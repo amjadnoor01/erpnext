@@ -1,0 +1,35 @@
+{
+  "schema": "gesuite-repo-ai-topology-v1",
+  "revision": "Rev 24.0",
+  "generated_at": "2026-12-27T20:40:00Z",
+  "canonical_hub": {
+    "github_app_id": 6398358,
+    "org_install_id": 197535380,
+    "user_install_id": 197535712,
+    "erpnext_url": "https://erp.greensol.me",
+    "gcp_project": "gesuite-cloud",
+    "gcp_project_number": "445738163686",
+    "legacy_retired_spark": "gesuiteforward (billingEnabled=False)"
+  },
+  "rfq_to_paid_invoice_pipeline": [
+    {"step": 1, "stage": "Email/Intake", "doctype": "Lead / Communication", "gate": "R24 BODY.PEEK[] only", "handler": "erp.greensol.me/client-rfq-intake/new"},
+    {"step": 2, "stage": "RFQ (Client & Supplier)", "doctype": "Opportunity / Request for Quotation", "gate": "ZERO_CLIENT_URGENCY_BRAND_LEAK", "handler": "gesuite-gh-app/src/supplier_rfq_stager.py"},
+    {"step": 3, "stage": "L1-L4 Catalog & R31 Gate", "doctype": "Item Group / Item / BOM", "gate": "R31=0, bearing_housing_serial_required=1", "handler": "gesuite-agent/material_manager.py"},
+    {"step": 4, "stage": "Supplier Quotation & Bid Leveling", "doctype": "Supplier Quotation", "gate": "permlevel=1, allow_fabricated_prices=false", "handler": "gesuite-gh-app/src/dispatch_and_monitor_rfqs.py"},
+    {"step": 5, "stage": "Landed Cost", "doctype": "Landed Cost Voucher (Staging)", "gate": "EXW + DHL + Duty + 5% VAT + 10% p.a. financing (OMR 3dp)", "handler": "gesuite-gh-app/src/landed_cost_engine.py"},
+    {"step": 6, "stage": "Client Quotation", "doctype": "Quotation", "gate": "docstatus=0, 'our Solution', STOP_LINE_GO", "handler": "gesuite-gh-app/erp_workflows/phase21_erpnext_expansion.json"},
+    {"step": 7, "stage": "Sales Order (PO + PDC Gate)", "doctype": "Sales Order", "gate": "TC-* obligation + PO/PDC gate, docstatus=0", "handler": "gesuite-gh-app/erp_workflows/phase21_erpnext_expansion.json"},
+    {"step": 8, "stage": "Purchase Order", "doctype": "Purchase Order", "gate": "Pre-PO R31 waiver & serial check", "handler": "gesuite-gh-app/src/marine_catalog_ingestor.py"},
+    {"step": 9, "stage": "Delivery Note", "doctype": "Delivery Note", "gate": "T-03 MTC & T-06 Weld NDT QA holds", "handler": "gesuite-agent/cli.py"},
+    {"step": 10, "stage": "Sales Invoice", "doctype": "Sales Invoice", "gate": "5.0% Oman VAT (OM1100351063), OMR 3dp", "handler": "erpnext/accounts/doctype/sales_invoice"},
+    {"step": 11, "stage": "Payment Entry / Bank Reconciliation (Paid)", "doctype": "Payment Entry / Bank Reconciliation", "gate": "OAB OMR 77,336.950 (0.000 var), R32 close gated", "handler": "erpnext/accounts/doctype/payment_entry"}
+  ],
+  "connector_entrypoint": "gesuite-gh-app/src/gesuite_connector.py",
+  "cli_wrapper": "gesuite-gh-app/bin/gesuite",
+  "playbook": "gesuite-meta/phase24/GESUITE_AGENT_PLAYBOOK.json",
+  "wiki_mirror": "docs/wiki/GESuite-Connector-Playbook.md",
+  "visual_topology": [
+    "gesuite-meta/phase20/gesuite_erpnext_topology.mmd",
+    "gesuite-meta/phase20/gesuite_erpnext_topology.svg"
+  ]
+}

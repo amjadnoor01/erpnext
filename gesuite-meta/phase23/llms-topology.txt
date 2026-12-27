@@ -1,0 +1,27 @@
+# GESuite v4.4 / Phase 24 — AI-Readable Repository & Pipeline Topology
+# Entity: Green Energy Solutions LLC (CR 1488383 | VATIN OM1100351063 | Muscat, Oman)
+# Canonical Hub: GitHub App 6398358 (Org 197535380 | User 197535712) -> https://erp.greensol.me
+# GCP Project: gesuite-cloud (445738163686) | Legacy Spark Lock: gesuiteforward (billingEnabled=False)
+# Hard Locks: R31_HITS=0 ("our Solution") | R24 BODY.PEEK[] | No blind backend restart | STOP_LINE=GO for outbound/submit
+
+## Single Entrypoint (Do NOT scan entire repo per turn)
+- Connector: gesuite-gh-app/src/gesuite_connector.py
+- CLI: gesuite-gh-app/bin/gesuite <status|playbook|topology|r31-scan|rfq-monitor|landed-cost|catalog-validate|ci-verify>
+- Playbook: gesuite-meta/phase24/GESUITE_AGENT_PLAYBOOK.json
+- Retired Tasks: gesuite-meta/phase24/RETIRED_TASKS_RECEIPT.json
+- GitWiki Mirror: docs/wiki/GESuite-Connector-Playbook.md
+- Visual Topology: gesuite-meta/phase20/gesuite_erpnext_topology.mmd & .svg
+- Cockpit UI: gesuite-meta/phase23/cockpit/index.html
+
+## End-to-End RFQ-to-Paid-Invoice Pipeline (11 Stages)
+1. Email/Intake -> Lead / Communication (R24 BODY.PEEK[] only)
+2. RFQ (Client & Supplier) -> Request for Quotation (supplier_rfq_stager.py, 0 client/urgency/brand leaks)
+3. L1-L4 Catalog & R31 Gate -> Item Group / Item / BOM (material_manager.py, bearing_housing_serial_required=1)
+4. Supplier Quotation & Bid Leveling -> Supplier Quotation (permlevel=1, allow_fabricated_prices=false)
+5. Landed Cost -> EXW + DHL + Duty + 5.0% VAT + 10% p.a. duration financing (landed_cost_engine.py, OMR 3dp)
+6. Client Quotation -> Quotation (docstatus=0, "our Solution", STOP_LINE_GO)
+7. Sales Order (PO + PDC Gate) -> Sales Order (TC-* obligations, docstatus=0)
+8. Purchase Order -> Purchase Order (pre-PO R31 waiver & serial verification)
+9. Delivery Note -> Delivery Note (T-03 MTC & T-06 Weld NDT QA holds)
+10. Sales Invoice -> Sales Invoice (5.0% Oman VAT RD 121/2020, OMR 3dp)
+11. Payment Entry / Bank Reconciliation (Paid) -> OAB OMR 77,336.950 (0.000 var), Gate 12C / R32 close gated

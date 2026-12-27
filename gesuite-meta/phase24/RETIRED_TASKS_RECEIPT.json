@@ -1,0 +1,18 @@
+{
+  "schema": "gesuite-phase24-retired-tasks-v1",
+  "retired_at": "2026-12-27T20:41:00Z",
+  "status": "RETIRED_SUPERSEDED_BY_GESUITE_CONNECTOR",
+  "canonical_replacement": "gesuite-gh-app/src/gesuite_connector.py",
+  "cli_replacement": "gesuite-gh-app/bin/gesuite",
+  "topology_first_policy": [
+    "gesuite-meta/phase23/repo_ai_topology.json",
+    "gesuite-meta/phase23/llms-topology.txt",
+    "gesuite-meta/phase24/GESUITE_AGENT_PLAYBOOK.json"
+  ],
+  "retired_items": [
+    {"legacy_ref": "ad-hoc repo full-tree file sweeps per turn", "disposition": "RETIRED_SUPERSEDED_BY_GESUITE_CONNECTOR"},
+    {"legacy_ref": "parallel sub-agent / detached daemon watchers", "disposition": "RETIRED_SUPERSEDED_BY_GESUITE_CONNECTOR"},
+    {"legacy_ref": "gesuiteforward Firebase Blaze upgrade proposals", "disposition": "RETIRED_LOCKED_SPARK_FALSE"},
+    {"legacy_ref": "unbundled one-off pump/RFQ scratch scripts", "disposition": "RETIRED_SUPERSEDED_BY_GESUITE_CONNECTOR"}
+  ]
+}
