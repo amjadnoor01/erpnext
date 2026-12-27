@@ -28,6 +28,25 @@
 
 ## ERPNext
 
+### GESuite v4.4 Convergence Architecture (Green Energy Solutions LLC — CR 1488383)
+
+This repository serves as the unified ERPNext v15/v16 + **GitHub App `6398358` (`gesuite`)** convergence spine for `https://erp.greensol.me`:
+
+- **GitHub App `6398358` & S2C Spine (`gesuite-gh-app/`):**
+  - `gesuite-gh-app/src/gesuite_app_engine.py` — Converged backend & ERPNext webhook router
+  - `gesuite-gh-app/src/marine_catalog_ingestor.py` — Direct Oman sourcing, stock-only parent–child BOMs, multi-currency buying price lists (`GBP`/`USD`/`AED` → `OMR 3dp`)
+  - `gesuite-gh-app/src/supplier_rfq_stager.py` & `dispatch_and_monitor_rfqs.py` — Word-level R31-guarded supplier RFQ stager, ERPNext dispatcher (`suppliermanagement@greensol.me`, CC `ceo@greensol.me`), and `Email Queue`/reply monitor
+  - `gesuite-gh-app/src/landed_cost_engine.py` — Door-to-door freight + `5.0%` Oman VAT + `10%` p.a. duration financing (`OMR 3dp`)
+  - `gesuite-gh-app/erp_workflows/phase21_erpnext_expansion.json` — P2P `Supplier Quotation` intake, CRM/CLM `TC-*` obligation tracker, `SAL-QTN-2026-00039` / `SAL-ORD-2026-00026` draft gates (`docstatus=0`), `PROJ-MOD-01` / `PROJ-9TOWERS` WBS & QA hooks, and BigQuery `gesuite-cloud.greensol_erp` sync
+- **Autonomous CTO Swarm & R31 Firewall (`gesuite-agent/`):**
+  - `gesuite-agent/load_erp_auth.py` — Zero-echo auth loader (`Env → Keychain → GCP SM → Shadow`)
+  - `gesuite-agent/material_manager.py` — L1–L4 laddered catalog search & R31 source-blinding (`our Solution` externally, `R31_HITS=0`)
+- **Topology, Portals & Bite-Command Packs (`gesuite-meta/phase20/`, `gesuite-meta/phase21/`):**
+  - `gesuite-meta/phase20/gesuite_erpnext_topology.mmd` & `.svg` — ERPNext Modules `1–11` (`Accounting`, `Buying`, `Selling`, `Stock`, `Assets`, `Projects`, `CRM`, `Manufacturing`, `Quality`, `HR & Payroll`, `Subcontracting`) mapped to GitHub App `6398358`, R31 Firewall, and GCP `gesuite-cloud`
+  - `gesuite-meta/phase20/supplier_portals_registry.json` & `antigravity_bite_commands.json`
+  - `gesuite-meta/phase21/topology_gap_ledger.json` — Foreground Gap-to-Green verification ledger
+
+
 100% Open-Source ERP System to help you run your business.
 
 ### Motivation
