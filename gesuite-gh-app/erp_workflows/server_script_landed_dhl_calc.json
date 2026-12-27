@@ -1,0 +1,10 @@
+{
+  "doctype": "Server Script",
+  "name": "GESuite Landed DHL and Duration Cost Engine",
+  "script_type": "API",
+  "api_method": "gesuite.costing.landed_dhl_calc",
+  "allow_guest": 0,
+  "disabled": 0,
+  "module": "Buying",
+  "script": "base_omr = round(float(frappe.form_dict.get('base_item_omr') or 0), 3)\nweight_kg = float(frappe.form_dict.get('weight_kg') or 32.0)\ndhl_in = frappe.form_dict.get('dhl_door_to_door_omr')\ndhl_omr = round(float(dhl_in), 3) if dhl_in is not None else round(45.0 + (weight_kg * 4.25), 3)\nmod_exempt = int(frappe.form_dict.get('mod_duty_exempt') or 0) == 1\ncif = base_omr + dhl_omr\nduty_omr = 0.0 if mod_exempt else round(cif * 0.05, 3)\nvat_omr = round((cif + duty_omr) * 0.05, 3)\norder_days = int(frappe.form_dict.get('ordering_lead_days') or 14)\ntransit_days = int(frappe.form_dict.get('dhl_transit_days') or 6)\ninstall_days = int(frappe.form_dict.get('installation_commissioning_days') or 5)\npay_days = int(frappe.form_dict.get('rno_payment_terms_days') or 60)\ntotal_days = order_days + transit_days + install_days + pay_days\nprincipal = base_omr + dhl_omr + duty_omr + vat_omr\nfin_omr = round(principal * 0.10 * (total_days / 365.0), 3)\ntotal_omr = round(principal + fin_omr, 3)\nfrappe.response['message'] = {\n    'currency': 'OMR',\n    'total_cycle_days': total_days,\n    'base_item_omr': base_omr,\n    'dhl_door_to_door_omr': dhl_omr,\n    'rop_bayan_duty_omr': duty_omr,\n    'vat_5pct_omr': vat_omr,\n    'financing_10pct_pa_omr': fin_omr,\n    'total_landed_all_in_omr': total_omr\n}\n"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "gesuite-custom-fields-v1",
+  "doctype_targets": ["Item", "Item Group"],
+  "r31_enforcement": "All oem_* and storefront fields use permlevel=1 (Buying/Procurement Manager only; hidden from Selling & Client Print Formats)",
+  "custom_fields": [
+    {"dt": "Item", "fieldname": "ges_tech_spec_section", "label": "GES Technical Specification & R31 Internal Cells", "fieldtype": "Section Break"},
+    {"dt": "Item", "fieldname": "oem_manufacturer_internal", "label": "OEM Manufacturer (R31 Internal Only)", "fieldtype": "Data", "permlevel": 1},
+    {"dt": "Item", "fieldname": "oem_part_number_exact", "label": "OEM Part Number Exact (R31 Internal Only)", "fieldtype": "Data", "permlevel": 1},
+    {"dt": "Item", "fieldname": "bsl_or_drawing_ref", "label": "BSL or Drawing Ref", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "leaflet_ref", "label": "Instruction Leaflet Ref", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "bearing_housing_serial_required", "label": "Bearing Housing Serial Required", "fieldtype": "Check", "default": "0", "permlevel": 0},
+    {"dt": "Item", "fieldname": "port_size_mm", "label": "Port Size (mm)", "fieldtype": "Float", "permlevel": 0},
+    {"dt": "Item", "fieldname": "flow_m3h", "label": "Flow Rate (m3/h)", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "head_bar_m", "label": "Head (bar / m)", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "voltage_hz_phase", "label": "Electrical Supply (V / Hz / Phase)", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "seal_type", "label": "Seal Type", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "clutch_spec", "label": "Clutch Specification", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "material_grade", "label": "Material Grade", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "classification_cert", "label": "Classification / Certification", "fieldtype": "Data", "permlevel": 0},
+    {"dt": "Item", "fieldname": "obsolescence_status", "label": "Obsolescence Status", "fieldtype": "Select", "options": "Active\nLast-Time-Buy\nObsolete\nDrop-In-Verified", "permlevel": 0},
+    {"dt": "Item", "fieldname": "spares_horizon_yrs", "label": "Spares Horizon (Years)", "fieldtype": "Data", "default": "5-10yr", "permlevel": 0},
+    {"dt": "Item", "fieldname": "ges_sku_alternate_matrix", "label": "GES SKU Alternate Matrix (R31 Internal)", "fieldtype": "Table", "options": "GES SKU Alternate Matrix", "permlevel": 1}
+  ],
+  "child_doctype": {
+    "doctype": "DocType",
+    "name": "GES SKU Alternate Matrix",
+    "istable": 1,
+    "module": "Buying",
+    "fields": [
+      {"fieldname": "storefront_url", "label": "Storefront URL", "fieldtype": "Data"},
+      {"fieldname": "source_type", "label": "Source Type", "fieldtype": "Data"},
+      {"fieldname": "listed_price", "label": "Listed Price", "fieldtype": "Float"},
+      {"fieldname": "currency", "label": "Currency", "fieldtype": "Link", "options": "Currency"},
+      {"fieldname": "fx_to_omr", "label": "FX to OMR", "fieldtype": "Float"},
+      {"fieldname": "estimated_dispatch_days", "label": "Est. Dispatch Days", "fieldtype": "Int"},
+      {"fieldname": "confidence_tag", "label": "Confidence Tag", "fieldtype": "Select", "options": "LIVE_STOREFRONT\nCATALOG_REF\nPENDING_SQ"}
+    ]
+  }
+}

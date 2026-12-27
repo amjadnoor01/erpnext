@@ -1,0 +1,56 @@
+name: GESuite App 6398358 — Converged S2C & R31 Guardrails
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - "gesuite-gh-app/**"
+      - "gesuite-agent/**"
+      - "docs/gesuite/**"
+      - ".github/workflows/gesuite-app-s2c.yml"
+  pull_request:
+    branches: [develop]
+    paths:
+      - "gesuite-gh-app/**"
+      - "gesuite-agent/**"
+      - "docs/gesuite/**"
+      - ".github/workflows/gesuite-app-s2c.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  converged-s2c-validation:
+    name: Validate GESuite App 6398358 S2C Spine & R31 Locks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run GESuite Agent & Phase 19 S2C Unit Tests
+        env:
+          ERP_EXEC_MODE: shadow
+        run: |
+          python3 -m unittest discover -s gesuite-agent/tests -v
+          python3 -m unittest discover -s gesuite-gh-app/tests -v
+
+      - name: Run Converged App 6398358 S2C Pipeline (Shadow)
+        env:
+          ERP_EXEC_MODE: shadow
+          ERPNEXT_API_KEY: ${{ secrets.ERPNEXT_API_KEY }}
+          ERPNEXT_API_SECRET: ${{ secrets.ERPNEXT_API_SECRET }}
+        run: |
+          python3 gesuite-gh-app/src/gesuite_app_engine.py > /tmp/gesuite_s2c_out.json
+          python3 -c '
+          import json
+          d = json.load(open("/tmp/gesuite_s2c_out.json"))
+          assert d["github_app"]["app_id"] == 6398358
+          assert d["r31_external_hits"] == 0
+          assert d["outbound_staged_only"] is True
+          print("CONVERGED_S2C_PASS app_id=6398358 r31_external_hits=0")
+          '

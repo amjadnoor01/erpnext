@@ -1,0 +1,22 @@
+{
+  "doctype": "Workflow",
+  "workflow_name": "GESuite RFQ and Clarification Staging",
+  "document_type": "Request for Quotation",
+  "is_active": 1,
+  "override_status": 0,
+  "send_email_alert": 0,
+  "workflow_state_field": "workflow_state",
+  "states": [
+    {"state": "Draft", "doc_status": "0", "allow_edit": "Purchase User"},
+    {"state": "Laddered Audit Passed", "doc_status": "0", "allow_edit": "Purchase Manager"},
+    {"state": "R31 Blinded RFQ Issued", "doc_status": "1", "allow_edit": "Purchase Manager"},
+    {"state": "Clarification Staged (No Auto-Send)", "doc_status": "1", "allow_edit": "System Manager"},
+    {"state": "CEO Approved", "doc_status": "1", "allow_edit": "System Manager"}
+  ],
+  "transitions": [
+    {"state": "Draft", "action": "Pass Laddered Audit", "next_state": "Laddered Audit Passed", "allowed": "Purchase User"},
+    {"state": "Laddered Audit Passed", "action": "Issue R31 Blinded RFQ", "next_state": "R31 Blinded RFQ Issued", "allowed": "Purchase Manager"},
+    {"state": "R31 Blinded RFQ Issued", "action": "Stage Client Clarification", "next_state": "Clarification Staged (No Auto-Send)", "allowed": "Purchase Manager"},
+    {"state": "Clarification Staged (No Auto-Send)", "action": "CEO Approve Release", "next_state": "CEO Approved", "allowed": "System Manager"}
+  ]
+}
