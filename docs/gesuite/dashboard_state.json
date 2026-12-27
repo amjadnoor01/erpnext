@@ -284,11 +284,23 @@
     "control_plane_issue": 6,
     "status": "PENDING_VERIFICATION"
   },
-  "firebase_preview": {
-    "project_id": "gesuiteforward",
+  "cloud_platform": {
+    "canonical_name": "GESuite",
+    "project_id": "gesuite-cloud",
+    "project_number": "445738163686",
+    "billing_enabled": false,
     "workflow": "amjadnoor01/GESuite-GH-ControlPlane/.github/workflows/ecosystem-bridge.yml",
     "open_prs": [7, 8]
   },
+  "legacy_decommissioned_projects": [
+    {
+      "project_id": "gesuiteforward",
+      "project_number": "436981257125",
+      "status": "RETIRED_UNLINKED_SPARK_LOCKED",
+      "billing_enabled": false,
+      "unlinked_at": "2026-12-27T15:38:00Z"
+    }
+  ],
   "repositories": {
     "core_erp": "amjadnoor01/erpnext",
     "control_plane": "amjadnoor01/GESuite-GH-ControlPlane",
