@@ -1,0 +1,153 @@
+{
+  "schema": "gesuite-erpnext-staged-supplier-rfq-v1",
+  "generated_at": "2026-12-27T18:20:00Z",
+  "staged_only": true,
+  "auto_send_allowed": false,
+  "erpnext_rfq": {
+    "doctype": "Request for Quotation",
+    "name": "GES-RFQ-2026-FP-44953-809-SUP",
+    "docstatus": 0,
+    "status": "Draft",
+    "company": "Green Energy Solutions LLC",
+    "transaction_date": "2026-12-27",
+    "schedule_date": "2027-01-10",
+    "email_template": "GES Standard Marine Procurement RFQ",
+    "sender_email": "suppliermanagement@greensol.me",
+    "cc_emails": [
+      "ceo@greensol.me"
+    ],
+    "message_for_supplier": "Standard marine procurement inquiry for a 63 mm top-ported electric seawater pump package (retrofit) and separate overhaul/repair kit with curves, drawings, part numbers, and spare ordering details.",
+    "items": [
+      {
+        "item_code": "FP-SP-250-700-M",
+        "item_name": "63mm Top-Ported Close-Coupled Electric Marine Fire, Bilge & Ballast Pump Package",
+        "qty": 1,
+        "uom": "Nos",
+        "stock_uom": "Nos",
+        "conversion_factor": 1.0,
+        "schedule_date": "2027-01-10",
+        "description": "Complete horizontal close-coupled electric marine seawater pump package (63 mm / 2.5 in twin parallel top-side ports, split-casing V-band clamp style, bronze wet end, direct-coupled TEFC 3-phase marine motor, no clutch). Tight front frame clearance — top-ported retrofit geometry required. Quote separately with pump curves and GA/dimensional drawings."
+      },
+      {
+        "item_code": "FP-KIT-JSK0124",
+        "item_name": "Major Overhaul / Repair Kit & Individual Spares for 63mm (250/700 Series M) Seawater Pump",
+        "qty": 1,
+        "uom": "Nos",
+        "stock_uom": "Nos",
+        "conversion_factor": 1.0,
+        "schedule_date": "2027-01-10",
+        "description": "Complete major overhaul/repair kit quoted separately from the complete pump: bronze impeller, mechanical seal set, oil seal, O-rings, port plates, bearings, shaft, and main V-band casing clamp. Include individual part numbers, separate delivery lead time, and spare ordering details."
+      }
+    ],
+    "suppliers": [
+      {"supplier": "SUP-UAE-AYTC", "supplier_name": "Ali Yaqoob Trading Co. LLC", "email_id": "sales@aliyaqoob.com", "send_email": 0},
+      {"supplier": "SUP-UAE-COMMHARBOR", "supplier_name": "Commerce Harbor FZE", "email_id": "sales@commharbor.com", "send_email": 0},
+      {"supplier": "SUP-UK-WATERMOTA", "supplier_name": "Watermota Ltd", "email_id": "sales@watermota.co.uk", "send_email": 0},
+      {"supplier": "SUP-UK-AESREWINDS", "supplier_name": "AES Rewinds Limited", "email_id": "sales@aesrewinds.com", "send_email": 0},
+      {"supplier": "SUP-US-BBOM", "supplier_name": "Big Blue Ocean Marine", "email_id": "sales@bigblueoceanmarine.com", "send_email": 0},
+      {"supplier": "SUP-US-PUMPAGENTS", "supplier_name": "PumpAgents (Equipment Agents Inc.)", "email_id": "sales@pumpagents.com", "send_email": 0},
+      {"supplier": "SUP-AU-MARINEENERGY", "supplier_name": "Marine Energy Systems", "email_id": "PORTAL_REGISTER_REQUIRED", "send_email": 0}
+    ]
+  },
+  "staged_dispatches": [
+    {
+      "dispatch_id": "RFQ-SUP-01-WATERMOTA",
+      "supplier_code": "SUP-UK-WATERMOTA",
+      "supplier_name": "Watermota Ltd",
+      "channel": "EMAIL_FROM_ERPNEXT",
+      "from": "suppliermanagement@greensol.me",
+      "to": "sales@watermota.co.uk",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm Top-Ported Electric Marine Seawater Pump & Separate Repair Kit (Direct Export to Oman)",
+      "body": "Hello Watermota Sales Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation and open a direct export trade account with your company for ongoing marine pump and spare parts supply.\n\nPlease quote for the following requirement (ref. GES-RFQ-2026-FP-44953-809). To make quoting easy, kindly price Item 1 (Complete Pump) and Item 2 (Repair Kit & Spares) separately:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (self-priming bronze wet end)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, direct-coupled — NO clutch; please advise standard 400V/415V 50Hz motor kW/RPM options)\n- Critical Retrofit Geometry: 63 mm (2.5\") twin parallel top-side ports (split-casing V-band clamp style). There is a steel deck frame directly in front of the pump nose, so standard front end-suction centrifugal pumps will not fit without re-piping.\n- Dimensional Reference (for fit/internal cross-check): 63 mm 250/700 Series M configuration (Ref. 44953-809 / 250/700 BC). Exact-fit or retrofit-compatible alternatives are welcome.\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Electric Pump Package (Qty: 1)\n   - Unit price (EXW UK and estimated Air/DHL Door-to-Door to Muscat, Oman)\n   - Current stock availability (Ex-Stock or lead time in days/weeks)\n   - Please attach: Pump Performance Curves (Head/Flow/NPSH/kW) and General Arrangement (GA) / Dimensional Drawings showing port layout and footprint.\n\n2. Complete Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for the full major repair kit (and seal kit if offered separately)\n   - Individual part numbers for all wear parts (bronze impeller, mechanical seal set, oil seal, O-rings, port plates, bearings, shaft, main V-band casing clamp)\n   - Spare ordering details: please confirm what frame/bearing-housing serial number or shaft/impeller measurements you need from us before PO to guarantee 100% fitment.\n\nAlso please let us know your simple steps to set up a direct trade account for Green Energy Solutions LLC (Oman) for future orders.\n\nThank you and looking forward to your reply.\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    },
+    {
+      "dispatch_id": "RFQ-SUP-02-ALIYAQOOB",
+      "supplier_code": "SUP-UAE-AYTC",
+      "supplier_name": "Ali Yaqoob Trading Co. LLC",
+      "channel": "EMAIL_FROM_ERPNEXT",
+      "from": "suppliermanagement@greensol.me",
+      "to": "sales@aliyaqoob.com",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm Top-Ported Electric Marine Seawater Pump & Separate Repair Kit (Dubai to Oman)",
+      "body": "Hello Ali Yaqoob Sales Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation and register a direct B2B trade account with you in Dubai for regular marine pump procurement.\n\nPlease quote for the following requirement (ref. GES-RFQ-2026-FP-44953-809), keeping the complete pump price/delivery separate from the repair kit:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (self-priming bronze wet end)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, 400V/415V 50Hz, direct-coupled — NO clutch)\n- Critical Retrofit Geometry: 63 mm (2.5\") twin parallel top-side ports (compact split-casing / top-ported arrangement). Note that a fixed steel deck frame sits directly in front of the pump nose, so standard front end-suction centrifugal pumps will not bolt in without re-piping.\n- Dimensional Reference: 63 mm 250/700 Series M envelope (Ref. 44953-809). Any ex-stock UAE top-ported bronze self-priming electric alternative that meets this retrofit layout is welcome.\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Electric Pump Package (Qty: 1)\n   - Unit price in AED (Ex-Works Dubai & delivery to Muscat, Oman)\n   - Ex-stock availability in UAE or delivery lead time\n   - Please attach: Pump Performance Curves (Head/Flow/NPSH/kW) and General Arrangement (GA) / Dimensional Drawings.\n\n2. Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for the full overhaul/repair kit\n   - Individual part numbers (impeller, mechanical seal set, oil seal, O-rings, wear/port plates, bearings, shaft, casing clamp)\n   - Spare ordering details: confirm any nameplate/serial details needed prior to ordering, plus MOQ and validity.\n\nPlease also share your direct trade account form for Green Energy Solutions LLC (Oman).\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    },
+    {
+      "dispatch_id": "RFQ-SUP-03-COMMHARBOR",
+      "supplier_code": "SUP-UAE-COMMHARBOR",
+      "supplier_name": "Commerce Harbor FZE",
+      "channel": "EMAIL_FROM_ERPNEXT",
+      "from": "suppliermanagement@greensol.me",
+      "to": "sales@commharbor.com",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm Top-Ported Electric Marine Seawater Pump & Separate Repair Kit (UAE Ex-Stock / Export)",
+      "body": "Hello Commerce Harbor Sales Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation and establish a direct supplier account with your team in UAE for marine pumps and spares.\n\nPlease quote for the requirement below (ref. GES-RFQ-2026-FP-44953-809), quoting the complete pump package and the repair kit separately:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (self-priming bronze wet end)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, 400V/415V 50Hz, direct-coupled — NO clutch)\n- Critical Retrofit Geometry: 63 mm (2.5\" / DN65) twin parallel top-side ports (split-casing or compact top-ported liquid-ring/self-priming marine layout). A steel frame sits right in front of the pump nose, so standard front end-suction pumps cannot fit without re-piping.\n- Dimensional Reference: 63 mm 250/700 Series M layout (Ref. 44953-809). Drop-in top-ported marine equivalents (e.g. liquid-ring DN65 electric packages) are welcome if ex-stock or short lead time.\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Electric Pump Package (Qty: 1)\n   - Unit price (EXW UAE and delivery to Muscat, Oman)\n   - Current ex-stock status or delivery lead time\n   - Please attach: Pump Performance Curves (Head/Flow/NPSH/kW) and General Arrangement (GA) / Dimensional Drawings.\n\n2. Complete Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for the major overhaul/repair kit\n   - Individual part numbers (impeller, mechanical seal set, oil seal, O-rings, port plates, bearings, shaft, casing clamp)\n   - Spare ordering details: confirm exact serial/frame information required before PO.\n\nPlease let us know your onboarding steps for a direct B2B account with Green Energy Solutions LLC (Oman).\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    },
+    {
+      "dispatch_id": "RFQ-SUP-04-AESREWINDS",
+      "supplier_code": "SUP-UK-AESREWINDS",
+      "supplier_name": "AES Rewinds Limited",
+      "channel": "EMAIL_FROM_ERPNEXT",
+      "from": "suppliermanagement@greensol.me",
+      "to": "sales@aesrewinds.com",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm Top-Ported Electric Marine Seawater Pump & Separate Repair Kit (Direct UK Export to Oman)",
+      "body": "Hello AES Rewinds Sales Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation and open a direct UK export trade account with your company for electric marine pumps and spare kits.\n\nPlease quote for the following requirement (ref. GES-RFQ-2026-FP-44953-809), keeping the complete pump price/delivery separate from the repair kit:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (self-priming bronze wet end)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, 400V/415V 50Hz, direct-coupled — NO clutch)\n- Critical Retrofit Geometry: 63 mm (2.5\") twin parallel top-side ports. Please note there is a tight steel deck frame directly in front of the pump nose, so standard front end-suction centrifugal pumps will not fit without re-piping — we are specifically looking for a top-ported self-priming bronze electric package (or advise if a top-ported retrofit option is in your range).\n- Dimensional Reference: 63 mm 250/700 Series M envelope (Ref. 44953-809).\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Electric Pump Package (Qty: 1)\n   - Unit price in GBP (EXW UK and estimated Air/DHL Door-to-Door to Muscat, Oman)\n   - Current UK stock status or delivery lead time\n   - Please attach: Pump Performance Curves (Head/Flow/NPSH/kW) and General Arrangement (GA) / Dimensional Drawings.\n\n2. Complete Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for the complete repair/overhaul kit\n   - Individual part numbers (impeller, mechanical seal set, oil seal, O-rings, wear plates, bearings, shaft)\n   - Spare ordering details: confirm what nameplate/serial info you need before PO.\n\nPlease also share your process to open a direct export trade account for Green Energy Solutions LLC (Oman).\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    },
+    {
+      "dispatch_id": "RFQ-SUP-05-BBOM",
+      "supplier_code": "SUP-US-BBOM",
+      "supplier_name": "Big Blue Ocean Marine",
+      "channel": "EMAIL_FROM_ERPNEXT",
+      "from": "suppliermanagement@greensol.me",
+      "to": "sales@bigblueoceanmarine.com",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm (250/700) Seawater Pump & Separate Overhaul Repair Kit (Direct Export to Oman)",
+      "body": "Hello Big Blue Ocean Marine Sales Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation and open a direct trade account for ongoing marine pump and overhaul kit supply.\n\nPlease quote for the requirement below (ref. GES-RFQ-2026-FP-44953-809), quoting the complete pump and the major repair kit separately:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (63 mm / 2.5\" self-priming bronze wet end)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, direct-coupled — NO clutch). Please advise whether you supply a complete electric-motor close-coupled 250/700 assembly or bare/wet-end assembly only.\n- Critical Retrofit Geometry: Twin parallel top-side 63 mm ports with split-casing V-band clamp style (tight front steel deck frame blocks standard front end-suction pumps).\n- Dimensional Reference: 63 mm 250/700 Series M configuration (Ref. 44953-809 / JSK0124 / IMP0026 / JMK0002 compatibility check).\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Pump Package (Qty: 1 — advise if electric close-coupled or wet-end only)\n   - Unit price in USD (EXW and Air/DHL Door-to-Door to Muscat, Oman)\n   - Current stock availability and delivery lead time\n   - Please attach: Pump Performance Curves and General Arrangement (GA) / Dimensional Drawings (including mounting flange / coupling details).\n\n2. Complete Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for the full major overhaul kit (e.g. JSK0124) and seal kit (e.g. JMK0002)\n   - Individual part numbers for every wear item (impeller, mechanical seal set, oil seal, O-rings, port plates, bearings, shaft, V-band casing clamp)\n   - Spare ordering details: confirm what bearing-housing serial number or shaft/impeller measurements you need from us before PO to guarantee 100% compatibility with a 44953-809 electric-drive unit.\n\nPlease also confirm how to set up a direct trade account for Green Energy Solutions LLC (Oman).\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    },
+    {
+      "dispatch_id": "RFQ-SUP-06-PUMPAGENTS",
+      "supplier_code": "SUP-US-PUMPAGENTS",
+      "supplier_name": "PumpAgents (Equipment Agents Inc.)",
+      "channel": "EMAIL_FROM_ERPNEXT",
+      "from": "suppliermanagement@greensol.me",
+      "to": "sales@pumpagents.com",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm Top-Ported Electric Marine Seawater Pump & Separate Repair Kit (Direct Export to Oman)",
+      "body": "Hello PumpAgents Sales Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation and establish a direct export buyer account for ex-stock marine bronze pumps and spare kits.\n\nPlease quote for the following requirement (ref. GES-RFQ-2026-FP-44953-809), keeping the complete pump price/delivery separate from the repair kit:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (63 mm / 2.5\" bronze wet end, self-priming)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, 400V/415V 50Hz, direct-coupled — NO clutch)\n- Critical Retrofit Geometry: 63 mm (2.5\") twin parallel top-side ports. A fixed steel deck frame sits directly in front of the pump nose, so standard front end-suction pumps will not fit without re-piping — top-ported retrofit geometry required.\n- Dimensional Reference: 63 mm 250/700 Series M envelope (Ref. 44953-809). Ex-stock top-ported electric equivalents are welcome.\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Electric Pump Package (Qty: 1)\n   - Unit price in USD (EXW USA and Air/DHL Door-to-Door to Muscat, Oman)\n   - Current ex-stock status or delivery lead time\n   - Please attach: Pump Performance Curves and General Arrangement (GA) / Dimensional Drawings.\n\n2. Complete Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for the major overhaul/repair kit\n   - Individual part numbers (impeller, mechanical seal set, oil seal, O-rings, wear plates, bearings, shaft)\n   - Spare ordering details: confirm any serial/frame details required before PO.\n\nPlease let us know how to register a direct export account for Green Energy Solutions LLC (Oman).\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    },
+    {
+      "dispatch_id": "RFQ-SUP-07-MARINEENERGY",
+      "supplier_code": "SUP-AU-MARINEENERGY",
+      "supplier_name": "Marine Energy Systems",
+      "channel": "PORTAL_WEB_INQUIRY",
+      "portal_url": "https://www.marineenergy.com.au/account/register",
+      "from": "suppliermanagement@greensol.me",
+      "to": "https://www.marineenergy.com.au/account/register",
+      "cc": ["ceo@greensol.me"],
+      "subject": "RFQ GES-RFQ-2026-FP-44953-809 — 63mm (250/700) Seawater Pump & Separate Overhaul Repair Kit (Direct Export to Oman)",
+      "body": "Hello Marine Energy Systems Team,\n\nWe are Green Energy Solutions LLC (Muscat, Sultanate of Oman — CR 1488383) and would like to request a quotation for direct export to Oman (ref. GES-RFQ-2026-FP-44953-809), quoting the complete pump and the major repair kit separately:\n\nTECHNICAL & RETROFIT SPECIFICATION\n- Service: Marine Fire, Bilge & Ballast Seawater Pump (63 mm / 2.5\" self-priming bronze wet end)\n- Drive: Horizontal close-coupled electric motor (3-phase marine TEFC, direct-coupled — NO clutch). Please confirm whether you offer a complete close-coupled electric package or wet-end/bare-shaft assembly only.\n- Critical Retrofit Geometry: Twin parallel top-side 63 mm ports with split-casing V-band clamp style (tight front steel deck frame blocks standard end-suction pumps).\n- Dimensional Reference: 63 mm 250/700 Series M configuration (Ref. 44953-809 / JSK0124 / JMK0002 / IMP0026 / CLP0100).\n\nPLEASE QUOTE SEPARATELY:\n1. Complete Pump Package (Qty: 1 — advise electric close-coupled vs. bare wet-end)\n   - Unit price in AUD (EXW Australia & Air/DHL Door-to-Door to Muscat, Oman)\n   - Stock status and delivery lead time (post-holiday dispatch date)\n   - Please attach: Pump Performance Curves and General Arrangement (GA) / Dimensional Drawings.\n\n2. Complete Major Repair / Overhaul Kit & Spares (Qty: 1 — Quoted Separately)\n   - Separate price and delivery lead time for JSK0124 / JMK0002 and individual spares\n   - Individual part numbers (impeller, mechanical seal set, oil seal, O-rings, port plates, bearings, shaft, V-band clamp)\n   - Spare ordering details: confirm exact bearing-housing serial number or shaft/impeller measurements needed before PO.\n\nBest regards,\nSupplier Management Desk\nGreen Energy Solutions LLC\nP.O. Box 1432, P.C. 133, Bowshar, Muscat, Sultanate of Oman\nCR: 1488383 | VATIN: OM1100351063\nEmail: suppliermanagement@greensol.me | Web: https://greensol.me\nRef: ERPNext GES-RFQ-2026-FP-44953-809-SUP"
+    }
+  ],
+  "expected_reply_evaluation_schema": {
+    "mandatory_fields_to_verify_on_reply": [
+      "complete_pump_unit_price_exw",
+      "complete_pump_dhl_muscat_price",
+      "complete_pump_stock_and_lead_time",
+      "pump_curves_pdf_attached",
+      "ga_dimensional_drawings_attached",
+      "top_port_63mm_retrofit_confirmed",
+      "motor_specs_kw_v_hz_rpm_ip",
+      "repair_kit_separate_price",
+      "repair_kit_separate_lead_time",
+      "individual_spare_part_numbers_listed",
+      "spare_ordering_serial_or_measurement_requirements",
+      "direct_oman_trade_account_terms"
+    ],
+    "auto_reject_flags": [
+      "front_end_suction_only_without_top_port_retrofit",
+      "combined_lump_sum_price_without_separate_kit_breakdown",
+      "missing_curves_or_ga_drawings"
+    ]
+  }
+}
