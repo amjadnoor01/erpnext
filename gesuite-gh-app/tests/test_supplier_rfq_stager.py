@@ -21,6 +21,7 @@ def _load(name: str, path: Path):
 
 
 stager = _load("test_supplier_rfq_stager_mod", APP_ROOT / "src" / "supplier_rfq_stager.py")
+dispatcher = _load("test_dispatch_monitor_mod", APP_ROOT / "src" / "dispatch_and_monitor_rfqs.py")
 
 
 class TestSupplierRFQStager(unittest.TestCase):
@@ -35,6 +36,16 @@ class TestSupplierRFQStager(unittest.TestCase):
 		self.assertEqual(res["client_leaks"], 0)
 		self.assertEqual(res["urgency_hits"], 0)
 		self.assertEqual(res["oem_brand_hype_hits"], 0)
+
+	def test_dispatcher_and_monitor_honest_boundary(self) -> None:
+		dry = dispatcher.dispatch_and_log_rfqs(execute=False)
+		self.assertEqual(dry["mode"], "SHADOW_DRY_RUN")
+		self.assertEqual(dry["emails_sent"], 0)
+		self.assertEqual(len(dry["email_dispatches_ready"]), 6)
+		self.assertEqual(len(dry["portal_inquiries_manual"]), 1)
+
+		mon = dispatcher.monitor_rfq_replies()
+		self.assertIn(mon["mode"], {"BLOCKED_NO_LIVE_ERP_AUTH", "LIVE_MONITORED"})
 
 
 if __name__ == "__main__":
