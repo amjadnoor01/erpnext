@@ -1,0 +1,10 @@
+{
+  "doctype": "Server Script",
+  "name": "GESuite R31 Blinding and Item Hydration Guard",
+  "script_type": "DocType Event",
+  "reference_doctype": "Request for Quotation",
+  "doctype_event": "Before Save",
+  "disabled": 0,
+  "module": "Buying",
+  "script": "forbidden = ['line-x', 'linex', 'china energy', 'sepec', 'ceec']\nblob = f\"{doc.subject or ''} {doc.message_for_supplier or ''}\".lower()\nfor item in (doc.items or []):\n    blob += f\" {item.item_code or ''} {item.description or ''}\".lower()\nfor term in forbidden:\n    if term in blob:\n        frappe.throw(f'R31 Source-Blinding Violation: forbidden upstream/client term detected ({term}). Use \"our Solution\" phrasing.')\n"
+}
