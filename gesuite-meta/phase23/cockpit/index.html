@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GESuite Convenience Cockpit — RFQ to Paid Invoice</title>
+<style>
+  :root {
+    --navy: #071324;
+    --card: #0b2545;
+    --node: #13345e;
+    --gold: #c59b27;
+    --gold-bright: #d4af37;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--navy); color: var(--text); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 14px; font-size: 13px; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1.5px solid var(--gold); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;
+  }
+  header h1 { font-size: 15px; color: var(--gold-bright); }
+  header p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .pill { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-bright); background: rgba(197,155,39,0.14); }
+  .pill.safe { border-color: var(--green); color: var(--green); background: rgba(52,211,153,0.12); }
+  .pill.lock { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.14); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .kpi { background: var(--card); border: 1px solid #1e3a5f; border-radius: 8px; padding: 10px 12px; }
+  .kpi .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 16px; font-weight: 700; color: var(--gold-bright); margin-top: 2px; }
+  .kpi .sub { font-size: 10.5px; color: var(--green); margin-top: 1px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  button, a.btn {
+    background: var(--node); color: var(--text); border: 1px solid #2b4c7e; padding: 7px 12px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  button:hover, a.btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+  button.gated { border-color: var(--red); color: #fecaca; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  .stage {
+    background: var(--card); border: 1px solid #24456e; border-radius: 9px; padding: 10px; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .stage:hover, .stage.active { border-color: var(--gold-bright); }
+  .stage .num { font-size: 10px; color: var(--gold-bright); font-weight: 700; }
+  .stage .title { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+  .stage .doc { font-family: ui-monospace, monospace; font-size: 10px; color: #93c5fd; margin-top: 4px; }
+  .stage .gate { font-size: 10px; color: var(--muted); margin-top: 4px; }
+  .drawer {
+    margin-top: 12px; background: var(--card); border: 1px solid var(--gold); border-radius: 10px; padding: 12px 16px;
+  }
+  .drawer h2 { font-size: 13px; color: var(--gold-bright); margin-bottom: 6px; }
+  .drawer code { font-family: ui-monospace, monospace; font-size: 11px; color: #bae6fd; background: #071324; padding: 2px 6px; border-radius: 4px; }
+  .status-msg { margin-top: 8px; font-size: 11.5px; color: var(--amber); }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>GESUITE — RFQ-TO-PAID-INVOICE CONVENIENCE COCKPIT</h1>
+      <p>Green Energy Solutions LLC (CR 1488383 · VATIN OM1100351063 · Muscat, Oman) · Single Backend: https://erp.greensol.me (v15.45.0)</p>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <span class="pill safe">R31 = 0 HITS</span>
+      <span class="pill">OMR 3dp · VAT 5.0%</span>
+      <span class="pill lock">OUTBOUND: STOP LINE GO</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">Active RFQs</div><div class="val">1 Master / 7 Suppliers</div><div class="sub">GES-RFQ-2026-FP-44953-809-SUP</div></div>
+    <div class="kpi"><div class="lbl">Open Quotes (OMR)</div><div class="val">OMR 7,900.000</div><div class="sub">REV0 Frozen · REV1 9-Towers</div></div>
+    <div class="kpi"><div class="lbl">OAB Reconciled Net</div><div class="val">OMR 77,336.950</div><div class="sub">0.000 Variance</div></div>
+    <div class="kpi"><div class="lbl">Email Queue Bad</div><div class="val">0</div><div class="sub">R24 BODY.PEEK[] Enforced</div></div>
+    <div class="kpi"><div class="lbl">BQ Freshness</div><div class="val">gesuite-cloud</div><div class="sub">greensol_erp (24h SLA)</div></div>
+    <div class="kpi"><div class="lbl">GitHub App Hub</div><div class="val">App 6398358</div><div class="sub">Org 197535380 · User 197535712</div></div>
+  </section>
+
+  <section class="actions">
+    <button onclick="showAction('Run L1-L4 Catalog Search', 'gesuite-gh-app/bin/gesuite catalog-validate')">Run L1-L4</button>
+    <button onclick="showAction('Calc Landed Cost (OMR 3dp + 10% Financing)', 'gesuite-gh-app/bin/gesuite landed-cost')">Calc Landed Cost</button>
+    <button onclick="showAction('Monitor RFQ Replies (Read-Only)', 'gesuite-gh-app/bin/gesuite rfq-monitor')">Monitor RFQ Replies</button>
+    <button class="gated" onclick="showAction('STOP LINE: Outbound Email / Submit Quote requires explicit [RECEIPT] + GO', 'gesuite-gh-app/src/dispatch_and_monitor_rfqs.py --execute')">Stage Draft / Dispatch (GO Gate)</button>
+    <a class="btn" target="_blank" href="https://erp.greensol.me/app/gesuite-command">Open ERPNext Desk</a>
+  </section>
+
+  <section class="board" id="board"></section>
+
+  <section class="drawer" id="drawer">
+    <h2 id="dTitle">Select a Pipeline Stage</h2>
+    <p id="dDesc">Click any stage above to inspect its ERPNext DocType, R31 gate, and exact CLI/connector command.</p>
+    <p style="margin-top:6px;"><code id="dCmd">gesuite-gh-app/bin/gesuite status</code></p>
+    <div class="status-msg" id="actionMsg"></div>
+  </section>
+
+<script>
+const STAGES = [
+  {n:1, t:"Email / Intake", d:"Lead / Communication", g:"R24 BODY.PEEK[] only", c:"https://erp.greensol.me/client-rfq-intake/new"},
+  {n:2, t:"RFQ (Client & Supplier)", d:"Request for Quotation", g:"Zero client/urgency/brand leaks", c:"python3 gesuite-gh-app/src/supplier_rfq_stager.py"},
+  {n:3, t:"L1-L4 Catalog & R31", d:"Item Group / Item / BOM", g:"bearing_housing_serial_required=1", c:"gesuite-gh-app/bin/gesuite catalog-validate"},
+  {n:4, t:"Supplier Quotation", d:"Supplier Quotation", g:"permlevel=1, no fabricated prices", c:"gesuite-gh-app/bin/gesuite rfq-monitor"},
+  {n:5, t:"Landed Cost", d:"Landed Cost Voucher (Staging)", g:"DHL + Duty + 5% VAT + 10% p.a.", c:"gesuite-gh-app/bin/gesuite landed-cost"},
+  {n:6, t:"Client Quotation", d:"Quotation (docstatus=0)", g:"our Solution · STOP_LINE_GO", c:"SAL-QTN-2026-00039 (Draft)"},
+  {n:7, t:"Sales Order", d:"Sales Order (PO + PDC Gate)", g:"TC-* obligation tracker · Draft", c:"SAL-ORD-2026-00026 (Draft)"},
+  {n:8, t:"Purchase Order", d:"Purchase Order", g:"Pre-PO R31 waiver & serial check", c:"gesuite-gh-app/bin/gesuite catalog-validate"},
+  {n:9, t:"Delivery Note", d:"Delivery Note", g:"T-03 MTC & T-06 Weld NDT holds", c:"python3 gesuite-agent/cli.py"},
+  {n:10, t:"Sales Invoice", d:"Sales Invoice", g:"5.0% Oman VAT · OM1100351063", c:"OMR 3dp statutory layout"},
+  {n:11, t:"Payment Entry (Paid)", d:"Payment Entry / Bank Recon", g:"OAB OMR 77,336.950 (0.000 var)", c:"Gate 12C / R32 close gated"}
+];
+
+const board = document.getElementById("board");
+STAGES.forEach((s, idx) => {
+  const el = document.createElement("div");
+  el.className = "stage" + (idx === 0 ? " active" : "");
+  el.innerHTML = `<div class="num">STAGE ${s.n}</div><div class="title">${s.t}</div><div class="doc">${s.d}</div><div class="gate">${s.g}</div>`;
+  el.onclick = () => {
+    document.querySelectorAll(".stage").forEach(x => x.classList.remove("active"));
+    el.classList.add("active");
+    document.getElementById("dTitle").textContent = `Stage ${s.n}: ${s.t} (${s.d})`;
+    document.getElementById("dDesc").textContent = `Active Gate: ${s.g}`;
+    document.getElementById("dCmd").textContent = s.c;
+  };
+  board.appendChild(el);
+});
+
+function showAction(label, cmd) {
+  document.getElementById("actionMsg").textContent = `Triggered: ${label} → ${cmd}`;
+}
+</script>
+</body>
+</html>

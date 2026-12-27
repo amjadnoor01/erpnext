@@ -1,0 +1,53 @@
+{
+  "schema": "gesuite-phase23-harvest-manifest-v1",
+  "revision": "Rev 23.0",
+  "generated_at": "2026-12-27T20:40:00Z",
+  "r31_safe": true,
+  "sources_harvested": [
+    {
+      "source_id": "SRC-ERPNEXT-PR-HISTORY",
+      "ref": "amjadnoor01/erpnext PR #1-#10 (develop @ 8b08aec5148f)",
+      "enhancements": [
+        "Zero-echo auth resolver (load_erp_auth.py: env -> macOS Keychain -> GCP SM -> shadow)",
+        "Word-level R31 & urgency/brand-hype guard on supplier RFQs (supplier_rfq_stager.py)",
+        "Native ERPNext RFQ dispatcher & Email Queue/reply monitor (dispatch_and_monitor_rfqs.py)",
+        "Duration-aware DHL + 5% VAT + 10% p.a. financing landed-cost engine (landed_cost_engine.py)",
+        "GitHub App 6398358 webhook/callback Server Script fixtures (phase22_github_app_6398358_integration.json)"
+      ],
+      "status": "WIRED"
+    },
+    {
+      "source_id": "SRC-ERPNEXT-V15-DOCS",
+      "ref": "docs.frappe.io/erpnext (RFQ, Procurement Cycle Overview)",
+      "enhancements": [
+        "Keep Material Request traceability when creating RFQ via Get Items From",
+        "Use Supplier Quotation Comparison before PO conversion (rate + lead time + validity + compliance)",
+        "Attach raw PDF/email replies to Supplier Quotation as evidence; never treat attachment alone as structured quote",
+        "Separate Purchase Receipt vs. Purchase Invoice for 3-way matching audit trail"
+      ],
+      "status": "WIRED_IN_PLAYBOOK"
+    },
+    {
+      "source_id": "SRC-WORKSPACE-PATTERNS",
+      "ref": "Frappe_Assistant_Core & opendashboards (local workspace reference)",
+      "enhancements": [
+        "Read-only aggregate KPI strip with explicit R31-blinded badge",
+        "Idempotent single-entrypoint tool router instead of ad-hoc scripts",
+        "Compact drill-down drawer pattern for RFQ-to-Paid-Invoice pipeline board"
+      ],
+      "status": "WIRED_IN_COCKPIT"
+    }
+  ],
+  "scope_gaps": [
+    {
+      "repo": "Green-Energy-Solutions-LLC/GESuite",
+      "http_status": 404,
+      "note": "Outside current integration token scope; non-blocking."
+    },
+    {
+      "repo": "amjadnoor01/GESuite-GH-ControlPlane",
+      "http_status": 403,
+      "note": "Outside current integration token scope; non-blocking."
+    }
+  ]
+}

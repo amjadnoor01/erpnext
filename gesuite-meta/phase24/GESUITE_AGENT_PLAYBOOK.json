@@ -1,0 +1,83 @@
+{
+  "schema": "gesuite-agent-playbook-v1",
+  "revision": "Rev 24.0",
+  "generated_at": "2026-12-27T20:41:00Z",
+  "entity": "Green Energy Solutions LLC (CR 1488383 | VATIN OM1100351063 | Muscat, Oman)",
+  "connector": "gesuite-gh-app/src/gesuite_connector.py",
+  "cli": "gesuite-gh-app/bin/gesuite",
+  "operating_rules": {
+    "single_threaded": true,
+    "r31_external_hits_max": 0,
+    "r31_client_phrase": "our Solution",
+    "r24_body_peek_only": true,
+    "stop_line_outbound_requires_go": true,
+    "no_blind_backend_restart": true,
+    "gesuiteforward_spark_locked": true
+  },
+  "planes": [
+    {
+      "plane_id": "1-BUYING-P2P",
+      "module": "Buying / P2P",
+      "workflow": "Request for Quotation -> Supplier Quotation intake -> R31 bid-leveling -> pre-PO gate/waiver",
+      "cli_command": "gesuite-gh-app/bin/gesuite rfq-monitor",
+      "auth_state": "env->keychain->shadow (Mac Keychain required for live writes)",
+      "r31_rule": "permlevel=1 only; zero client/urgency/brand-hype leaks"
+    },
+    {
+      "plane_id": "2-SELLING-CRM-CLM",
+      "module": "Selling / CRM / CLM",
+      "workflow": "Lead -> Opportunity -> Quotation (OMR 3dp, 5% VAT, 'our Solution') -> TC-* obligation/PDC/LC tracker -> Sales Order",
+      "cli_command": "gesuite-gh-app/bin/gesuite status",
+      "auth_state": "docstatus=0 draft-locked (SAL-QTN-2026-00039, SAL-ORD-2026-00026)",
+      "r31_rule": "Use 'our Solution'; CC clientmanagement@greensol.me"
+    },
+    {
+      "plane_id": "3-STOCK-ITEM-MASTER",
+      "module": "Stock & Item Master",
+      "workflow": "L1-L4 laddered search -> Item Group (Marine Pumps & Spares) -> bearing_housing_serial_required=1 -> DHL + 10% p.a. landed cost",
+      "cli_command": "gesuite-gh-app/bin/gesuite catalog-validate",
+      "auth_state": "VALIDATED_IN_GIT (bench import-doc ready)",
+      "r31_rule": "Client-safe descriptions blinded; OEM refs restricted to permlevel=1"
+    },
+    {
+      "plane_id": "4-MFG-SUBCONTRACT",
+      "module": "Manufacturing & Subcontracting",
+      "workflow": "BOM/Work Order hooks, Free-Issue rods & plates (MFG-UNIT-UAE-MMW-01), zero blind container restarts",
+      "cli_command": "gesuite-gh-app/bin/gesuite topology",
+      "auth_state": "VALIDATED_IN_GIT",
+      "r31_rule": "Blinded work-package terms; no third-party shop leakage"
+    },
+    {
+      "plane_id": "5-PROJECTS-WBS",
+      "module": "Projects & WBS",
+      "workflow": "RFQ-to-WBS task trees (PROJ-MOD-01, PROJ-9TOWERS 14 tasks), milestones, overdue filters",
+      "cli_command": "gesuite-gh-app/bin/gesuite topology",
+      "auth_state": "SSOT_MAPPED",
+      "r31_rule": "Client-safe scope summaries only"
+    },
+    {
+      "plane_id": "6-QUALITY-ASSETS",
+      "module": "Quality & Assets",
+      "workflow": "T-03 MTC & T-06 Weld NDT QA holds, KYC/JSRS/VAT expiry flags, fixed-asset/vessel continuity",
+      "cli_command": "gesuite-gh-app/bin/gesuite ci-verify",
+      "auth_state": "T-03/T-06 HOLD (hard gate)",
+      "r31_rule": "R31-blinded MAS/COC compliance block"
+    },
+    {
+      "plane_id": "7-ACCOUNTING-CASH",
+      "module": "Accounting & Cash",
+      "workflow": "Delivery Note -> Sales Invoice (5% VAT, OMR 3dp) -> Payment Entry -> OAB Bank Recon (R32 close gated)",
+      "cli_command": "gesuite-gh-app/bin/gesuite landed-cost",
+      "auth_state": "OAB OMR 77,336.950 (0.000 var) | Gate 12C gated",
+      "r31_rule": "Aggregate KPIs only; zero raw GL dumps externally"
+    },
+    {
+      "plane_id": "8-CONTROL-PLANE",
+      "module": "Control Plane (GitHub + GitDiagram + GitWiki + Cloud Run)",
+      "workflow": "App 6398358 PR/CI -> AI-readable topology & Mermaid/SVG sync -> Cloud Run R31-proxy -> R31 scrub before every output",
+      "cli_command": "gesuite-gh-app/bin/gesuite ci-verify",
+      "auth_state": "amjadnoor01/erpnext=ADMIN | GESuite=404_GAP | ControlPlane=403_GAP",
+      "r31_rule": "Zero plaintext secrets; quota/rate caps enforced"
+    }
+  ]
+}
