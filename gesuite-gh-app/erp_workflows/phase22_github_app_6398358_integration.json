@@ -1,0 +1,77 @@
+{
+  "schema": "gesuite-phase22-github-app-6398358-integration-v1",
+  "revision": "Rev 22.0",
+  "generated_at": "2026-12-27T19:32:00Z",
+  "github_app": {
+    "app_id": 6398358,
+    "slug": "gesuite",
+    "installations": {
+      "org_green_energy_solutions_llc": 197535380,
+      "user_amjadnoor01": 197535712
+    },
+    "repositories": [
+      "Green-Energy-Solutions-LLC/GESuite",
+      "amjadnoor01/GESuite-GH-ControlPlane",
+      "amjadnoor01/erpnext"
+    ],
+    "webhook_url": "https://erp.greensol.me/api/method/gesuite.github.webhook",
+    "callback_url": "https://erp.greensol.me/api/method/gesuite.github.callback",
+    "converged_workflow": ".github/workflows/gesuite-app-s2c.yml"
+  },
+  "erpnext_server_scripts": [
+    {
+      "doctype": "Server Script",
+      "name": "GESuite GitHub Webhook Handler",
+      "script_type": "API",
+      "api_method": "gesuite.github.webhook",
+      "allow_guest": 1,
+      "disabled": 0,
+      "script": "event = frappe.request.headers.get('X-GitHub-Event', 'ping')\ndelivery = frappe.request.headers.get('X-GitHub-Delivery', '')\nsig = frappe.request.headers.get('X-Hub-Signature-256', '')\nsecret = frappe.conf.get('github_webhook_secret')\nif not secret:\n    frappe.response['message'] = {'status': 'NOT_CONFIGURED', 'event': event, 'app_id': 6398358}\nelse:\n    frappe.get_doc({'doctype': 'Integration Request', 'integration_request_service': 'GitHub App 6398358', 'status': 'Completed', 'data': frappe.as_json({'event': event, 'delivery': delivery, 'sig_present': bool(sig)})}).insert(ignore_permissions=True)\n    frappe.response['message'] = {'status': 'ACCEPTED', 'event': event, 'delivery': delivery, 'app_id': 6398358}"
+    },
+    {
+      "doctype": "Server Script",
+      "name": "GESuite GitHub OAuth Callback",
+      "script_type": "API",
+      "api_method": "gesuite.github.callback",
+      "allow_guest": 1,
+      "disabled": 0,
+      "script": "installation_id = frappe.form_dict.get('installation_id')\nsetup_action = frappe.form_dict.get('setup_action', 'update')\nfrappe.response['message'] = {'status': 'CALLBACK_READY', 'app_id': 6398358, 'installation_id': installation_id, 'setup_action': setup_action}"
+    }
+  ],
+  "social_login_key_template": {
+    "doctype": "Social Login Key",
+    "provider_name": "GitHub",
+    "social_login_provider": "GitHub",
+    "enable_social_login": 1,
+    "redirect_url": "https://erp.greensol.me/api/method/gesuite.github.callback",
+    "client_id": "CONFIGURE_VIA_SITE_CONFIG_OR_UI",
+    "client_secret": "CONFIGURE_VIA_SITE_CONFIG_OR_UI"
+  },
+  "api_role_permissions_matrix": {
+    "role": "GESuite Integration Bot",
+    "allowed_doctypes_rw": [
+      "Item Group",
+      "Item",
+      "Supplier",
+      "Contact",
+      "Address",
+      "Price List",
+      "Item Price",
+      "Material Request",
+      "Request for Quotation",
+      "Supplier Quotation",
+      "Project",
+      "Task",
+      "Quality Inspection",
+      "Integration Request"
+    ],
+    "draft_only_doctypes": [
+      "Quotation",
+      "Sales Order"
+    ],
+    "forbidden_external_exports": [
+      "GL Entry",
+      "Payment Ledger Entry"
+    ]
+  }
+}
