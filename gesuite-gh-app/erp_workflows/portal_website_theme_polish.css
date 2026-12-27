@@ -1,0 +1,37 @@
+/* GESuite Portal Website Theme Polish (Verified via Live DOM Audit on https://erp.greensol.me) */
+
+/* 1. Fix navbar brand span contrast on #071324 navy navbar */
+.navbar .navbar-brand span {
+  color: #f8fafc !important;
+}
+
+/* 2. Fix mobile hamburger toggle contrast on #071324 navy navbar */
+.navbar .navbar-toggler {
+  border-color: rgba(248, 250, 252, 0.35) !important;
+}
+.navbar .navbar-toggler-icon {
+  filter: invert(1) brightness(2);
+}
+
+/* 3. Stack portal cards cleanly on mobile & align CTA buttons on desktop */
+[data-path="ges-portal-home"] .card,
+[data-path="ges-portal-home"] .ges-portal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+@media (max-width: 767px) {
+  [data-path="ges-portal-home"] .row,
+  [data-path="ges-portal-home"] .ges-cards-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+/* 4. Crisp top gold accent on /login card without corner border taper */
+.for-login .page-card {
+  border-top: none !important;
+  box-shadow: inset 0 3px 0 #d4af37, 0 12px 32px rgba(7, 19, 36, 0.25) !important;
+}

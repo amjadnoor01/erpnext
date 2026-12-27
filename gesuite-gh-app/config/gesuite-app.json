@@ -1,0 +1,50 @@
+{
+  "app_id": 6398358,
+  "app_slug": "gesuite",
+  "installations": {
+    "org_green_energy_solutions_llc": 197535380,
+    "user_amjadnoor01": 197535712
+  },
+  "entity": {
+    "legal_name": "Green Energy Solutions LLC",
+    "cr": "1488383",
+    "vatin": "OM1100351063",
+    "jsrs": "OM114450",
+    "occi": "1175205",
+    "mod_id": "20298",
+    "outbound": "ceo@greensol.me",
+    "cc": "clientmanagement@greensol.me",
+    "currency": "OMR",
+    "decimal_places": 3,
+    "vat_rate_pct": 5.0
+  },
+  "planes": {
+    "erpnext_live": "https://erp.greensol.me",
+    "gcp_canonical": {
+      "name": "GESuite",
+      "project_id": "gesuite-cloud",
+      "project_number": "445738163686",
+      "wif_provider": "github-oidc",
+      "billing_enabled": false
+    },
+    "legacy_retired": {
+      "project_id": "gesuiteforward",
+      "project_number": "436981257125",
+      "status": "RETIRED_UNLINKED_SPARK_LOCKED",
+      "billing_enabled": false
+    }
+  },
+  "erpnext_api_endpoints": [
+    "gesuite.material_manager.laddered_search",
+    "gesuite.sku.alternate_discovery",
+    "gesuite.costing.landed_dhl_calc",
+    "gesuite.github.webhook"
+  ],
+  "hard_gates": {
+    "outbound_staged_only": true,
+    "auto_send_allowed": false,
+    "r31_external_blinding": true,
+    "r24_body_peek_only": true,
+    "no_blind_backend_restart": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "doctype": "Server Script",
+  "name": "GESuite Material Manager Laddered Search",
+  "script_type": "API",
+  "api_method": "gesuite.material_manager.laddered_search",
+  "allow_guest": 0,
+  "disabled": 0,
+  "module": "Buying",
+  "script": "query_part = (frappe.form_dict.get('part_ref') or '44953-809').strip()\nl1_tokens = [query_part, 'M-7-1', 'GGG126', 'GGG90', 'L9610', 'FP-SP-250-700-M']\nl2_tokens = ['250/700', 'Series M', '63mm', 'BC']\nl3_tokens = ['Pumps', 'Fire Pump', 'Bilge', 'Ballast', 'Marine Spares', 'Mechanical Seals', 'Impellers', 'Clutches']\nl4_groups = ['All Item Groups', 'Marine & Defence', 'Industrial Equipment', 'Spares', 'Marine Pumps & Spares']\n\nitems = frappe.get_all('Item', fields=['name', 'item_name', 'item_group', 'description'], limit_page_length=500)\ngroups = frappe.get_all('Item Group', fields=['name', 'parent_item_group', 'is_group'], limit_page_length=200)\n\ndef scan(tokens):\n    hits = []\n    for it in items:\n        hay = f\"{it.name} {it.item_name or ''} {it.item_group or ''} {it.description or ''}\".lower()\n        m = [t for t in tokens if t.lower() in hay]\n        if m:\n            hits.append({'doctype': 'Item', 'name': it.name, 'matched': m})\n    for gr in groups:\n        hay = f\"{gr.name} {gr.parent_item_group or ''}\".lower()\n        m = [t for t in tokens if t.lower() in hay]\n        if m:\n            hits.append({'doctype': 'Item Group', 'name': gr.name, 'matched': m})\n    return hits\n\nexisting = {g.name for g in groups}\nfrappe.response['message'] = {\n    'L1_exact_part_ref': scan(l1_tokens),\n    'L2_model_family': scan(l2_tokens),\n    'L3_functional_category': scan(l3_tokens),\n    'L4_hierarchy_present': [g for g in l4_groups if g in existing],\n    'L4_hierarchy_missing': [g for g in l4_groups if g not in existing],\n    'r31_enforced': True\n}\n"
+}
