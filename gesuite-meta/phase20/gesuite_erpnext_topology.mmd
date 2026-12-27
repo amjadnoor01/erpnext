@@ -1,0 +1,53 @@
+flowchart LR
+    subgraph GH["GitHub Convergence Hub — App 6398358 (gesuite)"]
+        APP["GitHub App 6398358\nOrg Install: 197535380\nUser Install: 197535712"]
+        REPO_ERP["amjadnoor01/erpnext\n(develop: gesuite-gh-app/, gesuite-agent/)"]
+        REPO_ORG["Green-Energy-Solutions-LLC/GESuite\n(Org Deployment & PROMOTE_TO_LIVE)"]
+        REPO_CP["amjadnoor01/GESuite-GH-ControlPlane\n(Shadow Governance & R31 Lock)"]
+        WF["GitHub Actions\ngesuite-app-s2c.yml\ngesuite-hq-guardrails.yml\nserver-tests-mariadb.yml"]
+        APP --> REPO_ERP
+        APP --> REPO_ORG
+        APP --> REPO_CP
+        REPO_ERP --> WF
+    end
+
+    subgraph FW["R31 Firewall & Auth Spine"]
+        AUTH["load_erp_auth.py\nEnv -> Mac Keychain -> GCP SM -> Shadow"]
+        R31["R31 Source-Blinding Gate\nExternal Hits = 0 ('our Solution')\nInternal permlevel=1 Only"]
+        GATE["Hard Outbound Gate\nstaged_only=true\nRequires [RECEIPT] + GO"]
+    end
+
+    subgraph ERP["Live ERPNext v15.45.0 (https://erp.greensol.me)"]
+        M1["1. Accounting\n(OAB OMR 3dp, 5% VAT)"]
+        M2["2. Buying\n(RFQ, SQ, PO, 11 Portals)"]
+        M3["3. Selling\n(Quotation, SO, DN)"]
+        M4["4. Stock\n(Item Group, Item, BOM)"]
+        M5["5. Assets\n(Register & Certs)"]
+        M6["6. Projects\n(PROJ-9TOWERS, PROJ-MOD-01)"]
+        M7["7. CRM\n(Lead, Opportunity, Intake)"]
+        M8["8. Manufacturing\n(BOM, Work Order, UAE Unit)"]
+        M9["9. Quality\n(QI, T-03 MTC, T-06 NDT)"]
+        M10["10. HR & Payroll\n(Roster & Utilization)"]
+        M11["11. Subcontracting\n(Free-Issue Rods/Plates)"]
+    end
+
+    subgraph CLOUD["GCP Canonical Plane (gesuite-cloud / 445738163686)"]
+        BQ["BigQuery Analytics Mirror\n(Read-Only R31-Blinded KPIs)"]
+        RUN["GESuite Command UI\n(Cloud Run + ERPNext Desk)"]
+        MAIL["Mailboxes\nBuying: suppliermanagement@greensol.me\nExec CC: ceo@greensol.me\nClient: clientmanagement@greensol.me"]
+    end
+
+    WF --> AUTH --> ERP
+    M2 --> R31
+    M3 --> R31
+    M7 --> R31
+    M9 --> R31
+    R31 --> GATE --> MAIL
+    M1 --> BQ
+    M4 --> BQ
+    M6 --> BQ
+    M8 --> BQ
+    M10 --> BQ
+    M11 --> BQ
+    M5 --> BQ
+    BQ --> RUN

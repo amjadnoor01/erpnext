@@ -1,0 +1,142 @@
+{
+  "schema": "gesuite-antigravity-bite-commands-v1",
+  "generated_at": "2026-12-27T19:16:00Z",
+  "purpose": "Idempotent, bite-sized commands for Antigravity self-use to hydrate, audit, and operate ERPNext 1-11 modules without monolithic prompts.",
+  "canonical_hub": {
+    "github_app_id": 6398358,
+    "org_install_id": 197535380,
+    "user_install_id": 197535712,
+    "erpnext_url": "https://erp.greensol.me",
+    "buying_mailbox": "suppliermanagement@greensol.me",
+    "executive_cc": "ceo@greensol.me",
+    "client_cc": "clientmanagement@greensol.me"
+  },
+  "commands": [
+    {
+      "action_id": "CMD-01-AUTH-PING",
+      "module": "Platform",
+      "plane": "erpnext_runtime",
+      "r31_scope": "INTERNAL_ZERO_ECHO",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-agent/load_erp_auth.py && curl -sS https://erp.greensol.me/api/method/ping",
+      "expected_receipt": "JSON auth status (source, authenticated, mail_channel) + HTTP 200 pong"
+    },
+    {
+      "action_id": "CMD-02-STOCK-LADDER-AUDIT",
+      "module": "Stock",
+      "plane": "erpnext_catalog",
+      "r31_scope": "R31_BLINDED_CLIENT_DESC",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-agent/material_manager.py",
+      "expected_receipt": "L1-L4 laddered search report + Item Group hierarchy verification"
+    },
+    {
+      "action_id": "CMD-03-BUYING-CATALOG-VALIDATE",
+      "module": "Buying",
+      "plane": "erpnext_catalog",
+      "r31_scope": "INTERNAL_PERMLEVEL_1_SPLIT",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-gh-app/src/marine_catalog_ingestor.py",
+      "expected_receipt": "status=VALID, stock_items>=9, suppliers>=7, r31_client_facing_hits=0"
+    },
+    {
+      "action_id": "CMD-04-BUYING-RFQ-VALIDATE",
+      "module": "Buying",
+      "plane": "erpnext_buying",
+      "r31_scope": "ZERO_CLIENT_URGENCY_BRAND_LEAK",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-gh-app/src/supplier_rfq_stager.py",
+      "expected_receipt": "status=STAGED_VALID, 7/7 dispatches, client_leaks=0, urgency_hits=0, oem_brand_hype_hits=0"
+    },
+    {
+      "action_id": "CMD-05-BUYING-RFQ-DISPATCH",
+      "module": "Buying",
+      "plane": "erpnext_outbound_mail",
+      "r31_scope": "ZERO_CLIENT_LEAK",
+      "requires_go": true,
+      "command_or_endpoint": "python3 gesuite-gh-app/src/dispatch_and_monitor_rfqs.py --execute",
+      "expected_receipt": "LIVE_DISPATCHED_AND_LOGGED (emails_sent=6 from suppliermanagement@greensol.me CC ceo@greensol.me) or BLOCKED_NO_LIVE_ERP_AUTH"
+    },
+    {
+      "action_id": "CMD-06-BUYING-RFQ-MONITOR",
+      "module": "Buying",
+      "plane": "erpnext_buying",
+      "r31_scope": "INTERNAL_PERMLEVEL_1",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-gh-app/src/dispatch_and_monitor_rfqs.py --monitor --rfq GES-RFQ-2026-FP-44953-809-SUP",
+      "expected_receipt": "Email Queue statuses, incoming supplier Communications, linked Supplier Quotations"
+    },
+    {
+      "action_id": "CMD-07-SELLING-LANDED-COST",
+      "module": "Selling",
+      "plane": "erpnext_costing",
+      "r31_scope": "R31_BLINDED_OUR_SOLUTION",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-gh-app/src/landed_cost_engine.py",
+      "expected_receipt": "OMR 3dp breakdown: base + DHL + duty + 5% VAT + 10% p.a. duration financing"
+    },
+    {
+      "action_id": "CMD-08-CRM-INTAKE-CHECK",
+      "module": "CRM",
+      "plane": "erpnext_portal",
+      "r31_scope": "CLIENT_SAFE_PUBLIC",
+      "requires_go": false,
+      "command_or_endpoint": "curl -sI https://erp.greensol.me/client-rfq-intake/new | head -n 5",
+      "expected_receipt": "HTTP/2 200 on /client-rfq-intake/new with Navy/Gold theme intact"
+    },
+    {
+      "action_id": "CMD-09-PROJECTS-MFG-SUBCONTRACT",
+      "module": "Projects",
+      "plane": "erpnext_wbs_mfg",
+      "r31_scope": "CLIENT_SAFE_SCOPE_ONLY",
+      "requires_go": false,
+      "command_or_endpoint": "python3 -c \"import json; d=json.load(open('docs/gesuite/dashboard_state.json')); print(d['projects_summary'] if 'projects_summary' in d else list(d.keys()))\"",
+      "expected_receipt": "PROJ-9TOWERS 14-task WBS, MFG-UNIT-UAE-MMW-01, Free-Issue Subcontracting verified"
+    },
+    {
+      "action_id": "CMD-10-QUALITY-HOLDS-CHECK",
+      "module": "Quality Management",
+      "plane": "erpnext_qa",
+      "r31_scope": "R31_BLINDED_MAS",
+      "requires_go": false,
+      "command_or_endpoint": "python3 -m unittest gesuite-agent/tests/test_swarm_contracts.py -k test_engineering_qa_holds_and_promote_to_live_gate",
+      "expected_receipt": "T-03 MTC and T-06 Weld NDT gate status verified"
+    },
+    {
+      "action_id": "CMD-11-ACCOUNTING-OAB-VAT",
+      "module": "Accounting",
+      "plane": "erpnext_finance",
+      "r31_scope": "AGGREGATE_ONLY_NO_RAW_GL",
+      "requires_go": false,
+      "command_or_endpoint": "python3 -m unittest gesuite-agent/tests/test_swarm_contracts.py -k test_accounting_oab_reconciliation_and_platform_contracts",
+      "expected_receipt": "OAB OMR 77,336.950 (0.000 var) and 5.0% Oman VAT invariants PASS"
+    },
+    {
+      "action_id": "CMD-12-ASSETS-HR-SUBCONTRACT-COVERAGE",
+      "module": "Assets, Manufacturing, HR & Payroll, Subcontracting",
+      "plane": "erpnext_erp_suite",
+      "r31_scope": "AGGREGATE_AND_BLINDED",
+      "requires_go": false,
+      "command_or_endpoint": "python3 gesuite-gh-app/src/phase20_validator.py",
+      "expected_receipt": "All 11 ERPNext modules mapped in topology + bite-commands, zero plaintext secrets"
+    },
+    {
+      "action_id": "CMD-13-GITHUB-APP-CI-SUITE",
+      "module": "GitHub App 6398358",
+      "plane": "github_control_plane",
+      "r31_scope": "R31_ZERO_LEAK_CI",
+      "requires_go": false,
+      "command_or_endpoint": "python3 -m unittest discover -s gesuite-gh-app/tests -v && python3 -m unittest discover -s gesuite-agent/tests -v",
+      "expected_receipt": "100% unit tests PASS and ruff clean"
+    },
+    {
+      "action_id": "CMD-14-ERPNEXT-HOST-IMPORT",
+      "module": "Buying",
+      "plane": "erpnext_host_bench",
+      "r31_scope": "INTERNAL_PERMLEVEL_1",
+      "requires_go": true,
+      "command_or_endpoint": "bench --site erp.greensol.me import-doc gesuite-gh-app/erp_workflows/marine_catalog_master_ingestion.json && bench --site erp.greensol.me clear-cache",
+      "expected_receipt": "Masters imported on erp.greensol.me with in-process cache clear (zero container restart)"
+    }
+  ]
+}
