@@ -1,0 +1,17 @@
+{
+  "schema": "gesuite-phase22-auth-readiness-v1",
+  "revision": "Rev 22.0",
+  "captured_at": "2026-12-27T19:31:39Z",
+  "plaintext_secrets_echoed": false,
+  "probes": [
+    {"target": "https://erp.greensol.me/api/method/ping", "source": "curl", "http_status": 200, "status": "ONLINE"},
+    {"target": "https://erp.greensol.me/api/method/gesuite.github.webhook", "source": "curl", "http_status": 417, "status": "FIXTURE_READY_IMPORT_ON_HOST"},
+    {"target": "https://erp.greensol.me/api/method/gesuite.github.callback", "source": "curl", "http_status": 417, "status": "FIXTURE_READY_IMPORT_ON_HOST"},
+    {"target": "erp.greensol.me API Key/Secret", "source": "load_erp_auth.py", "http_status": null, "status": "NOT_CONFIGURED_IN_REMOTE_VM_USE_MAC_KEYCHAIN"},
+    {"target": "amjadnoor01/erpnext", "source": "gh_cli", "http_status": 200, "status": "ADMIN_CONNECTED"},
+    {"target": "Green-Energy-Solutions-LLC/GESuite", "source": "gh_cli", "http_status": 404, "status": "TOKEN_SCOPE_GAP"},
+    {"target": "amjadnoor01/GESuite-GH-ControlPlane", "source": "gh_cli", "http_status": 403, "status": "TOKEN_SCOPE_GAP"},
+    {"target": "GitHub App 6398358 Private Key & Webhook Secret", "source": "env_check", "http_status": null, "status": "NOT_CONFIGURED_IN_REMOTE_VM"},
+    {"target": "Gmail Plugin (suppliermanagement@greensol.me / ceo@greensol.me)", "source": "plugin_check", "http_status": null, "status": "MANUAL_AUTH_REQUIRED"}
+  ]
+}

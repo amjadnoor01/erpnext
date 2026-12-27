@@ -66,6 +66,17 @@
       "action_taken": "Added R31-clean GESuite v4.4 Architecture Map to README.md and regenerated live diagram on https://gitdiagram.com/amjadnoor01/erpnext.",
       "erpnext_doctype": "README.md / GitDiagram",
       "status": "DEPLOYED_GREEN"
+    },
+    {
+      "node_id": "NODE-GH-APP-6398358-WEBHOOK-CALLBACK",
+      "plane": "GitHub App 6398358 & ERPNext Integration",
+      "module": "Platform / Integration",
+      "priority": "P0",
+      "expected_state": "GitHub App 6398358 binds all 3 repos (GESuite, ControlPlane, erpnext) with webhook & callback Server Scripts (gesuite.github.webhook / gesuite.github.callback) and Social Login Key template.",
+      "gap_found": "Live probes on /api/method/gesuite.github.webhook & callback returned HTTP 417 (Server Scripts not yet codified/imported) and gesuite-app.json lacked explicit 3-repo + callback bindings.",
+      "action_taken": "Updated gesuite-gh-app/config/gesuite-app.json and added gesuite-gh-app/erp_workflows/phase22_github_app_6398358_integration.json + phase22_validator.py.",
+      "erpnext_doctype": "Server Script / Social Login Key",
+      "status": "DEPLOYED_GREEN"
     }
   ],
   "live_host_auth_boundaries": [

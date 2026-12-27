@@ -13,11 +13,20 @@
     "occi": "1175205",
     "mod_id": "20298",
     "outbound": "ceo@greensol.me",
+    "buying_mailbox": "suppliermanagement@greensol.me",
     "cc": "clientmanagement@greensol.me",
     "currency": "OMR",
     "decimal_places": 3,
     "vat_rate_pct": 5.0
   },
+  "repositories": [
+    "Green-Energy-Solutions-LLC/GESuite",
+    "amjadnoor01/GESuite-GH-ControlPlane",
+    "amjadnoor01/erpnext"
+  ],
+  "webhook_url": "https://erp.greensol.me/api/method/gesuite.github.webhook",
+  "callback_url": "https://erp.greensol.me/api/method/gesuite.github.callback",
+  "converged_workflow": ".github/workflows/gesuite-app-s2c.yml",
   "planes": {
     "erpnext_live": "https://erp.greensol.me",
     "gcp_canonical": {
@@ -38,7 +47,8 @@
     "gesuite.material_manager.laddered_search",
     "gesuite.sku.alternate_discovery",
     "gesuite.costing.landed_dhl_calc",
-    "gesuite.github.webhook"
+    "gesuite.github.webhook",
+    "gesuite.github.callback"
   ],
   "hard_gates": {
     "outbound_staged_only": true,
