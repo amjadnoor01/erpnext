@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" font-family="Inter, Arial, sans-serif">
+  <rect width="1280" height="760" fill="#071324"/>
+  <rect x="20" y="18" width="1240" height="58" rx="8" fill="#0b2545" stroke="#c59b27" stroke-width="2"/>
+  <text x="42" y="46" fill="#d4af37" font-size="20" font-weight="700">GESUITE SINGULARITY — ERPNEXT 1-11 &amp; GITHUB APP 6398358 TOPOLOGY</text>
+  <text x="42" y="66" fill="#cbd5e1" font-size="12">Green Energy Solutions LLC (CR 1488383 · VATIN OM1100351063 · Muscat, Oman) · R31_HITS=0 · gesuiteforward RETIRED_UNLINKED_SPARK_LOCKED</text>
+
+  <!-- GitHub Convergence Hub -->
+  <rect x="24" y="96" width="330" height="290" rx="8" fill="#0b2545" stroke="#c59b27" stroke-width="1.5"/>
+  <text x="40" y="122" fill="#d4af37" font-size="14" font-weight="700">GITHUB CONVERGENCE HUB</text>
+  <rect x="40" y="136" width="298" height="54" rx="6" fill="#13345e" stroke="#60a5fa"/>
+  <text x="52" y="158" fill="#ffffff" font-size="13" font-weight="600">GitHub App 6398358 (gesuite)</text>
+  <text x="52" y="177" fill="#93c5fd" font-size="11">Org Install: 197535380 · User Install: 197535712</text>
+  <rect x="40" y="202" width="298" height="44" rx="6" fill="#0f2b4d" stroke="#334155"/>
+  <text x="52" y="222" fill="#f8fafc" font-size="12">amjadnoor01/erpnext (develop · gesuite-gh-app/)</text>
+  <text x="52" y="238" fill="#94a3b8" font-size="10">PR #1-#7 merged · 19/19 unit tests + ruff</text>
+  <rect x="40" y="256" width="298" height="38" rx="6" fill="#0f2b4d" stroke="#334155"/>
+  <text x="52" y="280" fill="#f8fafc" font-size="12">Green-Energy-Solutions-LLC/GESuite</text>
+  <rect x="40" y="304" width="298" height="38" rx="6" fill="#0f2b4d" stroke="#334155"/>
+  <text x="52" y="328" fill="#f8fafc" font-size="12">amjadnoor01/GESuite-GH-ControlPlane</text>
+  <text x="40" y="368" fill="#cbd5e1" font-size="11">CI: gesuite-app-s2c.yml · gesuite-hq-guardrails.yml</text>
+
+  <!-- R31 & Auth Spine -->
+  <rect x="24" y="406" width="330" height="328" rx="8" fill="#0b2545" stroke="#c59b27" stroke-width="1.5"/>
+  <text x="40" y="432" fill="#d4af37" font-size="14" font-weight="700">AUTH, R31 FIREWALL &amp; OUTBOUND GATES</text>
+  <rect x="40" y="448" width="298" height="62" rx="6" fill="#13345e" stroke="#38bdf8"/>
+  <text x="52" y="470" fill="#ffffff" font-size="12" font-weight="600">load_erp_auth.py (Zero-Echo)</text>
+  <text x="52" y="490" fill="#bae6fd" font-size="11">Env -&gt; Mac Keychain -&gt; GCP SM -&gt; Shadow</text>
+  <rect x="40" y="524" width="298" height="72" rx="6" fill="#2a1c0a" stroke="#c59b27"/>
+  <text x="52" y="546" fill="#fcd34d" font-size="12" font-weight="600">R31 Source-Blinding Firewall</text>
+  <text x="52" y="566" fill="#fef3c7" font-size="11">External Hits = 0 ('our Solution' only)</text>
+  <text x="52" y="584" fill="#fef3c7" font-size="11">OEM/Buy Prices restricted to permlevel=1</text>
+  <rect x="40" y="610" width="298" height="106" rx="6" fill="#1e293b" stroke="#f87171"/>
+  <text x="52" y="632" fill="#fca5a5" font-size="12" font-weight="600">Hard Outbound Gate ([RECEIPT] + GO)</text>
+  <text x="52" y="652" fill="#e2e8f0" font-size="11">Buying: suppliermanagement@greensol.me</text>
+  <text x="52" y="670" fill="#e2e8f0" font-size="11">Exec CC: ceo@greensol.me</text>
+  <text x="52" y="688" fill="#e2e8f0" font-size="11">Client Desk: clientmanagement@greensol.me</text>
+  <text x="52" y="706" fill="#94a3b8" font-size="10">R24 Mail Guard: BODY.PEEK[] only · staged_only=true</text>
+
+  <!-- ERPNext 1-11 Modules -->
+  <rect x="386" y="96" width="520" height="638" rx="8" fill="#0b2545" stroke="#c59b27" stroke-width="1.5"/>
+  <text x="404" y="122" fill="#d4af37" font-size="14" font-weight="700">ERPNEXT v15.45.0 MODULES 1-11 (https://erp.greensol.me)</text>
+
+  <g font-size="11.5" fill="#f8fafc">
+    <rect x="404" y="138" width="236" height="84" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="416" y="158" fill="#d4af37" font-weight="700">1. Accounting</text>
+    <text x="416" y="176">OAB OMR 77,336.950 (0.000 var)</text>
+    <text x="416" y="194">5.0% Oman VAT · 3dp OMR</text>
+    <text x="416" y="212" fill="#94a3b8">No raw GL dumps externally</text>
+
+    <rect x="652" y="138" width="236" height="84" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="664" y="158" fill="#d4af37" font-weight="700">2. Buying &amp; 11 Portals</text>
+    <text x="664" y="176">Direct GES Oman RFQs &amp; SQs</text>
+    <text x="664" y="194">dispatch_and_monitor_rfqs.py</text>
+    <text x="664" y="212" fill="#94a3b8">GBP / USD / AED -&gt; OMR 3dp</text>
+
+    <rect x="404" y="234" width="236" height="84" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="416" y="254" fill="#d4af37" font-weight="700">3. Selling</text>
+    <text x="416" y="272">REV0 Frozen (OMR 7,900.000)</text>
+    <text x="416" y="290">REV1 9 Towers · RNO Marine</text>
+    <text x="416" y="308" fill="#94a3b8">Navy/Gold Print Formats</text>
+
+    <rect x="652" y="234" width="236" height="84" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="664" y="254" fill="#d4af37" font-weight="700">4. Stock &amp; Catalog</text>
+    <text x="664" y="272">L1-L4 Material Manager</text>
+    <text x="664" y="290">Stock-Only Parent-Child BOMs</text>
+    <text x="664" y="308" fill="#94a3b8">FP-SP-250-700-M + Spares</text>
+
+    <rect x="404" y="330" width="236" height="74" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="416" y="350" fill="#d4af37" font-weight="700">5. Assets</text>
+    <text x="416" y="368">Asset Register &amp; Calibration</text>
+    <text x="416" y="386" fill="#94a3b8">Hide internal rebates</text>
+
+    <rect x="652" y="330" width="236" height="74" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="664" y="350" fill="#d4af37" font-weight="700">6. Projects &amp; WBS</text>
+    <text x="664" y="368">PROJ-9TOWERS (14 Tasks)</text>
+    <text x="664" y="386" fill="#94a3b8">PROJ-MOD-01 · PROJ-0008</text>
+
+    <rect x="404" y="416" width="236" height="74" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="416" y="436" fill="#d4af37" font-weight="700">7. CRM &amp; Intake</text>
+    <text x="416" y="454">/client-rfq-intake Portal</text>
+    <text x="416" y="472" fill="#94a3b8">CC clientmanagement@greensol.me</text>
+
+    <rect x="652" y="416" width="236" height="74" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="664" y="436" fill="#d4af37" font-weight="700">8. Manufacturing</text>
+    <text x="664" y="454">MFG-UNIT-UAE-MMW-01</text>
+    <text x="664" y="472" fill="#94a3b8">BOMs, Work Orders, Job Cards</text>
+
+    <rect x="404" y="502" width="236" height="74" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="416" y="522" fill="#d4af37" font-weight="700">9. Quality Management</text>
+    <text x="416" y="540">T-03 MTC &amp; T-06 Weld NDT</text>
+    <text x="416" y="558" fill="#94a3b8">EN 10204 3.1/3.2 · MAS / COC</text>
+
+    <rect x="652" y="502" width="236" height="74" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="664" y="522" fill="#d4af37" font-weight="700">10. HR &amp; Payroll</text>
+    <text x="664" y="540">Allocation &amp; Utilization</text>
+    <text x="664" y="558" fill="#94a3b8">Aggregate counts only</text>
+
+    <rect x="404" y="588" width="484" height="72" rx="6" fill="#13345e" stroke="#475569"/>
+    <text x="416" y="608" fill="#d4af37" font-weight="700">11. Subcontracting &amp; Landed Cost Engine</text>
+    <text x="416" y="628">Free-Issue Rods/Plates (Mian Maqsood UAE) + DHL Door-to-Door + 10% p.a. Duration Financing</text>
+    <text x="416" y="646" fill="#94a3b8">landed_cost_engine.py · OMR 3dp + 5% VAT + MOD Duty Exemption</text>
+  </g>
+  <text x="404" y="704" fill="#94a3b8" font-size="11">Container Lock: frappe_docker-backend-1 (no blind restart; use bench clear-cache / API)</text>
+
+  <!-- GCP & Antigravity Plane -->
+  <rect x="938" y="96" width="318" height="638" rx="8" fill="#0b2545" stroke="#c59b27" stroke-width="1.5"/>
+  <text x="954" y="122" fill="#d4af37" font-size="14" font-weight="700">GCP &amp; ANTIGRAVITY PLANE</text>
+  <rect x="954" y="138" width="286" height="124" rx="6" fill="#13345e" stroke="#34d399"/>
+  <text x="966" y="160" fill="#6ee7b7" font-size="13" font-weight="700">GCP Project: gesuite-cloud</text>
+  <text x="966" y="180" fill="#f8fafc" font-size="11.5">Project No: 445738163686</text>
+  <text x="966" y="198" fill="#f8fafc" font-size="11.5">BigQuery Read-Only Mirror (R31)</text>
+  <text x="966" y="216" fill="#f8fafc" font-size="11.5">WIF OIDC: github-oidc</text>
+  <text x="966" y="234" fill="#94a3b8" font-size="10.5">gesuiteforward: RETIRED_SPARK_LOCKED</text>
+
+  <rect x="954" y="280" width="286" height="148" rx="6" fill="#13345e" stroke="#c59b27"/>
+  <text x="966" y="302" fill="#d4af37" font-size="13" font-weight="700">GESuite Command &amp; Dashboards</text>
+  <text x="966" y="324" fill="#f8fafc" font-size="11.5">Cloud Run: gesuite-app (us-east1)</text>
+  <text x="966" y="344" fill="#f8fafc" font-size="11.5">ERPNext Desk: /app/gesuite-command</text>
+  <text x="966" y="364" fill="#f8fafc" font-size="11.5">Portal Theme: Navy #0b2545 / Gold</text>
+  <text x="966" y="384" fill="#f8fafc" font-size="11.5">4 Live Planes: Selling, Buying, WBS, BQ</text>
+  <text x="966" y="404" fill="#94a3b8" font-size="10.5">Zero raw GL or supplier margins</text>
+
+  <rect x="954" y="446" width="286" height="266" rx="6" fill="#0f2b4d" stroke="#60a5fa"/>
+  <text x="966" y="468" fill="#93c5fd" font-size="13" font-weight="700">Antigravity Bite-Command Pack</text>
+  <text x="966" y="490" fill="#f8fafc" font-size="11">antigravity_bite_commands.json</text>
+  <text x="966" y="514" fill="#cbd5e1" font-size="11">• CMD-01: Ping &amp; Auth Check</text>
+  <text x="966" y="534" fill="#cbd5e1" font-size="11">• CMD-02: L1-L4 Catalog Audit</text>
+  <text x="966" y="554" fill="#cbd5e1" font-size="11">• CMD-03: Ingest Marine Masters</text>
+  <text x="966" y="574" fill="#cbd5e1" font-size="11">• CMD-04: Validate Staged RFQs</text>
+  <text x="966" y="594" fill="#cbd5e1" font-size="11">• CMD-05: Dispatch RFQs (GO Gate)</text>
+  <text x="966" y="614" fill="#cbd5e1" font-size="11">• CMD-06: Monitor RFQ Replies</text>
+  <text x="966" y="634" fill="#cbd5e1" font-size="11">• CMD-07: Landed Cost OMR 3dp</text>
+  <text x="966" y="654" fill="#cbd5e1" font-size="11">• CMD-08: QA Holds &amp; Subcontract</text>
+  <text x="966" y="674" fill="#cbd5e1" font-size="11">• CMD-09: Accounting &amp; BQ Sync</text>
+  <text x="966" y="694" fill="#cbd5e1" font-size="11">• CMD-10: R31 &amp; Secret Gate Scan</text>
+
+  <!-- Connector Arrows -->
+  <line x1="354" y1="220" x2="386" y2="220" stroke="#c59b27" stroke-width="2.5"/>
+  <line x1="354" y1="540" x2="386" y2="540" stroke="#c59b27" stroke-width="2.5"/>
+  <line x1="906" y1="240" x2="938" y2="240" stroke="#34d399" stroke-width="2.5"/>
+  <line x1="906" y1="540" x2="938" y2="540" stroke="#60a5fa" stroke-width="2.5"/>
+</svg>
