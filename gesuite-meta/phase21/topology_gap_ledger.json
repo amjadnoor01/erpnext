@@ -1,0 +1,83 @@
+{
+  "schema": "gesuite-phase21-topology-gap-ledger-v1",
+  "revision": "Rev 21.0",
+  "generated_at": "2026-12-27T19:26:00Z",
+  "source_topology": "gesuite-meta/phase20/gesuite_erpnext_topology.mmd",
+  "gitdiagram_url": "https://gitdiagram.com/amjadnoor01/erpnext",
+  "hard_locks": {
+    "r31_external_hits": 0,
+    "r24_body_peek_only": true,
+    "gesuiteforward_spark_locked": true,
+    "frappe_docker_no_blind_restart": true,
+    "auto_send_allowed": false
+  },
+  "gaps_closed": [
+    {
+      "node_id": "NODE-P2P-SUPPLIER-INTAKE",
+      "plane": "Buying & 11 Portals",
+      "module": "Buying",
+      "priority": "P0",
+      "expected_state": "GES-RFQ-2026-FP-44953-809-SUP linked to Supplier Quotation intake fields, separate pump vs. repair kit evaluation, and R31 waiver guard (no fabricated supplier prices).",
+      "gap_found": "Supplier Quotation intake custom fields (curves_attached, ga_drawing_attached, top_port_retrofit_verified, separate_kit_quoted, r31_waiver_checked) were not yet codified in ERPNext fixture.",
+      "action_taken": "Added Supplier Quotation intake custom fields & R31 pre-PO guard in gesuite-gh-app/erp_workflows/phase21_erpnext_expansion.json.",
+      "erpnext_doctype": "Supplier Quotation",
+      "status": "DEPLOYED_GREEN"
+    },
+    {
+      "node_id": "NODE-CRM-SELLING-CLM",
+      "plane": "Selling, Buying & CRM",
+      "module": "Selling / CRM",
+      "priority": "P0",
+      "expected_state": "TC-* obligation/expiry tracking wired and SAL-QTN-2026-00039 / SAL-ORD-2026-00026 draft gates enforced (docstatus=0 until explicit CEO GO).",
+      "gap_found": "TC-* contract obligation expiry tracker and draft-lock gates for SAL-QTN-2026-00039 & SAL-ORD-2026-00026 were missing from repo workflow fixtures.",
+      "action_taken": "Codified TC-* obligation/expiry custom fields and docstatus=0 draft gates for SAL-QTN-2026-00039 & SAL-ORD-2026-00026 in phase21_erpnext_expansion.json.",
+      "erpnext_doctype": "Quotation / Sales Order",
+      "status": "DEPLOYED_GREEN"
+    },
+    {
+      "node_id": "NODE-PROJ-MFG-QA-ASSETS",
+      "plane": "Stock, Mfg, Projects, Quality & Assets",
+      "module": "Projects / Manufacturing / Quality / Assets",
+      "priority": "P1",
+      "expected_state": "PROJ-MOD-01 & PROJ-9TOWERS WBS aligned with BOM/QI hooks, T-03 MTC & T-06 Weld NDT holds, and bearing_housing_serial_required=1 on FP-SP-250-700-M.",
+      "gap_found": "Cross-module link between PROJ-MOD-01, FP-SP-250-700-M bearing_housing_serial_required=1, and PROJ-9TOWERS QI gates needed unified expansion fixture.",
+      "action_taken": "Unified PROJ-MOD-01 & PROJ-9TOWERS WBS hooks, BOM/QI inspection checks, and bearing_housing_serial_required=1 in phase21_erpnext_expansion.json.",
+      "erpnext_doctype": "Project / Quality Inspection / Item",
+      "status": "DEPLOYED_GREEN"
+    },
+    {
+      "node_id": "NODE-ACC-VAT-BQ-SYNC",
+      "plane": "Accounting & GCP gesuite-cloud",
+      "module": "Accounting / BigQuery",
+      "priority": "P1",
+      "expected_state": "Oman VAT 5.0%, OMR 3-decimal rounding, Email Queue bad-count = 0 check, and BigQuery greensol_erp freshness stamp on gesuite-cloud.",
+      "gap_found": "Unified Accounting/BQ freshness & Email Queue health contract not yet bundled into Phase 21 validator.",
+      "action_taken": "Added VAT 5.0% / OMR 3dp invariant, Email Queue bad_count=0 guard, and BigQuery greensol_erp freshness contract in phase21_erpnext_expansion.json & phase21_validator.py.",
+      "erpnext_doctype": "Sales Taxes and Charges Template / Email Queue",
+      "status": "DEPLOYED_GREEN"
+    },
+    {
+      "node_id": "NODE-GITDIAGRAM-LIVE-INDEX",
+      "plane": "GitHub App 6398358 & Docs",
+      "module": "Platform",
+      "priority": "P0",
+      "expected_state": "https://gitdiagram.com/amjadnoor01/erpnext indexes GESuite v4.4 spine (gesuite-gh-app/, gesuite-agent/, Modules 1-11, R31 Firewall, GCP gesuite-cloud) directly on the live GitDiagram page.",
+      "gap_found": "Vanilla GitDiagram only showed 16 stock ERPNext nodes because README.md did not surface the GESuite v4.4 convergence architecture at the top.",
+      "action_taken": "Added R31-clean GESuite v4.4 Architecture Map to README.md and regenerated live diagram on https://gitdiagram.com/amjadnoor01/erpnext.",
+      "erpnext_doctype": "README.md / GitDiagram",
+      "status": "DEPLOYED_GREEN"
+    }
+  ],
+  "live_host_auth_boundaries": [
+    {
+      "target": "https://erp.greensol.me/api/resource/*",
+      "status": "REMOTE_VM_NO_KEYCHAIN",
+      "note": "Ping HTTP 200; macOS Keychain gesuite-erpnext-live-api is local to Mac host. Apply fixtures via bench import-doc or Mac Keychain runner."
+    },
+    {
+      "target": "Green-Energy-Solutions-LLC/GESuite",
+      "status": "TOKEN_SCOPE_GAP_404",
+      "note": "Org repo outside current GitHub App token scope; tracked in scope_gaps[] without blocking amjadnoor01/erpnext develop."
+    }
+  ]
+}

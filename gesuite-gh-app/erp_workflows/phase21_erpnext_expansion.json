@@ -1,0 +1,79 @@
+{
+  "schema": "gesuite-phase21-erpnext-expansion-v1",
+  "revision": "Rev 21.0",
+  "generated_at": "2026-12-27T19:26:00Z",
+  "company": "Green Energy Solutions LLC",
+  "currency": "OMR",
+  "currency_precision": 3,
+  "oman_vat_rate_pct": 5.0,
+  "p2p_supplier_intake": {
+    "linked_rfq": "GES-RFQ-2026-FP-44953-809-SUP",
+    "doctype": "Supplier Quotation",
+    "r31_waiver_guard_enabled": true,
+    "allow_fabricated_prices": false,
+    "custom_fields": [
+      {"fieldname": "ges_curves_pdf_attached", "fieldtype": "Check", "label": "Pump Curves PDF Attached", "permlevel": 1},
+      {"fieldname": "ges_ga_drawing_attached", "fieldtype": "Check", "label": "GA Dimensional Drawing Attached", "permlevel": 1},
+      {"fieldname": "ges_top_port_retrofit_verified", "fieldtype": "Check", "label": "63mm Top-Port Retrofit Verified", "permlevel": 1},
+      {"fieldname": "ges_separate_kit_quoted", "fieldtype": "Check", "label": "Repair Kit Quoted Separately", "permlevel": 1},
+      {"fieldname": "ges_r31_waiver_verified", "fieldtype": "Check", "label": "R31 Source-Blinding Verified", "permlevel": 1}
+    ]
+  },
+  "crm_selling_clm": {
+    "clm_obligation_prefix": "TC-*",
+    "obligation_fields": [
+      {"fieldname": "ges_tc_obligation_code", "fieldtype": "Data", "label": "CLM Obligation Ref (TC-*)"},
+      {"fieldname": "ges_tc_expiry_date", "fieldtype": "Date", "label": "CLM Obligation Expiry Date"},
+      {"fieldname": "ges_tc_status", "fieldtype": "Select", "options": "Draft\nActive\nExpiring_30d\nExpired\nClosed"}
+    ],
+    "draft_gates": [
+      {
+        "doctype": "Quotation",
+        "name": "SAL-QTN-2026-00039",
+        "docstatus": 0,
+        "staged_only": true,
+        "requires_ceo_go": true,
+        "outbound_from": "ceo@greensol.me",
+        "cc": ["clientmanagement@greensol.me"],
+        "client_safe_phrasing": "our Solution"
+      },
+      {
+        "doctype": "Sales Order",
+        "name": "SAL-ORD-2026-00026",
+        "docstatus": 0,
+        "staged_only": true,
+        "requires_ceo_go": true,
+        "outbound_from": "ceo@greensol.me",
+        "cc": ["clientmanagement@greensol.me"],
+        "client_safe_phrasing": "our Solution"
+      }
+    ]
+  },
+  "projects_mfg_quality_assets": {
+    "projects": [
+      {
+        "project": "PROJ-MOD-01",
+        "primary_item": "FP-SP-250-700-M",
+        "bearing_housing_serial_required": 1,
+        "qi_gate": "Verify bearing housing serial + motor nameplate before PO release"
+      },
+      {
+        "project": "PROJ-9TOWERS",
+        "wbs_task_count": 14,
+        "mfg_unit": "MFG-UNIT-UAE-MMW-01",
+        "subcontracting_mode": "FREE_ISSUE_RODS_AND_PLATES",
+        "qa_holds": ["T-03 MTC", "T-06 Weld NDT"]
+      }
+    ]
+  },
+  "accounting_and_bq_sync": {
+    "oab_net_balance_omr": 77336.95,
+    "oab_variance_omr": 0.0,
+    "vat_rate_pct": 5.0,
+    "omr_decimals": 3,
+    "email_queue_bad_count_max": 0,
+    "bigquery_dataset": "gesuite-cloud.greensol_erp",
+    "bigquery_freshness_sla_hours": 24,
+    "r31_raw_gl_external_blocked": true
+  }
+}
