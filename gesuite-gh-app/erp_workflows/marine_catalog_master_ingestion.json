@@ -1,0 +1,357 @@
+{
+  "schema": "gesuite-marine-catalog-master-v1",
+  "generated_at": "2026-12-27T18:13:00Z",
+  "buyer_entity": {
+    "company": "Green Energy Solutions LLC",
+    "country": "Oman",
+    "cr": "1488383",
+    "vatin": "OM1100351063",
+    "jsrs": "OM114450",
+    "occi": "1175205",
+    "mod_id": "20298",
+    "rfq_email": "sourcing.lead@greensol.me",
+    "executive_cc": "ceo@greensol.me",
+    "sourcing_mode": "DIRECT_FROM_GES_OMAN"
+  },
+  "item_groups": [
+    {"doctype": "Item Group", "item_group_name": "Marine & Naval Systems", "parent_item_group": "All Item Groups", "is_group": 1},
+    {"doctype": "Item Group", "item_group_name": "Marine Pumps & Packages", "parent_item_group": "Marine & Naval Systems", "is_group": 1},
+    {"doctype": "Item Group", "item_group_name": "Fire, Bilge & Ballast Pumps (Complete Packages)", "parent_item_group": "Marine Pumps & Packages", "is_group": 0},
+    {"doctype": "Item Group", "item_group_name": "Bare-Shaft & Engine-Mount Pumps", "parent_item_group": "Marine Pumps & Packages", "is_group": 0},
+    {"doctype": "Item Group", "item_group_name": "Marine Pump Overhaul Kits", "parent_item_group": "Marine Pumps & Packages", "is_group": 0},
+    {"doctype": "Item Group", "item_group_name": "Marine Pump Spares & Components", "parent_item_group": "Marine Pumps & Packages", "is_group": 0}
+  ],
+  "suppliers": [
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-UAE-AYTC",
+      "supplier_name": "Ali Yaqoob Trading Co. LLC",
+      "supplier_group": "Marine & Industrial Stockists (UAE)",
+      "country": "United Arab Emirates",
+      "default_currency": "AED",
+      "default_price_list": "GES-BUYING-UAE-AED",
+      "portal_url": "https://aliyaqoob.com/brand/gmp-pumps",
+      "trade_registration_url": "https://aliyaqoob.com/contact",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "dom_verified_trade_flow": "Live /contact form (Name, Email, Subject, Phone, Message + captcha) or direct WhatsApp/email RFQ; /contact-us is 404",
+      "contact": {
+        "email": "sales@aliyaqoob.com",
+        "phone": "+971 4 3330105",
+        "whatsapp": "+971 50 6945303",
+        "whatsapp_secondary": "+971 52 1632474",
+        "hours": "Mon-Fri 08:30-18:00, Sat 08:30-14:00 GST",
+        "address": "Plot 597-639, Street 29, Office #1, Warehouse #1, Dubai Investment Park 2, P.O. Box 11682, Dubai, UAE"
+      },
+      "brands_carried_internal": ["G.M.P. S.p.A. (Italy)", "MP Pumps (USA)"]
+    },
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-UAE-COMMHARBOR",
+      "supplier_name": "Commerce Harbor FZE",
+      "supplier_group": "Marine & Industrial Stockists (UAE)",
+      "country": "United Arab Emirates",
+      "default_currency": "AED",
+      "default_price_list": "GES-BUYING-UAE-AED",
+      "portal_url": "https://www.commharbor.com/spares/pumps/",
+      "trade_registration_url": "https://www.commharbor.com/spares/pumps/",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "contact": {
+        "email": "sales@commharbor.com",
+        "phone": "+971 50 120 4701",
+        "whatsapp": "+971 50 120 4701",
+        "address": "Office #2450, First Floor, Building C1, Ajman Free Zone, Ajman, UAE (IMPA2102495)"
+      },
+      "brands_carried_internal": ["DESMI", "Azcue", "Shin Shin", "Allweiler", "Naniwa", "Shinko", "Taiko Kikai", "Grundfos"]
+    },
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-UK-WATERMOTA",
+      "supplier_name": "Watermota Ltd",
+      "supplier_group": "Direct Import Marine OEM & Stockists (UK)",
+      "country": "United Kingdom",
+      "default_currency": "GBP",
+      "default_price_list": "GES-BUYING-UK-GBP",
+      "portal_url": "https://www.watermota.co.uk/product/caterpillar-sea-water-pump-ct3412/",
+      "trade_registration_url": "https://www.watermota.co.uk/contact/",
+      "portal_login_url": "https://www.watermota.co.uk/my-account/",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "dom_verified_trade_flow": "Login-only on /my-account/ (WooCommerce + reCAPTCHA); request direct Oman export trade account via sales@watermota.co.uk or /contact/ (same-day UK dispatch before 13:00; export freight quoted by email)",
+      "contact": {
+        "email": "sales@watermota.co.uk",
+        "phone": "+44 1626 830910",
+        "company_reg": "627154",
+        "address": "WaterMota Ltd, Cavalier Road, Heathfield Industrial Estate, Newton Abbot, Devon, TQ12 6TQ, UK"
+      },
+      "brands_carried_internal": ["JMP Marine", "Gilkes 250/700 Wet-End Compatible"]
+    },
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-UK-AESREWINDS",
+      "supplier_name": "AES Rewinds Limited",
+      "supplier_group": "Direct Import Marine OEM & Stockists (UK)",
+      "country": "United Kingdom",
+      "default_currency": "GBP",
+      "default_price_list": "GES-BUYING-UK-GBP",
+      "portal_url": "https://shop.aesrewinds.co.uk/product-set/gmp-ea-bronze-self-priming-salt-water-pumps/",
+      "trade_registration_url": "https://shop.aesrewinds.co.uk/my-account/",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "dom_verified_trade_flow": "Login-only on /my-account/ (WooCommerce + reCAPTCHA); request direct Oman export trade account via sales@aesrewinds.com (holiday closure notice: 23 Dec - 4 Jan)",
+      "contact": {
+        "email": "sales@aesrewinds.com",
+        "phone": "+44 1252 515169",
+        "address": "Unit 3, LDL Business Centre, Station Road West, Ash Vale, Surrey GU12 5RT, UK"
+      },
+      "brands_carried_internal": ["G.M.P. S.p.A. EA Bronze Electric"]
+    },
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-US-BBOM",
+      "supplier_name": "Big Blue Ocean Marine",
+      "supplier_group": "Direct Import Marine Stockists (North America)",
+      "country": "Canada",
+      "default_currency": "USD",
+      "default_price_list": "GES-BUYING-US-USD",
+      "portal_url": "https://bigblueoceanmarine.com/jpr-ct3412-jmp-marine-caterpillar-replacement-engine-cooling-pump-replaces-cat-7c3613-3n7790-or7720-gilkes-44951-032-44951-028-44951-012/",
+      "trade_registration_url": "https://bigblueoceanmarine.com/",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "contact": {
+        "email": "sales@bigblueoceanmarine.com",
+        "phone": "+1 250 713 1018",
+        "address": "Canada (Direct Worldwide Export)"
+      },
+      "brands_carried_internal": ["JMP Marine (JPR-CT3412, IMP0026, JSK0124, JMK0002)"]
+    },
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-US-PUMPAGENTS",
+      "supplier_name": "PumpAgents (Equipment Agents Inc.)",
+      "supplier_group": "Direct Import Marine Stockists (North America)",
+      "country": "United States",
+      "default_currency": "USD",
+      "default_price_list": "GES-BUYING-US-USD",
+      "portal_url": "https://www.pumpagents.com/Jabsco_Stock_List.html",
+      "trade_registration_url": "https://www.pumpagents.com/",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "contact": {
+        "email": "sales@pumpagents.com",
+        "address": "USA (Worldwide Ex-Stock Export)"
+      },
+      "brands_carried_internal": ["Jabsco Bronze Marine Pumps & Spares"]
+    },
+    {
+      "doctype": "Supplier",
+      "supplier_code": "SUP-AU-MARINEENERGY",
+      "supplier_name": "Marine Energy Systems",
+      "supplier_group": "Direct Import Marine Stockists (APAC)",
+      "country": "Australia",
+      "default_currency": "AUD",
+      "default_price_list": "GES-BUYING-AU-AUD",
+      "portal_url": "https://www.marineenergy.com.au/products/jmp-pump-model-jpr-ct3412",
+      "trade_registration_url": "https://www.marineenergy.com.au/account/register",
+      "trade_policy_url": "https://www.marineenergy.com.au/pages/mes-trade-account-application",
+      "account_status": "READY_FOR_DIRECT_TRADE_SIGNUP",
+      "dom_verified_trade_flow": "AU trade accounts require valid ABN or Capricorn Member No. (/pages/mes-trade-account-application); overseas buyers register via Shopify /account/register (hCaptcha)",
+      "contact": {
+        "address": "Australia (Trade & Capricorn Accounts)"
+      },
+      "brands_carried_internal": ["JMP Marine (Full 250/700 Internal BOM)"]
+    }
+  ],
+  "price_lists": [
+    {"doctype": "Price List", "price_list_name": "GES-BUYING-UK-GBP", "currency": "GBP", "buying": 1, "selling": 0, "fx_to_omr_ref": 0.488},
+    {"doctype": "Price List", "price_list_name": "GES-BUYING-US-USD", "currency": "USD", "buying": 1, "selling": 0, "fx_to_omr_ref": 0.385},
+    {"doctype": "Price List", "price_list_name": "GES-BUYING-UAE-AED", "currency": "AED", "buying": 1, "selling": 0, "fx_to_omr_ref": 0.105},
+    {"doctype": "Price List", "price_list_name": "GES-SELLING-OMR-MARINE", "currency": "OMR", "buying": 0, "selling": 1, "fx_to_omr_ref": 1.0}
+  ],
+  "items": [
+    {
+      "doctype": "Item",
+      "item_code": "FP-SP-250-700-M",
+      "parent_item_code": null,
+      "item_role": "COMPLETE_PACKAGE",
+      "item_name": "63mm Close-Coupled Electric Marine Fire, Bilge & Ballast Pump Package (250/700 Series M)",
+      "item_group": "Fire, Bilge & Ballast Pumps (Complete Packages)",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "client_safe_description": "our Solution — 63mm Horizontal Close-Coupled Electric Self-Priming Marine Fire, Bilge & Ballast Pump Package (Twin Top-Ported Split Liquid-Ring Casing, V-Band Clamps, TEFC 3-Phase Marine Motor, P/N 44953-809, BSL M-7-1, Ref GGG126/GGG90, Ship L10 Fitment)",
+      "ordering_gate": "Confirm Bearing Housing Serial No. + Motor Nameplate (kW/V/Hz/RPM) before PO",
+      "internal_permlevel_1": {
+        "oem_ref": "Gilkes / Gilmec Series M 250/700 BC (44953-809)",
+        "drawing_leaflets": ["GGG126", "GGG90", "Ship L10 In-Situ Photo"],
+        "stock_status": "PENDING_SQ"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-JMP-CT3412",
+      "parent_item_code": "FP-SP-250-700-M",
+      "item_role": "WET_END_ASSEMBLY_REF",
+      "item_name": "63mm 250/700 Bronze Liquid-Ring Wet-End Pump Assembly (Engine-Mount Reference)",
+      "item_group": "Bare-Shaft & Engine-Mount Pumps",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "weight_kg": 32.0,
+      "client_safe_description": "our Solution — 63mm Self-Priming Bronze Liquid-Ring Pump Assembly (32 kg, 61x38x36 cm, wet-end geometry compatible with 250/700 Series M; verify drive flange before direct coupling)",
+      "ordering_gate": "Engine-flange mount; use for wet-end donor/reference only unless adapter verified",
+      "internal_permlevel_1": {
+        "oem_ref": "JMP Marine JPR-CT3412 (Replaces Gilkes 44951-032 / Cat 7C3613)",
+        "supplier_code": "SUP-UK-WATERMOTA",
+        "stock_status": "EX_STOCK_UK_1_UNIT"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-KIT-JSK0124",
+      "parent_item_code": "FP-SP-250-700-M",
+      "item_role": "OVERHAUL_KIT",
+      "item_name": "250/700 Series M Major Wet-End Overhaul Service Kit (All Internals)",
+      "item_group": "Marine Pump Overhaul Kits",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "weight_kg": 14.55,
+      "client_safe_description": "our Solution — Major Wet-End Overhaul Kit for 63mm 250/700 Series M Fire/Bilge/Ballast Pump (Includes Bronze Impeller, Mechanical Seal Set, Port Plates, Bearings, Shaft, O-Rings, V-Clamps & Spacers; 14.55 kg)",
+      "ordering_gate": "Verify impeller P/N and shaft length against Bearing Housing Serial No.",
+      "internal_permlevel_1": {
+        "oem_ref": "JMP JSK0124 (Services 250/700 Series M)",
+        "supplier_code": "SUP-US-BBOM",
+        "stock_status": "EX_STOCK_NA"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-KIT-JMK0002",
+      "parent_item_code": "FP-KIT-JSK0124",
+      "item_role": "SEAL_KIT",
+      "item_name": "250/700 Series M Mechanical Seal & O-Ring Kit",
+      "item_group": "Marine Pump Overhaul Kits",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "client_safe_description": "our Solution — Mechanical Seal, Oil Seal & Port-Plate O-Ring Maintenance Kit for 63mm 250/700 Series M Pump (Fits 44951 & 44953 Series)",
+      "ordering_gate": "Confirmed cross-series fit (44951 & 44953)",
+      "internal_permlevel_1": {
+        "oem_ref": "JMP JMK0002 (MCSSET0009 + ORG0023/24/29 + RET0020)",
+        "supplier_code": "SUP-US-BBOM",
+        "stock_status": "RESTOCKING_CHECK_UK"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-IMP-IMP0026",
+      "parent_item_code": "FP-KIT-JSK0124",
+      "item_role": "SPARE_PART",
+      "item_name": "250/700 Series M Bronze 32-Blade Key-Drive Impeller",
+      "item_group": "Marine Pump Spares & Components",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "weight_kg": 3.63,
+      "client_safe_description": "our Solution — Marine Bronze 32-Blade Straight Key-Drive Impeller for 63mm 250/700 Series M Pump (3.63 kg / 8.0 lbs)",
+      "ordering_gate": "Verify IMP0026 vs IMP0063 via Bearing Housing Serial No.",
+      "internal_permlevel_1": {
+        "oem_ref": "JMP IMP0026 (Replaces Cat 3N8449 / Gilkes 250/700)",
+        "supplier_code": "SUP-UK-WATERMOTA",
+        "stock_status": "EX_STOCK_UK_AND_NA"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-CLMP-CLP0100",
+      "parent_item_code": "FP-KIT-JSK0124",
+      "item_role": "SPARE_PART",
+      "item_name": "250/700 Split Casing Main V-Band Clamp",
+      "item_group": "Marine Pump Spares & Components",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "client_safe_description": "our Solution — Heavy-Duty Stainless V-Band Casing Clamp for 63mm 250/700 Split Liquid-Ring Body (Ref 2487-115)",
+      "ordering_gate": "Standard 250/700 split casing clamp",
+      "internal_permlevel_1": {
+        "oem_ref": "JMP CLP0100 / Gilkes 2487-115 / Cat 3N8469",
+        "supplier_code": "SUP-AU-MARINEENERGY",
+        "stock_status": "CATALOG_REF"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-GMP-B2KQA-400V",
+      "parent_item_code": null,
+      "item_role": "COMPLETE_PACKAGE",
+      "item_name": "2-Inch Bronze Self-Priming Marine Electric Pump (400V 3Ph, 1.5 kW, 450 L/min, 18m)",
+      "item_group": "Fire, Bilge & Ballast Pumps (Complete Packages)",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "weight_kg": 26.5,
+      "client_safe_description": "our Solution — 2-Inch Marine Bronze Self-Priming Electric Bilge/Ballast Transfer Pump (400V 3-Phase, 1.5 kW, 450 L/min, 18m head, 6m suction lift, 26.5 kg)",
+      "ordering_gate": "Bilge/ballast/deck-wash duty (18m max head; not high-head firemain)",
+      "internal_permlevel_1": {
+        "oem_ref": "GMP B2KQA-A/B T EAS9 (070-024)",
+        "supplier_code": "SUP-UK-AESREWINDS",
+        "stock_status": "EX_STOCK_UK"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-GMP-B3KQ-400V",
+      "parent_item_code": null,
+      "item_role": "COMPLETE_PACKAGE",
+      "item_name": "3-Inch Bronze Self-Priming Marine Electric Pump (400V 3Ph, 2.2 kW, 900 L/min, 16m)",
+      "item_group": "Fire, Bilge & Ballast Pumps (Complete Packages)",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "weight_kg": 33.0,
+      "client_safe_description": "our Solution — 3-Inch Marine Bronze Self-Priming Electric Bilge/Ballast Transfer Pump (400V 3-Phase, 2.2 kW, 900 L/min, 16m head, 6m suction lift, 33.0 kg)",
+      "ordering_gate": "Bilge/ballast/deck-wash duty (16m max head; not high-head firemain)",
+      "internal_permlevel_1": {
+        "oem_ref": "GMP B3KQ-A/B T EAT2 (070-026)",
+        "supplier_code": "SUP-UK-AESREWINDS",
+        "stock_status": "EX_STOCK_UK"
+      }
+    },
+    {
+      "doctype": "Item",
+      "item_code": "FP-GMP-B4KQ-400V",
+      "parent_item_code": null,
+      "item_role": "COMPLETE_PACKAGE",
+      "item_name": "4-Inch Bronze Self-Priming Marine Electric Pump (400V 3Ph, 4.0 kW, 1650 L/min, 15m)",
+      "item_group": "Fire, Bilge & Ballast Pumps (Complete Packages)",
+      "stock_uom": "Nos",
+      "is_stock_item": 1,
+      "weight_kg": 87.0,
+      "client_safe_description": "our Solution — 4-Inch Marine Bronze Self-Priming Electric High-Volume Ballast Pump (400V 3-Phase, 4.0 kW, 1,650 L/min, 15m head, 6m suction lift, 87.0 kg)",
+      "ordering_gate": "High-volume ballast/bilge duty (15m max head)",
+      "internal_permlevel_1": {
+        "oem_ref": "GMP B4KQ-A/B T EALE (070-EALE)",
+        "supplier_code": "SUP-UK-AESREWINDS",
+        "stock_status": "EX_STOCK_UK"
+      }
+    }
+  ],
+  "item_prices_verified_ex_stock_only": [
+    {"doctype": "Item Price", "price_list": "GES-BUYING-UK-GBP", "item_code": "FP-JMP-CT3412", "supplier": "SUP-UK-WATERMOTA", "currency": "GBP", "price_list_rate": 3414.57, "omr_3dp_ref": 1666.310, "stock_verified": "1 in stock UK"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-UK-GBP", "item_code": "FP-IMP-IMP0026", "supplier": "SUP-UK-WATERMOTA", "currency": "GBP", "price_list_rate": 480.20, "omr_3dp_ref": 234.338, "stock_verified": "In stock UK"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-UK-GBP", "item_code": "FP-GMP-B2KQA-400V", "supplier": "SUP-UK-AESREWINDS", "currency": "GBP", "price_list_rate": 1614.04, "omr_3dp_ref": 787.652, "stock_verified": "In stock UK"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-UK-GBP", "item_code": "FP-GMP-B3KQ-400V", "supplier": "SUP-UK-AESREWINDS", "currency": "GBP", "price_list_rate": 1934.20, "omr_3dp_ref": 943.890, "stock_verified": "In stock UK"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-UK-GBP", "item_code": "FP-GMP-B4KQ-400V", "supplier": "SUP-UK-AESREWINDS", "currency": "GBP", "price_list_rate": 5387.65, "omr_3dp_ref": 2629.173, "stock_verified": "In stock UK"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-US-USD", "item_code": "FP-IMP-IMP0026", "supplier": "SUP-US-BBOM", "currency": "USD", "price_list_rate": 864.80, "omr_3dp_ref": 332.948, "stock_verified": "In stock NA"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-US-USD", "item_code": "FP-KIT-JSK0124", "supplier": "SUP-US-BBOM", "currency": "USD", "price_list_rate": 3953.00, "omr_3dp_ref": 1521.905, "stock_verified": "In stock NA"},
+    {"doctype": "Item Price", "price_list": "GES-BUYING-US-USD", "item_code": "FP-JMP-CT3412", "supplier": "SUP-US-BBOM", "currency": "USD", "price_list_rate": 6212.00, "omr_3dp_ref": 2391.620, "stock_verified": "In stock NA"}
+  ],
+  "bom_parent_child_links": [
+    {
+      "doctype": "BOM",
+      "item": "FP-SP-250-700-M",
+      "quantity": 1,
+      "items": [
+        {"item_code": "FP-KIT-JSK0124", "qty": 1, "uom": "Nos"},
+        {"item_code": "FP-CLMP-CLP0100", "qty": 1, "uom": "Nos"}
+      ]
+    },
+    {
+      "doctype": "BOM",
+      "item": "FP-KIT-JSK0124",
+      "quantity": 1,
+      "items": [
+        {"item_code": "FP-IMP-IMP0026", "qty": 1, "uom": "Nos"},
+        {"item_code": "FP-KIT-JMK0002", "qty": 1, "uom": "Nos"}
+      ]
+    }
+  ]
+}
