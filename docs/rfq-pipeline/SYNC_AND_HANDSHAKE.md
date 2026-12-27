@@ -14,7 +14,7 @@
 - **`Green-Energy-Solutions-LLC/GESuite`:** `HTTP 404` from this VM. Documented Org-side deployment gaps to configure in Org Settings:
   - Present: `FIREBASE_SERVICE_ACCOUNT_GREENSOL_55191`, `GESUITE_MCP_TOKEN`.
   - Missing: `GCP_HOST`, `GCP_USER`, `GCP_SSH_KEY`, and GitHub Pages source = `GitHub Actions` (currently disabled).
-- **`gesuiteforward` (Firebase Spark):** Parked as read-only preview plane; zero Blaze upgrade, zero ERPNext DB credentials.
+- **`GESuite` (`gesuite-cloud` / `445738163686`):** Canonical cloud plane (`billingEnabled=False` locked). Legacy `gesuiteforward` (`436981257125`) is `RETIRED_UNLINKED_SPARK_LOCKED` (zero Blaze upgrade, zero ERPNext DB credentials).
 
 ## 2. Co-Piloted Verification Handshake (Readiness Checklist)
 
